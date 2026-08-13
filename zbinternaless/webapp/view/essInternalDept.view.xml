@@ -1,0 +1,214 @@
+<mvc:View controllerName="zbinternaless.controller.essInternalDept" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic" xmlns:ui="sap.ui.table" xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle>
+                    <uxap:expandedHeading>
+                        <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title text="Name:{oEssMdl>/Ename}" />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title text="Name:{oEssMdl>/Ename}" class="color" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title text="PF NUMBER: {oEssMdl>/Pernr}" wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title text="PF NUMBER: {oEssMdl>/Pernr}" wrapping="true" />
+                    </uxap:snappedContent>
+                    <uxap:actions />
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+            <uxap:headerContent>
+                <HBox justifyContent="SpaceBetween">
+                    <FlexBox justifyContent="SpaceBetween">
+                        <VBox>
+                            <Text text="Branch:{oEssMdl>/ZbranchText}({oEssMdl>/Zbranch})" />
+                            <Text text="Zone:{oEssMdl>/ZzoneText}({oEssMdl>/Zzone})" />
+                            <Text text="Cadre:{oEssMdl>/ZcadreText}({oEssMdl>/Zcadre})" />
+                        </VBox>
+                    </FlexBox>
+                </HBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection title="" id="ObjectPageSection" titleUppercase="false" showTitle="false">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="ObjectPageSubSection">
+                            <uxap:blocks>
+                                <VBox>
+                                    <!-- <Table id="_idTable"  inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{oEssMdl>/IntDeputation/results}">
+                                            <columns>
+                                                <Column  width="6rem">
+                                                    <Text  text="Order Date " />
+                                                </Column>
+                                             <Column  width="7rem">
+                                                    <Text text="Request Id " />
+                                                </Column>
+                                                <Column  width="7rem">
+                                                    <Text  text="Request Type" />
+                                                </Column>
+                                                  <Column  width="7rem">
+                                                    <Text  text="Previous REQ ID" />
+                                                </Column>
+
+                                                 <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputation Start Date  " />
+                                                </Column>
+                                                  <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputation End Date " />
+                                                </Column>
+                                                     <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputed Zone  " />
+                                                </Column>
+                                                     <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputed Branch" />
+                                                </Column>
+                                                  <Column  width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Status" />
+                                                </Column>                                                  
+                                                <Column id="Column14" minScreenWidth="Tablet" width="6rem" demandPopin="true">
+                                                    <Text text="Comments " />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem id="ColumnListItem1">
+                                                    <cells>
+                                                    <Text text="{oEssMdl>ZdepuOrderIssueDt}" />                                                                                                                                        
+                                                       <Text text=" {oEssMdl>RequestId}" />
+                                                        <Text text=" {oEssMdl>RequestType}" />
+                                                        <Text text=" {oEssMdl>RefRequestId}" />
+
+                                                       <Text text="{oEssMdl>ZdepuStartDt}" />
+                                                         <Text text="{oEssMdl>ZdepuEndDt}" />
+                                                        <Text text=" {oEssMdl>ZdepuZoneName}" />
+                                                        <Text  text="{oEssMdl>ZdeputedBranchName}" />
+                                                        <Text  text="{=${oEssMdl>ZreqStatus}==='P'?'':'Cancelled'}" />
+                                                        <Text text="{oEssMdl>Zcomment}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table> -->
+
+                                    <ui:Table visibleRowCountMode="Auto" rowHeight="50" id="idClaimHistoryTable" selectionMode="None" class="sapUiSizeCompact" rows="{oEssMdl>/IntDeputation/results}" rowSelectionChange="" enableSelectAll="false" width="100%">
+                                        <ui:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <SearchField width="30%" liveChange="onSearchTable" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </ui:extension>
+
+                                        <ui:columns>
+                                            <ui:Column width="6rem" filterProperty="ZdepuOrderIssueDt" defaultFilterOperator="Contains" sortProperty="ZdepuOrderIssueDt">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>ZdepuOrderIssueDt", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>ZdepuOrderIssueDt"}' />
+                                                </ui:customData>
+                                                <Text text="Order Date" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>ZdepuOrderIssueDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="7rem" filterProperty="RequestId" defaultFilterOperator="Contains" sortProperty="RequestId">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>RequestId"}' />
+                                                </ui:customData>
+                                                <Text text="Request Id" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>RequestId}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="8rem" sortProperty="RefRequestId" filterProperty="RefRequestId" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>RefRequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>RefRequestId}' />
+                                                </ui:customData>
+                                                <Text text="Previous REQ ID" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>RefRequestId}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="7rem" sortProperty="RequestType" filterProperty="RequestType" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>RequestType", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>RequestType"}' />
+                                                </ui:customData>
+                                                <Text text="Request Type" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>RequestType}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="6.3rem" sortProperty="ZdepuStartDt" filterProperty="ZdepuStartDt" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>ZdepuStartDt", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>ZdepuStartDt"}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Start Date " />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>ZdepuStartDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="6.3rem" sortProperty="ZdepuEndDt" filterProperty="ZdepuEndDt" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>ZdepuEndDt", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>ZdepuEndDt"}' />
+                                                </ui:customData>
+                                                <Text text="Deputation End Date" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>ZdepuEndDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="10rem" filterProperty="ZdepuZoneName" defaultFilterOperator="Contains" sortProperty="ZdepuZoneName">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>ZdepuZoneName", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>ZdepuZoneName}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Zone" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>ZdepuZoneName}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="10rem" filterProperty="ZdeputedBranchName" defaultFilterOperator="Contains" sortProperty="ZdeputedBranchName">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>ZdeputedBranchName", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>ZdeputedBranchName}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Branch" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>ZdeputedBranchName}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="6.3rem" filterProperty="zreqStatus" defaultFilterOperator="Contains" sortProperty="zreqStatus">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>zreqStatus", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>zreqStatus}' />
+                                                </ui:customData>
+                                                <Text text="Status" />
+                                                <ui:template>
+                                                    <!-- <Text text="{=${oEssMdl>ZreqStatus}==='P'?'Order Released':'Cancelled'}" /> -->
+                                                    <ObjectStatus text="{=${oEssMdl>ZreqStatus}==='P'?'Order Released':'Cancelled'}" state="{path:'oEssMdl>ZreqStatus',formatter:'.State'}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="6.3rem" filterProperty="Zcomment" defaultFilterOperator="Contains" sortProperty="Zcomment">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "oEssMdl>Zcomment", "maxLength": "","columnIndex":"0", "leadingProperty": "oEssMdl>Zcomment}' />
+                                                </ui:customData>
+                                                <Text text="Comments" />
+                                                <ui:template>
+                                                    <Text text="{oEssMdl>Zcomment}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                        </ui:columns>
+                                    </ui:Table>
+                                </VBox>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>
