@@ -1,0 +1,429 @@
+{
+    "_version": "1.32.0",
+    "sap.app": {
+        "id": "zb7in1appr",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_APPR_LIST_SRV_01/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "CurtainModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_CURTAIN_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "ClubModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_CLUB_MEMBERSHIP_APPROVE_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "MobHeadModel": {
+                "uri": "/sap/opu/odata/sap/zre_gw_mob_approver_srv/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "UniformModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_UNIFORM_APPROVAL_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "MediaidModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_MEDAID_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "FestAdvModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_FEST_ADV_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "FestPreModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_FEST_PRECLOSUR_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "MediHosModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_MED_HOSPITAL_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "BDEModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_BDE_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "BDFModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_BDF_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "FeesModel": {
+                "uri": "/sap/opu/odata/sap/ZRE_GW_COURSEFEE_APPROVER_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            }
+        },
+        "sourceTemplate": {
+            "id": "@sap/ux-app-migrator:freestyle",
+            "version": "1.30.0",
+            "toolsId": "737dca03-4080-4ede-9d56-7aa7684adac5"
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.95.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.f": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zb7in1appr.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            },
+            "CurtainModel": {
+                "type": "sap.ui.model.odata.v2.ODataModel",
+                "settings": {
+                    "defaultUpdateMethod": "PUT"
+                },
+                "dataSource": "CurtainModel",
+                "preload": true
+            },
+            "ClubModel": {
+                "dataSource": "ClubModel",
+                "preload": true
+            },
+            "FestAdvModel": {
+                "dataSource": "FestAdvModel",
+                "preload": true
+            },
+            "FestPreModel": {
+                "dataSource": "FestPreModel",
+                "preload": true
+            },
+            "MediaidModel": {
+                "dataSource": "MediaidModel",
+                "preload": true
+            },
+            "MobHeadModel": {
+                "dataSource": "MobHeadModel",
+                "preload": true
+            },
+            "UniformModel": {
+                "dataSource": "UniformModel",
+                "preload": true
+            },
+            "MediHosModel": {
+                "dataSource": "MediHosModel",
+                "preload": true
+            },
+            "BDEModel": {
+                "dataSource": "BDEModel",
+                "preload": true
+            },
+            "BDFModel": {
+                "dataSource": "BDFModel",
+                "preload": true
+            },
+            "FeesModel": {
+                "dataSource": "FeesModel",
+                "preload": true
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "zb7in1appr.view",
+                "controlAggregation": "pages",
+                "controlId": "app",
+                "clearControlAggregation": false
+            },
+            "routes": [
+                {
+                    "name": "Approval",
+                    "pattern": "",
+                    "target": [
+                        "Approval"
+                    ]
+                },
+                {
+                    "name": "CurtainAppr",
+                    "pattern": "CurtainAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "CurtainAppr"
+                    ]
+                },
+                {
+                    "name": "MobHandsetAppr",
+                    "pattern": "MobHandsetAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "MobHandsetAppr"
+                    ]
+                },
+                {
+                    "name": "FestivalAdvPreAppr",
+                    "pattern": "FestivalAdvPreAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "FestivalAdvPreAppr"
+                    ]
+                },
+                {
+                    "name": "FestivalAdvAppr",
+                    "pattern": "FestivalAdvAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "FestivalAdvAppr"
+                    ]
+                },
+                {
+                    "name": "MediAidAppr",
+                    "pattern": "MediAidAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "MediAidAppr"
+                    ]
+                },
+                {
+                    "name": "ClubMembrship",
+                    "pattern": "ClubMembrship/{RequestId}/{PfNo}",
+                    "target": [
+                        "ClubMembrship"
+                    ]
+                },
+                {
+                    "name": "UniformAppr",
+                    "pattern": "UniformAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "UniformAppr"
+                    ]
+                },
+                {
+                    "name": "MediAndHospAppr",
+                    "pattern": "MediAndHospAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "MediAndHospAppr"
+                    ]
+                },
+                {
+                    "name": "BDEAppr",
+                    "pattern": "BDEAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "BDEAppr"
+                    ]
+                },
+                {
+                    "name": "BDFAppr",
+                    "pattern": "BDFAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "BDFAppr"
+                    ]
+                },
+                {
+                    "name": "FeesAppr",
+                    "pattern": "FeesAppr/{RequestId}/{PfNo}",
+                    "target": [
+                        "FeesAppr"
+                    ]
+                }
+            ],
+            "targets": {
+                "Approval": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "Approval",
+                    "viewLevel": 1,
+                    "viewName": "Approval"
+                },
+                "CurtainAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "CurtainAppr",
+                    "viewLevel": 2,
+                    "viewName": "CurtainAppr"
+                },
+                "FestivalAdvPreAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "FestivalAdvPreAppr",
+                    "viewLevel": 2,
+                    "viewName": "FestivalAdvPreAppr"
+                },
+                "FestivalAdvAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "FestivalAdvAppr",
+                    "viewLevel": 2,
+                    "viewName": "FestivalAdvAppr"
+                },
+                "MediAndHospAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MediAndHospAppr",
+                    "viewLevel": 2,
+                    "viewName": "MediAndHospAppr"
+                },
+                "MediAidAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MediAidAppr",
+                    "viewLevel": 2,
+                    "viewName": "MediAidAppr"
+                },
+                "UniformAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "UniformAppr",
+                    "viewLevel": 2,
+                    "viewName": "UniformAppr"
+                },
+                "BDEAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "BDEAppr",
+                    "viewLevel": 2,
+                    "viewName": "BDEAppr"
+                },
+                "BDFAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "BDFAppr",
+                    "viewLevel": 2,
+                    "viewName": "BDFAppr"
+                },
+                "ClubMembrship": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "ClubMembrship",
+                    "viewLevel": 2,
+                    "viewName": "ClubMembrship"
+                },
+                "MobHandsetAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "MobHandsetAppr",
+                    "viewLevel": 2,
+                    "viewName": "MobHandsetAppr"
+                },
+                "FeesAppr": {
+                    "viewType": "XML",
+                    "transition": "slide",
+                    "clearControlAggregation": false,
+                    "viewId": "FeesAppr",
+                    "viewLevel": 2,
+                    "viewName": "FeesAppr"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "zb7in1appr.view.App",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        }
+    }
+}

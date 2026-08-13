@@ -1,0 +1,215 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.Approval"
+    xmlns:mvc="sap.ui.core.mvc"  
+    xmlns:uxap="sap.uxap" 
+    displayBlock="true"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns="sap.m"
+>
+	<Shell id="shell">
+		<App id="app">
+			<pages>
+				<Page id="page" title="{i18n>title}" showHeader="false">
+					 <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+          
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+          <Text text="{i18n>Designation}" />
+          <Text id="idDesignation"   />
+        </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				  <Text id="idAccount"   />
+        </HBox>
+        </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+          <Text text="{i18n>Zone}" />
+          <Text id="idZone"   />
+        </HBox>
+        <HBox >
+            <Text text="{i18n>BankBranchCode}" />
+            <Text id="idBankBranchCode"   />
+        </HBox>
+        </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+    <uxap:ObjectPageSection title = "{i18n>CurtainReimbursement}" titleUppercase="false" showTitle="false">
+      <uxap:subSections>
+        <uxap:ObjectPageSubSection title = "{i18n>CurtainReimbursement}" >
+          <uxap:blocks>
+
+            <!-- <Table id="idApprTable" inset="false" itemPress="onApprLisItempress" items="{oApprlistModel>/}"  growing="true" sticky="ColumnHeaders">
+                <headerToolbar>
+                    <OverflowToolbar>
+                      <content> 
+                        <ToolbarSpacer />
+                        <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField>
+                      </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                <Column demandPopin="true" minScreenWidth="Small" width="12em">
+                <Text text = "{i18n>RequestID}"></Text>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                <Text text = "{i18n>EmployeeID}"></Text>
+                </Column>
+                <Column demandPopin="true" minScreenWidth="Tablet">
+                <Text text = "{i18n>Name}"></Text>
+                </Column>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                <Text text = "{i18n>Date}"></Text>
+                </Column>
+                <Column demandPopin="true" minScreenWidth="Desktop">
+                <Text text = "{i18n>ReimbursementType}"></Text>
+                </Column>
+                <Column demandPopin="true" minScreenWidth="Tablet">
+                <Text text = "{i18n>BillAmount}"></Text>
+                </Column>
+                <Column demandPopin="true" minScreenWidth="Tablet">
+                <Text text = "{i18n>ClaimType}"></Text>
+                </Column>
+                </columns>
+                <items>
+                <ColumnListItem type="Navigation" press=".onPress">
+                <cells>
+                <Text text="{oApprlistModel>RequestId}"></Text>
+                <Text text="{path:'oApprlistModel>RequestorPfNo',formatter: '.Pernrchange'}"></Text>
+                <Text text="{oApprlistModel>Name}"></Text>
+                <Text text="{path:'oApprlistModel>ClaimDate',formatter: '.ondatechange'}"></Text>
+                <Text text="{oApprlistModel>ReimbType}"></Text>
+                <Text text="{path:'oApprlistModel>ClaimAmnt',formatter: '.Pernrchange'}"></Text>
+                <Text text="{path:'oApprlistModel>ClaimAmnt'}"></Text>
+                <Text text="{oApprlistModel>ClaimType}"></Text>
+                </cells>
+                </ColumnListItem>
+                </items>
+                </Table> -->
+                <VBox>
+                                            <Panel>
+                                                <t:Table 
+                                                    id="idApproverList" 
+                                                    rowSelectionChange=".onPress" 
+                                                    rows="{oApprlistModel>/}" 
+                                                    class="sapUiSizeCompact" 
+                                                    enableSelectAll="false" 
+                                                    visibleRowCountMode="Auto"
+                                                    alternateRowColors="false"
+                                                    selectionMode="None"
+                                                    editable="false"
+                                                    enableCellFilter="true"
+                                                    selectionBehavior="RowOnly"
+                                                    minAutoRowCount="20"
+                                                    rowActionCount="1"
+                                                >
+                                                    <t:columns>
+                                                        <t:Column width="20%" autoResizable="true" sortProperty="RequestId" filterProperty="RequestId" >
+                                                            <Label text="Request ID" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>RequestId}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="15%" autoResizable="true" sortProperty="RequestorPfNo" filterProperty="RequestorPfNo">
+                                                            <Label text="EmployeeID" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>RequestorPfNo}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="20%" autoResizable="true" sortProperty="Name" filterProperty="Name">
+                                                            <Label text="Name" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>Name}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                       
+                                                        <t:Column width="10%" autoResizable="true" filterProperty="ClaimDate" sortProperty="ClaimDate">
+                                                            <Label text="Claim Month Date" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>ClaimDate}" wrapping="false" />
+                                                                <!-- <Text text="{path: 'oApprlistModel>/ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" /> -->
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="15%" autoResizable="true" sortProperty="ReimbType" filterProperty="ReimbType" >
+                                                            <Label text="Reimbursement Type" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>ReimbType}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="10%" autoResizable="true" sortProperty="ClaimAmnt" filterProperty="ClaimAmnt">
+                                                            <Label text="Bill Amount" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>ClaimAmnt}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+
+                                                        <t:Column width="10%" autoResizable="true" sortProperty="ClaimType" filterProperty="ClaimType">
+                                                            <Label text="Claim Type" />
+                                                            <t:template>
+                                                                <Text text="{oApprlistModel>ClaimType}" wrapping="false" />
+                                                            </t:template>
+                                                        </t:Column>
+                                                       
+                                                    </t:columns>
+                                                    <t:rowActionTemplate >
+                                                        <t:RowAction >
+                                                            <t:items >
+                                                                <t:RowActionItem 
+                                                                    type="Navigation"
+                                                                    text= 'Details'
+                                                                    icon= 'sap-icon://slim-arrow-right'
+                                                                    press= '.onPress'
+                                                                >
+                                                                </t:RowActionItem>
+                                                            </t:items>
+                                                        </t:RowAction>
+                                                    </t:rowActionTemplate>
+                                                </t:Table>
+                                            </Panel>
+                                        </VBox>
+          </uxap:blocks>
+        </uxap:ObjectPageSubSection>
+      </uxap:subSections>
+    </uxap:ObjectPageSection>
+  </uxap:sections>
+  </uxap:ObjectPageLayout>
+				</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

@@ -1,0 +1,349 @@
+<mvc:View controllerName="zb7in1appr.controller.BDFAppr" xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified" xmlns:t="sap.ui.table" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:core="sap.ui.core" xmlns="sap.m">
+<App id="app">
+        <pages>
+            <Page id="page" showNavButton="true" navButtonPress="onPressNavbutton" showHeader="true" title="BDF Reimbursement Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageUniform" class="sapUiSizeCompact" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="changeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {oGlobalModel>/Header/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name:  {oGlobalModel>/Header/Name}" class="color" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {oGlobalModel>/Header/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox wrap="Wrap" id="idHeaderContent" justifyContent="SpaceBetween">
+                            <ObjectStatus id="idCadre" title="Cadre" text="{oGlobalModel>/Header/CadreText}({oGlobalModel>/Header/Cadre})" />
+                            <ObjectStatus id="idZone" title="Zone" text="{oGlobalModel>/Header/Zone_Text}({oGlobalModel>/Header/Zone})" />
+                        </FlexBox>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="idAccNo" title="Account Number" text="{oGlobalModel>/Header/Accountno}" />
+                            <ObjectStatus id="idBranch" title="Branch" text="{oGlobalModel>/Header/BranchText}({oGlobalModel>/Header/Branch})" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="idFragmentView">
+                                            <!-- <HBox justifyContent="Start">
+                                                <Label text="Select Month-Year" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <DatePicker id="idMonYear" enabled="{BDFLocalMDL>/enable}" minDate="{BDFLocalMDL>/minDateMonthYr}" maxDate="{BDFLocalMDL>/maxDateMonthYr}" valueFormat="MM-yyyy" value="{BDFLocalMDL>/FiscalYear}" displayFormat="MM-y" change="onSelectMonthYear" />
+                                            </HBox> -->
+                                            <!-- <Panel id="ipanel" visible="{BDFLocalMDL>/CreateReq}"> -->
+                                            <!-- <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            > -->
+
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ColumnLayout"
+                                                labelSpanXL="5"
+                                                labelSpanL="5"
+                                                labelSpanM="4"
+                                                columnsM="1"
+                                                columnsL="1"
+                                                columnsXL="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                singleContainerFullSize="false">
+
+                                                <f:content>
+                                                    <core:Title text="BDF Sanction Details"  level="H4"/>
+
+                                                    <Label text="Sanction Amount for BDE" />
+                                                    <Input value="{oBPFApprModel>/SanctionAmtBde}" editable="false" />
+
+                                                    <Label text="Sanction Amount for last Month" />
+                                                    <Input value="{oBPFApprModel>/SanctLmonthBde}" editable="false" />
+
+                                                    <Label text="Claim for Month" />
+                                                    <Input value="{oBPFApprModel>/FiscalYear}" editable="false" />
+
+                                                    <Label text="Request date" />
+                                                    <DatePicker value="{path: 'oBPFApprModel>/RequestDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false"/>
+
+                                                    <!-- <core:Title /> -->
+
+                                                    <Label text="Sanction Amount for Travel expenses" />
+                                                    <Input value="{oBPFApprModel>/SanctionAmtTravel}" editable="false" />
+
+                                                    <Label text="Sanction Amount for last Month" />
+                                                    <Input value="{oBPFApprModel>/SanctLmonthTravel}" editable="false" />
+
+                                                    <Label text="Available balance for current Month" />
+                                                    <Input value="{oBPFApprModel>/AvalMonthTravel}" editable="false" />
+                                                <!-- </f:content> -->
+                                            <!-- </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            > -->
+                                                <!-- <f:content> -->
+                                                    <core:Title text="BDE Eligibility Details and Expenses"  level="H4"/>
+                                                    <Label text="Position"/>
+                                                    <Input value="{oBPFApprModel>/Zposition}" editable="false" />
+                                                    <Label text="BDE Available Balance (Annual)" />
+                                                    <Input value="{oBPFApprModel>/BdeYearElig}" editable="false" />
+                                                    <Label text="BDE  Expenses Claim date" />
+                                                    <Input value="{oBPFApprModel>/ExpenseDate}" editable="false" />
+                                                    <!-- <core:Title /> -->
+                                                    <Label text="BDE Eligibility Monthly"/>
+                                                    <Input value="{oBPFApprModel>/BdeMonthElig}" editable="false"/>
+                                                    <Label text="BDE Eligibility Yearly"/>
+                                                    <Input value="{oBPFApprModel>/FueBdeYearEliglExpBde}" editable="false"/>
+                                                    <Label text="BDE Expenses claim Amount"/>
+                                                    <Input value="{oBPFApprModel>/TotalBdeAmt}" editable="false" />
+                                                <!-- </f:content> -->
+                                            <!-- </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            > -->
+                                                <!-- <f:content> -->
+                                                    <core:Title text="Travel Expenses"  level="H4"/>
+                                                    <Label text="Travel Expenses Eligibility Monthly" />
+                                                    <Input value="{oBPFApprModel>/TravelMonthElig}" editable="false"/>
+
+                                                    <Label text="  Travel Expenses Eligibility Yearly" />
+                                                    <Input value="{oBPFApprModel>/TravelYearlyElig}" editable="false" />
+
+                                                    <Label text="Travel Expenses Available Balance (Annual)" />
+                                                    <Input value="{oBPFApprModel>/TravelAvaliBal}" editable="false"/>
+                                                    <!-- <core:Title /> -->
+                                                    <Label text="Travel Expenses claim date" />
+                                                    <Input value="{oBPFApprModel>/ExpenseDate}" editable="false"/>
+
+                                                    <Label text="Travel Expenses claim Amount" />
+                                                    <Input value="{oBPFApprModel>/TotalTravelAmt}" editable="false"/>                                                    
+                                                <!-- </f:content> -->
+                                            <!-- </f:SimpleForm>
+
+                                            <f:SimpleForm
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="4"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="3"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false"
+                                            > -->
+                                                <!-- <f:content> -->
+                                                    <core:Title text="Uniform Allowance Details"  level="H4"/>
+
+                                                    <Label text="Uniform Allowance claim date" />
+                                                    <Input value="{oBPFApprModel>/ExpenseDate}" editable="false"/>
+
+                                                    <Label text="Uniform Allowance claim Amount"/>
+                                                    <Input value="{oBPFApprModel>/UniformExpenseAmount}" editable="false"/>
+
+                                                    <Label text="Sanctioned Amount" />
+                                                    <Input value="{oBPFApprModel>/SanctionAmtUniform}" editable="false"/>    
+
+                                                    <!-- <core:Title /> -->
+
+                                                    <Label text="Total Amount (BDE + Travel Expenses + Uniform Allowances)" />
+                                                    <Input value="{oBPFApprModel>/TravelAvaliBal}" editable="false"/>                                                    
+                                                
+                                                    <Label text="Total Sanction Amount" />
+                                                    <Input value="{oBPFApprModel>/TotalSanctAmt}" editable="false"/>       
+
+                                                    <Label text="Comments" />
+                                                    <TextArea value="{oBPFApprModel>/RejectionComments}" growing="true" maxLength="100"/>                                                    
+                                                
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            
+                                            <!-- <Table id="idBDEClaimDetails" mode="MultiSelect" items="{BDEExpenseMDL>/}" visible="{BDFLocalMDL>/CreateReq}" class="sapUiSizeCompact" selectionChange="onSelectionIllness">
+                                                    <columns>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="BDE Expense Date" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="BDE Expense Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <DatePicker id="idBDEExpDate" value="{path: 'BDEExpenseMDL>ExpenseDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiTinyMarginEnd" />
+                                                                <Input id="idBDEExpAmt" value="{BDEExpenseMDL>ExpenseAmount}" change="onChangeBDEAmt" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+
+                                                <Table id="idTravelExpDetails" mode="MultiSelect" items="{TravelExpenseMDL>/}" visible="{BDFLocalMDL>/CreateReq}" class="sapUiSizeCompact" selectionChange="onSelectionIllness">
+                                                    <columns>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Travel Expense Date" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Travel Expense Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <DatePicker id="idTravelExpDate" value="{path: 'TravelExpenseMDL>ExpenseDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiTinyMarginEnd" />
+                                                                <Input id="idTravelExpAmt" value="{TravelExpenseMDL>ExpenseAmount}" change="onChangeBDEAmt" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table> 
+
+                                                <Table id="idUniformAllowanceDetails" mode="MultiSelect" items="{UniformExpenseMDL>/}" visible="{BDFLocalMDL>/CreateReq}" class="sapUiSizeCompact" selectionChange="onSelectionIllness">
+                                                    <columns>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Uniform Allowance Date" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Uniform Allowance Expense Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <DatePicker id="idUniformExpDate" value="{path: 'UniformExpenseMDL>ExpenseDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiTinyMarginEnd" />
+                                                                <Input id="idUniformExpAmt" value="{ExpenseMDL>ExpenseAmount}" change="onChangeBDEAmt" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table> -->
+
+                                            <FlexBox id="idflexbox" visible="{BDFLocalMDL>/CreateReq}" alignItems="Center" justifyContent="Center">
+                                                <Text text="" />
+                                                <Text text="" />
+                                            </FlexBox>
+
+                                            <!-- <Table id="idTotalAmt" inset="false" class="sapUiSizeCompact" visible="{BDFLocalMDL>/CreateReq}">
+                                                <columns>
+                                                    <Column demandPopin="true" />
+                                                    <Column demandPopin="true" />
+                                                    <Column demandPopin="true" hAlign="End" width="30rem" />
+                                                    <Column demandPopin="true" width="6rem" />
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <Text text="" />
+                                                            <Text text="" />
+                                                            <Text text="Total Amount (BDE Expenses + Travel Expenses + Uniform Allowance )  =" />
+                                                            <Text class="sapUiSmallMarginBegin" text="{BDFLocalMDL>/TotalAmount}" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table> -->
+                                            <!-- </Panel>  -->
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <content>
+                                <Title text="Attachments" level="H2" />
+                            </content>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column demandPopin="true">
+                            <Text text="{i18n>FileName}" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Inactive">
+                            <cells>
+                                <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressSubmit" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

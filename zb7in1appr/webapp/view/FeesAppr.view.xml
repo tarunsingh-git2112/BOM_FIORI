@@ -1,0 +1,124 @@
+
+<mvc:View
+  controllerName="zb7in1appr.controller.FeesAppr"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns:uxap="sap.uxap"
+  xmlns:core="sap.ui.core"
+  xmlns="sap.m"
+  displayBlock="true">
+
+  <Shell>
+    <App>
+      <pages>
+        <Page id="page" title="{i18n>Feesappr}" showNavButton="true" navButtonPress="onPressNavbutton" busyIndicatorDelay="0">
+          <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true">
+            <uxap:headerTitle>
+              <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:expandedHeading>
+                  <Title id="idEmpApptext" text="{i18n>EmployeeNameDetails}" />
+                </uxap:expandedHeading>
+
+                <uxap:expandedContent>
+                  <HBox>
+                    <Text text="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+                    <Text id="idempAppId" />
+                  </HBox>
+                </uxap:expandedContent>
+
+                <uxap:snappedContent>
+                  <Text text="{i18n>EmployeeNameDetails}" />
+                  <Text id="idEmpApptextsnapped" class="sapMTextBold" />
+                </uxap:snappedContent>
+              </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <uxap:headerContent>
+              <HBox justifyContent="SpaceBetween">
+                <FlexBox justifyContent="SpaceBetween">
+                  <VBox>
+                    <HBox>
+                      <Text text="{i18n>Designation}" />
+                      <Text id="idDesignation" />
+                    </HBox>
+                  </VBox>
+                </FlexBox>
+
+                <FlexBox justifyContent="End" alignItems="End">
+                  <VBox>
+                    <HBox>
+                      <Text text="{i18n>Zone}" />
+                      <Text id="idZone" />
+                    </HBox>
+                    <HBox>
+                      <Text text="{i18n>BankBranchCode}" />
+                      <Text id="idBankBranchCode" />
+                    </HBox>
+                  </VBox>
+                </FlexBox>
+              </HBox>
+            </uxap:headerContent>
+
+            <uxap:sections>
+              <uxap:ObjectPageSection title="{i18n>FeesReimbursement}" titleUppercase="false">
+                <uxap:subSections>
+                  <uxap:ObjectPageSubSection title="{i18n>FeesReimbursement}">
+                    <uxap:blocks>
+                      <VBox>
+
+                        <!-- Total Amount -->
+                        <FlexBox id="idtotflexbox" alignItems="Center" justifyContent="Start">
+                          <Text text="{i18n>TotalAmount}" />
+                          <Text id="idtotinput" class="sapUiTinyMarginBegin" />
+                        </FlexBox>
+
+                        <!-- Attachments -->
+                        <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                          <headerToolbar>
+                            <OverflowToolbar>
+                              <content>
+                                <Title text="{i18n>Attachments}" level="H2"/>
+                              </content>
+                            </OverflowToolbar>
+                          </headerToolbar>
+                          <columns>
+                            <Column demandPopin="true">
+                              <Text text="{i18n>FileName}" />
+                            </Column>
+                          </columns>
+                          <items>
+                            <ColumnListItem type="Inactive">
+                              <cells>
+                                <Link text="{AttachModel>FILE_NAME}" href="{AttachModel>URI}" target="_blank"/>
+                              </cells>
+                            </ColumnListItem>
+                          </items>
+                        </Table>
+
+                        <!-- Declaration -->
+                        <FlexBox id="idcheckflex" alignItems="Start" justifyContent="Start">
+                          <CheckBox id="idcheckbox" editable="false" selected="true"/>
+                          <Text text="{i18n>checkdecler}" />
+                        </FlexBox>
+
+                      </VBox>
+                    </uxap:blocks>
+                  </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+              </uxap:ObjectPageSection>
+            </uxap:sections>
+          </uxap:ObjectPageLayout>
+
+          <!-- Footer: buttons hidden because the service is not updatable -->
+          <footer>
+            <OverflowToolbar>
+              <ToolbarSpacer/>
+              <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressStatus" class="sapUiSizeCompact"/>
+              <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressStatus" class="sapUiSizeCompact"/>
+              <Button visible="true" id="idBtnSB" type="Emphasized" text="{i18n>SB}" press="onPressStatus" class="sapUiSizeCompact"/>
+            </OverflowToolbar>
+          </footer>
+        </Page>
+      </pages>
+    </App>
+  </Shell>
+</mvc:View>

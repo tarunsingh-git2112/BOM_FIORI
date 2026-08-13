@@ -1,0 +1,160 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.FestivalAdvAppr"
+    xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+	<Shell>
+		<App>
+			<pages>
+				<Page id="page" title="{i18n>FesAdvappr}" showNavButton="true" navButtonPress="onPressNavbutton">
+       	 <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" >
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>FestivAdvReimbursement}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "" >
+    <uxap:blocks>
+    
+     <f:SimpleForm id="idLFAForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                      <f:content>
+                        <core:Title text=""></core:Title>
+                        <Label text="{i18n>LFAdate}"/>
+                        <DatePicker value="{path:'FestivalAdvLocalMDL>/LastfestivalAvaildate',formatter: '.ondatechange'}" displayFormat="dd/MM/yyyy" editable="false" />
+                        <Label text="{i18n>LFAclosedDate}" class="formHiddenTitle"/>
+                        <DatePicker value="{path:'FestivalAdvLocalMDL>/LastfestivalClosedate',formatter: '.ondatechange'}" displayFormat="dd/MM/yyyy" editable="false"/>
+                      </f:content>
+                    </f:SimpleForm>
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    <uxap:ObjectPageSubSection  titleUppercase="false">
+                  <uxap:blocks>
+                  <VBox >
+                    <f:SimpleForm id="idClaimform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle">
+                      <f:content>
+                        <core:Title text="{i18n>ClaimDetails}" level="H4"></core:Title>
+                        <Label text="{i18n>ClaimYear}"/>
+                        <Input value="{FestivalAdvLocalMDL>/ClaimYear}" editable="false"/>
+                        <Label text="{i18n>LastMonthSalary}"/>
+                        <Input value="{path:'FestivalAdvLocalMDL>/Lastmonthsalary',type:'sap.ui.model.type.Float',formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}" editable="false"/>
+                        <Label text="{i18n>LWD}"/>
+                        <DatePicker value="{path:'FestivalAdvLocalMDL>/LastWorkDay',formatter: '.ondatechange'}" editable="false" displayFormat="dd/MM/yyyy"/>
+                        <Label text="{i18n>DateOfApplication}"/>
+                        <DatePicker value="{path:'FestivalAdvLocalMDL>/DateOfApplication',formatter: '.ondatechange'}" editable="false" displayFormat="dd/MM/yyyy"/>
+                        <Label text="{i18n>FestivalGuaranter}"/>
+                        <Input value="{FestivalAdvLocalMDL>/Guranterpfnum}" editable="false" />
+                         <Label text="{i18n>Sanctionamount}"/>
+                        <Input id ="idsaction" value="{path:'FestivalAdvLocalMDL>/Claimamount',type:'sap.ui.model.type.Float',formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}" editable="false"/>
+                        <core:Title level="H4"></core:Title>
+                        <Label text="{i18n>Festival}"/>
+                        <Input value="{FestivalAdvLocalMDL>/Festival}" editable="false" />
+                        <Label text="{i18n>SuperannuationDate}"/>
+                        <DatePicker value="{path:'FestivalAdvLocalMDL>/SuperDate',formatter: '.ondatechange'}" editable="false" displayFormat="dd/MM/yyyy"/>
+                        <!-- <Label text="{i18n>LimitPerCircular}"/>
+                        <Input value="{FestivalAdvLocalMDL>/Festival}" editable="true" /> -->
+                        <Label text="{i18n>EligibleAmount}"/>
+                        <Input editable="false" value="{path:'FestivalAdvLocalMDL>/Eligiableamount',type:'sap.ui.model.type.Float',formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}"/>
+                        <Label text="{i18n>ClaimAmount}"/>
+                        <Input id="idClaimAmount" value="{path:'FestivalAdvLocalMDL>/Claimamount',type:'sap.ui.model.type.Float',formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}" editable="false"/>
+                        <Label text="{i18n>MonthlyInstallment}"/>
+                        <Input value="{path:'FestivalAdvLocalMDL>/Monthlyinstallment',type:'sap.ui.model.type.Float',formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}" editable="false"/>
+                       
+                      </f:content>
+                    </f:SimpleForm>
+                   <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+	         <headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<Title text="{i18n>Attachments}" level="H2"/>
+                    	</content>
+			</OverflowToolbar>
+		</headerToolbar>
+      <columns>
+      <Column demandPopin="true">
+      <Text text = "{i18n>FileName}" ></Text>
+      </Column>
+      
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+      <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+      
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table> 
+      </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     
+ </uxap:sections>
+           </uxap:ObjectPageLayout>
+       <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+		</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

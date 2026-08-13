@@ -1,0 +1,418 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.BDEAppr"
+    xmlns:mvc="sap.ui.core.mvc"  
+    xmlns:uxap="sap.uxap" 
+    displayBlock="true" 
+    xmlns:f="sap.ui.layout.form" 
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar" 
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+>
+	<Shell>
+		<App>
+			<pages>
+				<Page id="page" title="{i18n>BDEAppr}" showNavButton="true" navButtonPress="onPressNavbutton">
+       	            <!-- <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" > -->
+                    <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			            preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle >
+                                <uxap:expandedHeading>
+                                    <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+                                </uxap:expandedHeading>
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+                                        <Text id="idempAppId"   />	
+                                    </HBox>
+			                    </uxap:expandedContent>
+                                <uxap:snappedContent>
+                                    <Text text ="{i18n>EmployeeNameDetails}"  />
+                                    <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+                                </uxap:snappedContent>
+			                </uxap:ObjectPageDynamicHeaderTitle>
+		                </uxap:headerTitle>
+    
+                        <uxap:headerContent> 
+                                <HBox justifyContent="SpaceBetween">
+                                    <FlexBox justifyContent="SpaceBetween">
+                                        <VBox>
+                                            <HBox>
+                                                <Text text="{i18n>Designation}" />
+                                                <Text id="idDesignation"   />
+                                            </HBox>
+                                            <HBox>
+                                                <Text text="{i18n>Accountno}" />
+                                                <Text id="idAccount"   />
+                                            </HBox>
+                                        </VBox>
+                                    </FlexBox>
+                                    <FlexBox justifyContent="End" alignItems="End">
+                                    <VBox>
+                                    <HBox>
+                                    <Text text="{i18n>Zone}" />
+                                            <Text id="idZone"   />
+                                            </HBox>
+                                    
+                                            <HBox>
+                                            <Text text="{i18n>BankBranchCode}" />
+                                            <Text id="idBankBranchCode"   />
+                                            </HBox>
+                                            </VBox>
+                                    </FlexBox>
+                                </HBox>
+                        </uxap:headerContent>
+                    <uxap:sections>
+                            <uxap:ObjectPageSection titleUppercase="false" title="Request Created">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection title="Request Created" titleUppercase="false">
+                                        <uxap:blocks>
+                                            <VBox>
+                                                <f:SimpleForm id="SimpleFormChange354"
+                                                            editable="true"
+                                                            layout="ResponsiveGridLayout"
+                                                            labelSpanXL="4"
+                                                            labelSpanL="4"
+                                                            labelSpanM="4"
+                                                            labelSpanS="12"
+                                                            adjustLabelSpan="false"
+                                                            emptySpanXL="4"
+                                                            emptySpanL="4"
+                                                            emptySpanM="4"
+                                                            emptySpanS="0"
+                                                            columnsXL="1"
+                                                            columnsL="1"
+                                                            columnsM="1"
+                                                            singleContainerFullSize="false" >
+                                                        <f:content>
+                                                            <core:Title />
+                                                                <Label labelFor="idsaction" text="{i18n>SanctionAmount}" required="true" />
+                                                                <Input id="idsaction"  editable="false"></Input>
+
+                                                                <Label labelFor="idsactionfual" text="{i18n>SanctionAmountfual}" required="true" visible="{BDELocalMDL>/FuelDetailVisible}"/>
+                                                                <Input id="idsactionfual"   visible="{BDELocalMDL>/FuelDetailVisible}"></Input>
+
+                                                                <Label labelFor="idlastmonthamt" text="Sanctioned amount for last month"  />
+                                                                <Input id="idlastmonthamt" editable="false" ></Input>
+                                                                
+                                                                <Label labelFor="idclaimdate" text="Claim For Month"  />
+                                                                <Input id="idclaimdate" editable="false" ></Input>
+
+                                                                <Label labelFor="idrequestdate" text="Request Date"  />
+                                                                <Input id="idrequestdate" editable="false" ></Input>
+
+                                                                <Label labelFor="idclaimamount" text="Available balance for Current Month "  />
+                                                                <Input id="idclaimamount" editable="false" ></Input>
+                                                        </f:content>
+                                                </f:SimpleForm>
+
+                                                <f:SimpleForm editable="true" id="BDEClaimHeader" layout="ColumnLayout" 
+                                                    labelSpanXL="3" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" 
+                                                    emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" 
+                                                    columnsM="1" singleContainerFullSize="false" class="sapUiSizeCompact" visible="{BDELocalMDL>/BDECreateReqVisible}">
+                                                    <f:content>
+                                                        <core:Title text="Eligibility Details" level="H4"></core:Title>
+                                                        <Label text="Position"></Label>
+                                                        <!-- <Input value="{BDEHeaderLocalMDL>/Zposition}" editable="false"></Input> -->
+                                                        <Input value="{BDEHeaderLocalMDL>/PosText} ({BDEHeaderLocalMDL>/Zposition})" editable="false"></Input>
+                                                        <!-- <Label text="BDE Available Balance (Annual)"></Label> -->
+                                                        <Label text="BDE Available Balance"></Label>
+                                                        <!-- <Input value="{BDEHeaderLocalMDL>/AvailBal}" editable="false"></Input> -->
+                                                        <Input value="{BDEHeaderLocalMDL>/BDECurrMonth}" editable="false"></Input>
+                                                        <!-- <Input value="{BDEHeaderLocalMDL>/Eligibility}" editable="false"></Input> -->
+                                                        <Label text="BDE Eligibility (monthly)"></Label>
+                                                        <!-- <Input value="{BDEHeaderLocalMDL>/BdeAmtLastMonth}" editable="false"></Input> -->
+                                                        <Input value="{BDEHeaderLocalMDL>/Eligibility}" editable="false"></Input>
+                                                        <Label text="BDE Total Eligibility (Annual)"></Label>
+                                                        <Input value="{BDEHeaderLocalMDL>/BdeEligibility}" editable="false"></Input>
+                                                        <!-- <core:Title ></core:Title> -->
+                                                        <!-- <Label text="Fuel Eligibility" visible="{BDELocalMDL>/FuelDetailVisible}"></Label> -->
+                                                        <!-- <Input value="{BDEHeaderLocalMDL>/FuelEligibility}" editable="false" visible="{BDELocalMDL>/FuelDetailVisible}"></Input> -->
+                                                        <Label text="Fuel Expenses (BDE)" visible="{BDELocalMDL>/FuelDetailVisible}"></Label>
+                                                        <Input value="{BDEHeaderLocalMDL>/FuelExpBde}" editable="false" visible="{BDELocalMDL>/FuelDetailVisible}"></Input>
+                                                        <Label text="Vehicle Type" visible="{BDELocalMDL>/FuelDetailVisible}"></Label>
+                                                        <Input id="idVehtyp" editable="false" visible="{BDELocalMDL>/FuelDetailVisible}"></Input>
+                                                        <!-- <ComboBox visible="{BDELocalMDL>/FuelDetailVisible}" id="idVehtyp" selectedKey="{BDEHeaderLocalMDL>/VehType}" selectionChange="_onVechicalTypeSelect">
+                                                            <items>
+                                                                <core:Item key="Z2WH" text="Two Wheeler"></core:Item>
+                                                                <core:Item key="Z4WH" text="Four Wheeler"></core:Item>
+                                                            </items>
+                                                        </ComboBox> -->
+                                                        <Label text="Registration No" visible="{BDELocalMDL>/FuelDetailVisible}"></Label>
+                                                        <Input visible="{BDELocalMDL>/FuelDetailVisible}"  id= "idVehNo" editable="false"></Input>
+                                                        <Label text="Fuel Eligibility (Litres)" visible="{BDELocalMDL>/FuelDetailVisible}"></Label>
+                                                        <Input visible="{BDELocalMDL>/FuelDetailVisible}"  id="idVehElg" editable="false"></Input>
+                                                    </f:content>
+                                                </f:SimpleForm>
+                                                  <!-- <Text text =" " /> -->
+
+                                                <Table id="idBDEExpenseTable" inset="false" class="sapUiSizeCompact" mode="None" items="{BDETabModel>/}" visible="{BDELocalMDL>/BDECreateReqVisible}">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="BDE Expenses" level="H4"></Title>
+                                                                <ToolbarSpacer/>
+                                                                <!-- <Button text="Add" icon="sap-icon://add" press="_onAddBDEExpenseTRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                    <layoutData>
+                                                                        <FlexItemData growFactor="1" />
+                                                                    </layoutData>
+                                                                </Button>
+                                                                <Button text="Delete" icon="sap-icon://delete" press="_onDeleteBDEExpenseTRow" type="Reject" class="sapUiContentPadding"></Button> -->
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column>
+                                                            <Text text="Expense Date" />
+                                                        </Column>
+                                                        <Column>
+                                                            <Text text="Expense Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" editable="false" value="{BDETabModel>ExpenseDate}"></DatePicker>
+                                                                <Input change="_onBDEAmtChange" value="{BDETabModel>ExpenseClaimAmount}" editable="false"></Input>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+
+                                                <Table id="idBDEExpenseTCalcTotal" inset="false" class="sapUiSizeCompact" items="{totModel>/}">
+                                                    <columns>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column hAlign="End" demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="TOTAL" />
+                                                                <Text class="sapUiSmallMarginBegin" text="{totModel>Total}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                                <Text text = ""/>
+
+                                                <Table id="idFuelTable" inset="false" class="sapUiSizeCompact" mode="None" items="{FuelTabModel>/}" visible="{BDELocalMDL>/FuelDetailVisible}">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="Fuel Expenses Detail" level="H4"/>
+                                                                <!-- <ToolbarSpacer/>
+                                                                <Button text="Add" icon="sap-icon://add" press="_onAddFuelTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                    <layoutData>
+                                                                        <FlexItemData growFactor="1" />
+                                                                    </layoutData>
+                                                                </Button>
+                                                                <Button text="Delete" icon="sap-icon://delete" press="_onDeleteFuelTabrow" type="Reject" class="sapUiContentPadding"></Button> -->
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                        <columns>
+                                                            <Column>
+                                                                <Text text="Bill No" />
+                                                            </Column>
+                                                            <Column>
+                                                                <Text text="Bill Date" />
+                                                            </Column>
+                                                            <Column>
+                                                                <Text text="Litres" />
+                                                            </Column>
+                                                            <Column>
+                                                                <Text text="Rate" />
+                                                            </Column>
+                                                            <Column>
+                                                                <Text text="Amount" />
+                                                            </Column>
+                                                        </columns>
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Input value="{FuelTabModel>BillNo}" editable="false"></Input>
+                                                                    <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy"  value="{FuelTabModel>BillDate}" editable="false"></DatePicker>
+                                                                    <Input change="_onChangeLitre" value="{FuelTabModel>Litres}" editable="false"></Input>
+                                                                    <Input change="_onChangeRate" value="{FuelTabModel>Rates}" editable="false"></Input>
+                                                                    <Input change="_onFuelAmtChange" editable="false" value="{FuelTabModel>FuelClaim}" ></Input>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                </Table>
+
+                                                <Table id="idFuelExpenseTCalcTotal" inset="false" class="sapUiSizeCompact" visible="{BDELocalMDL>/FuelDetailVisible}">
+                                                    <columns>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column hAlign="End" demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="TOTAL" />
+                                                                <Text class="sapUiSmallMarginBegin" text="{BDELocalMDL>/FuelBillTotalAmt}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+
+                                                <Table id="idBDECalcTotal" inset="false" class="sapUiSizeCompact" visible="{BDELocalMDL>/FuelDetailVisible}">
+                                                    <columns>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                        <Column hAlign="End" demandPopin="true">
+
+                                                        </Column>
+                                                        <Column demandPopin="true">
+
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="" />
+                                                                <Text text="TOTAL CLAIM AMOUNT(BDE+Fuel)" />
+                                                                <Text class="sapUiSmallMarginBegin" text="{BDELocalMDL>/TotalClaimAmt}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+
+                                                <Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>Attachments}" level="H2"/>
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+                                                            <columns>
+                                                                <Column demandPopin="true">
+                                                                    <Text text = "{i18n>FileName}" ></Text>
+                                                                </Column>
+                                                            </columns>
+                                                                <items>
+                                                                    <ColumnListItem type="Inactive" >
+                                                                        <cells>
+                                                                            <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+                                                                        </cells>
+                                                                    </ColumnListItem>
+                                                                </items>
+                                                </Table>
+                                            </VBox>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{BDEClaimHistoryModel>/}">
+                                            <columns>
+                                                <Column >
+                                                    <Text text="ReqID" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Claim Raise Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Claimed Month" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Amount Claimed" />
+                                                </Column>
+                                                <Column >
+                                                    <Text text="Sanctioned Amount" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Aproval Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Status" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Remarks" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="CBS Status" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{path: 'BDEClaimHistoryModel>RequestId', formatter: 'reimbursement7in1.model.formatter.typeFontChange'}"></Text>
+                                                        <!-- <Text text="{path: 'BDEClaimHistoryModel>RequestDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <Text text="{path: 'BDEClaimHistoryModel>RequestDate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text>
+                                                        <Text text="{path: 'BDEClaimHistoryModel>ClaimDate', formatter: 'reimbursement7in1.model.formatter.claimMonth'}"></Text>
+                                                        <Text text="{BDEClaimHistoryModel>PlannedAmount}"></Text>
+                                                        <Text text="{path: 'BDEClaimHistoryModel>SanctionAmt', formatter: 'reimbursement7in1.model.formatter.formatSanctionAmt'}"></Text>
+                                                        <Text text="{path: 'BDEClaimHistoryModel>SanctionDate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text>
+                                                        <Text text="{BDEClaimHistoryModel>ClaimStatusText}"></Text>
+                                                        <Text text="{BDEClaimHistoryModel>RejectionComments}"></Text>
+                                                        <Text text="{path: 'BDEClaimHistoryModel>CbsStatus', formatter: 'reimbursement7in1.model.formatter.formatCBSStatus'}"></Text>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                </uxap:sections>
+           </uxap:ObjectPageLayout>
+            <footer>
+                <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="Approve" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/> 
+                </OverflowToolbar>
+            </footer>
+		    </Page>
+	    </pages>
+		</App>
+	</Shell>
+</mvc:View>

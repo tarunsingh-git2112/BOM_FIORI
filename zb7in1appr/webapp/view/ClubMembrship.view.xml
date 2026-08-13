@@ -1,0 +1,133 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.ClubMembrship"
+    xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+	<Shell>
+		<App>
+			<pages>
+				<Page id="page" title="{i18n>Clubmem}" showNavButton="true" navButtonPress="onPressNavbutton">
+       	 
+          	 <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" >
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="Position :" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>ClubReimbursement}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>ClubReimbursement}" >
+    <uxap:blocks>
+    <VBox >
+     <Table id="idClaimeremTable" inset="false"  items="{oClubModel>/}" mode="None" growing="true" >
+
+        <columns>
+       <Column demandPopin="true" width="6em">
+      <Text text = "{i18n>ClubBookingDate}"></Text>
+      </Column> 
+      <Column demandPopin="true" width="6em">
+      <Text text = "{i18n>ApplicationDate}"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "{i18n>ClubName}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+      <Text text = "{i18n>ClubAddress}"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "{i18n>MembershipValidityStartDate}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Small" width="8em">
+      <Text text = "{i18n>MembershipValidityEndDate}"></Text>
+      </Column>
+      </columns>
+      <items>
+      <ColumnListItem >
+      <cells>
+      <!-- <DatePicker value="{path:'oClubModel>ClubhouseApplicationdate', type:'sap.ui.model.type.Date', formatOptions: { style: 'medium', strictParsing: true}}" editable="false" /> -->
+      <Input value="{oClubModel>ClubhouseClubbookingdate}" editable="false"></Input>
+      <Input value="{oClubModel>ClubhouseApplicationdate}" editable="false"></Input>
+      <ComboBox items="{clubnameModel>/}" selectedKey="{oClubModel>ClubhouseClubaddress}" change="handleClubnamechange" >
+      <core:Item key="{clubnameModel>ClubAddress}" text="{clubnameModel>ClubName}"/>
+      </ComboBox>
+      <TextArea value="{oClubModel>ClubhouseClubaddress}" editable="false"/>
+      <DatePicker value="{path:'oClubModel>ClubhouseMembvalidstratdate'}" valueFormat="dd.MM.yyyy" editable="true" change="onchangestartdate"/>
+      <DatePicker value="{path:'oClubModel>ClubhouseMembvalidenddate'}" editable="false"/>
+     
+      </cells>
+      </ColumnListItem>
+      </items>
+</Table>
+</VBox> 
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     
+ </uxap:sections>
+           </uxap:ObjectPageLayout>
+       <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+	</Page>
+	</pages>
+		</App>
+	</Shell>
+</mvc:View>

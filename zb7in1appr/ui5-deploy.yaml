@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zb7in1appr
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: sapbomdev
+          url: http://sapbomdev:8000
+          client: '100'
+        app:
+          name: ZB7IN1APPR
+          description: Reimbursement Approver
+          package: ZBOM_FIORI
+          transport: S4DK927902
+        exclude:
+          - /test/
+          - /localService/

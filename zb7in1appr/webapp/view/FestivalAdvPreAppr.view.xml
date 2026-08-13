@@ -1,0 +1,107 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.FestivalAdvPreAppr"
+    xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+	<Shell>
+		<App>
+			<pages>
+				<Page id="page" title="{i18n>FesPreappr}" showNavButton="true" navButtonPress="onPressNavbutton">
+       	 <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" >
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>FestivpreReimbursement}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>FestivpreReimbursement}" >
+    <uxap:blocks>
+    <VBox >
+       <f:SimpleForm id="idFormPreClosure" editable="true" layout="ColumnLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="true">
+                                        <f:content>
+                                            <core:Title level="H4"></core:Title>
+                                            <Label text="Outstanding Balance"></Label>
+                                            <Input editable="false" value="{FestivalAdvPreLocalMDL>/FestadvprecloserOutstandingba}" width="50%"></Input>
+                                            <Label text="Festival Adv SYS No."></Label>
+                                            <Input editable="false" value="{FestivalAdvPreLocalMDL>/FestadvprecloserFestivalsysno}" width="50%"></Input>
+                                            <Label text="Amount to be Paid"></Label>
+                                            <Input id="idsaction" editable="false" required="true" value="{FestivalAdvPreLocalMDL>/FestadvprecloserAmountpaid}" width="50%" submit="onEnterAmount"></Input>
+                                            <Label text=""></Label>
+                                            <CheckBox id="idcheckbox" text="I am maintaining sufficient amount to close festival advance" wrapping="true" editable="false" />
+                                        </f:content>
+                                    </f:SimpleForm>
+
+    </VBox> 
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     
+ </uxap:sections>
+           </uxap:ObjectPageLayout>
+       <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+		</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>

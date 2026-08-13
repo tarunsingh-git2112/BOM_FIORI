@@ -1,0 +1,199 @@
+<mvc:View
+    controllerName="zb7in1appr.controller.CurtainAppr"
+    xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+	<Shell>
+		<App>
+			<pages>
+				<Page id="page" title="{i18n>Curtappr}" showNavButton="true" navButtonPress="onPressNavbutton">
+       	 <uxap:ObjectPageLayout id="ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" >
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idempAppId"   />	
+            </HBox>
+            
+            
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped"  class="sapMTextBold" />		
+            </uxap:snappedContent>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation"   />
+                </HBox>
+        <HBox >
+          <Text text="{i18n>Accountno}" />
+				<Text id="idAccount"   />
+                </HBox>
+              </VBox>
+        </FlexBox>
+        <FlexBox justifyContent="End" alignItems="End">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Zone}" />
+				<Text id="idZone"   />
+                </HBox>
+        
+                <HBox >
+				<Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"   />
+                </HBox>
+                </VBox>
+        </FlexBox>
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "{i18n>CurtainReimbursement}" titleUppercase="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection title = "{i18n>CurtainReimbursement}" >
+    <uxap:blocks>
+    <VBox >
+      <f:SimpleForm id="SimpleFormChange354"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+   <f:content>
+ <core:Title />
+    
+    <Label text="{i18n>Eligibility}"/>
+     <Input id="ideligibility" editable="false" width="50%"></Input>
+     <Label text="Sanction Amount" required="true"/>
+     <Input id="idsaction" width="50%" editable="false"></Input>
+     </f:content>
+  </f:SimpleForm>
+   
+
+    <Panel  id="idreimbershpanel">
+    
+    <Table id="idClaimeremTable" inset="false"  items="{oCurremModel>/}" mode="None" growing="true" >
+
+        <columns>
+      <Column demandPopin="true" width="8em">
+      <Text text = "{i18n>MarchantName}"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+      <Text text = "{i18n>MarchantGSTN}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>BillNo}"></Text>
+      </Column>
+      <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+      <Text text = "{i18n>Billamount}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Small" width="6em">
+      <Text text = "{i18n>SGST}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>CGST}"></Text>
+      </Column>
+      <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+      <Text text = "{i18n>IGST}"></Text>
+      </Column>
+      </columns>
+      <items>
+      <ColumnListItem >
+      <cells>
+      <Input value="{oCurremModel>MerchantName}" editable="false"/>
+      <Input value="{oCurremModel>MerchantGstin}" editable="false"/>
+      <Input value="{oCurremModel>BillNo}" editable="false"/>
+      <Input value="{oCurremModel>BillAmount}" editable="false"/>
+      <Input value="{oCurremModel>Sgst}" editable="false"/>
+      <Input value="{oCurremModel>Cgst}" editable="false"/>
+      <Input value="{oCurremModel>Igst}" editable="false"/>
+      </cells>
+      </ColumnListItem>
+      </items>
+</Table>
+<FlexBox id="idtotflexbox" 
+				alignItems="Center"
+				justifyContent="Center">
+				 <Text text="{i18n>TotalAmount}"></Text>
+     <Input id="idtotinput" editable="false"></Input>
+</FlexBox>
+   
+    </Panel>
+  
+<Table id="idAttachTable" inset="true"  items="{AttachModel>/}">
+	<headerToolbar>
+			<OverflowToolbar>
+				<content>
+					<Title text="{i18n>Attachments}" level="H2"/>
+                    	</content>
+			</OverflowToolbar>
+		</headerToolbar>
+      <columns>
+      <Column demandPopin="true">
+      <Text text = "{i18n>FileName}" ></Text>
+      </Column>
+      
+      </columns>
+      <items>
+      <ColumnListItem type="Inactive" >
+      <cells>
+      <Link text="{AttachModel>FileName}" press="handleLinkPress"></Link>
+      
+      </cells>
+      </ColumnListItem>
+      </items>
+      </Table>
+    <FlexBox id="idcheckflex" alignItems="Start" 
+				justifyContent="Start">
+	
+   <CheckBox id="idcheckbox" editable="false" selected="true"></CheckBox>  
+   <Text text="{i18n>checkdecler}" />
+</FlexBox>    
+</VBox> 
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+
+     
+ </uxap:sections>
+           </uxap:ObjectPageLayout>
+       <footer>
+                   <OverflowToolbar>
+				<ToolbarSpacer/>
+                        <Button visible="true" id="idBtnApprove" type="Accept" text="{i18n>Approve}" press="onPressAppr" class="sapUiSizeCompact"/>
+                        <Button visible="true" id="idBtnReject" type="Reject" text="{i18n>Reject}" press="onPressReject" class="sapUiSizeCompact"/> 
+                       	</OverflowToolbar>
+                </footer>
+		</Page>
+			</pages>
+		</App>
+	</Shell>
+</mvc:View>
