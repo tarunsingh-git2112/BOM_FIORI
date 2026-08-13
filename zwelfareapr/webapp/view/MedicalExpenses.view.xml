@@ -1,0 +1,186 @@
+<mvc:View
+    controllerName="zwelfareapr.controller.MedicalExpenses"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Advance against Reimbursement of Hospital Expenses Approval Details " class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {MedicalExpensesLocalMDL>/Ename}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {MedicalExpensesLocalMDL>/Ename}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {MedicalExpensesLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {MedicalExpensesLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {MedicalExpensesLocalMDL>/CadreDesignation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone: {MedicalExpensesLocalMDL>/ZzoneText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Account No: {MedicalExpensesLocalMDL>/Accountno}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {MedicalExpensesLocalMDL>/ZbranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox justifyContent="Start">
+                            <ObjectStatus text="Position: {MedicalExpensesLocalMDL>/Plans}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection visible="{MedicalExpensesLocalMDL>/DetailsVisible}">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label id="idAccntnumlbl" text="Account No" visible="false" required="true"/>
+                                                    <Input id="idAccntnum"  value="{MedicalExpensesLocalMDL>/ZdebAccno}" visible="false" change="onChangeAccNo"/>
+                                                    <Label text="Total Insurance Amount" />
+                                                    <Input id="idTotal" value="{MedicalExpensesLocalMDL>/TotalInsAmt}" editable="false" />
+                                                    <Label text="Major Treatment" />
+                                                    <Input id="idmajor" value="{MedicalExpensesLocalMDL>/MajorTreatment}" editable="false" />
+                                                    <Label text="Enter Other Treatments" />
+                                                    <Input id="idTreat" value="{MedicalExpensesLocalMDL>/OtherDisease}" editable="false" />
+                                                    <Label text="Self/Dependent" />
+                                                    <Label text="Self/Dependent" />
+                                                    <Input id="idself" value="{MedicalExpensesLocalMDL>/SelfDependent}" editable="false" />
+                                                    <Label text="Relationship" />
+                                                    <Input id="idrelation" value="{MedicalExpensesLocalMDL>/Relationship}" editable="false" />
+                                                    <Label text="Eligible Amount Max Allowed" />
+                                                    <Input id="idEligibleAmt" value="{MedicalExpensesLocalMDL>/Eligibleamount}" editable="false" />
+                                                    <Label text="Number of Application" />
+                                                    <Input id="idNoApp" value="{EligibleamountLocalMDL>/NoOfRequest}" editable="false" />
+                                                    <Label text="Claim Date" />
+                                                    <Input id="idclaimdate" value="{path: 'MedicalExpensesLocalMDL>/ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <Label text="Date of Bills" />
+                                                    <Input id="iddateofbills" value="{path: 'MedicalExpensesLocalMDL>/BillsDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false" />
+                                                    <Label text="Total Expenditure" />
+                                                    <Input id="idtotalexp" value="{MedicalExpensesLocalMDL>/TotalExpenditure}" editable="false" />
+                                                    <Label text="Claim Amount" />
+                                                    <Input id="idclaimamt" value="{MedicalExpensesLocalMDL>/ClaimAmt}" editable="false" />
+                                                    <Label text="Claim Type" />
+                                                    <Input id="idClaimType" value="{MedicalExpensesLocalMDL>/ClaimType}" editable="false" />
+                                                    <Label text="Remarks" />
+                                                    <Input id="idRemarks" value="{MedicalExpensesLocalMDL>/Remarks}" editable="false" />
+                                                    <Label text="Sanctioned Amount" />
+                                                    <Input id="idSanAmt" value="{MedicalExpensesLocalMDL>/SanctionAmt}" type="Number" editable="true"/>
+                                                    <Label text="Sanctioned Approver Number" />
+                                                    <Input id="idSan" value="{MedicalExpensesLocalMDL>/SanctionedApproverPf}" type="Number" editable="true" visible="false" />
+                                                </f:content>
+                                            </f:SimpleForm>
+                                            <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Bills Attached" level="H2" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column demandPopin="true">
+                                                        <Text text="File Name" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Inactive">
+                                                        <cells>
+                                                            <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                            <!-- <Title text="Note" level="H6"/> -->
+                                            <MessageStrip id="idMessageupload" visible="{MedicalExpensesLocalMDL>/ApproverAttachment}" text="Kindly upload Note in .PDF, .PNG, .JPEG/.JPG format only." type="Information" showIcon="true" showCloseButton="false" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                visible="{MedicalExpensesLocalMDL>/ApproverAttachment}"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="false"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idMEFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button id="idMEBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button id="idMEBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

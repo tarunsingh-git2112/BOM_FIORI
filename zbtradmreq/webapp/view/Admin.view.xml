@@ -1,0 +1,209 @@
+<mvc:View controllerName="zbtradmreq.controller.Admin"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:ui="sap.ui.table"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="{i18n>title}">
+        <uxap:ObjectPageLayout id="ObjectPageLayout" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="onChangeSection">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                    <uxap:expandedHeading>
+                        <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title id="TitleName0" text="Name: {oReqModel>/Sname}" />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title id="TitleName1" text="Name: {oReqModel>/Sname}" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title id="TitlePF" text="PF Number: {oReqModel>/Pernr}" wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title id="TitlePF1" text="PF Number: {oReqModel>/Pernr}" wrapping="true" />
+                    </uxap:snappedContent>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+            <uxap:sections>
+                <!-- Forecast Tab -->
+                <uxap:ObjectPageSection titleUppercase="false" id="goals" title="Apply Request">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="goalsSS1" titleUppercase="false">
+                            <uxap:blocks>
+                                <VBox >
+                                    <f:SimpleForm id="SimpleFormChangeApplication" editable="true" layout="ResponsiveGridLayout" title="Application" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false">
+                                        <f:content>
+                                            <core:Title text="" />
+                                            <Label text="Application Type"/>
+                                            <Select id="idAptype" forceSelection="false" selectedKey="{oReqModel>/ReqTrType}" change="onSelectApptype">
+                                                <core:Item key="New" text="New" />
+                                                <core:Item key="Modified" text="Modified" enabled="{path:'oReqModel>/Persk',formatter:'.formatter.forOfficer'}"/>
+                                            </Select>
+                                            <Label text="Application Request Id" required="true"/>
+                                            <Input id="idAtreqid" value="{oReqModel>/ReqTrRefReqid}"/>
+                                        </f:content>
+                                    </f:SimpleForm>
+                                    <f:SimpleForm id="idPreferences" title="Preferences" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="3" columnsM="3" maxContainerCols="3">
+                                        <f:content>
+                                            <core:Title text="" />
+                                            <Label text="Zone1" />
+                                            <Input id="idBranch1" value="{oReqModel>/BranchText1}({oReqModel>/Zbranch1})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Zone2" />
+                                            <Input id="idBranch2" value="{oReqModel>/BranchText2}({oReqModel>/Zbranch2})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Zone3" />
+                                            <Input id="idBranch3" value="{oReqModel>/BranchText3}({oReqModel>/Zbranch3})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <!-- <Label text="Branch4" />
+                                            <Input id="idBranch4" value="{oReqModel>/BranchText4}({oReqModel>/Zbranch4})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch5" />
+                                            <Input id="idBranch5" value="{oReqModel>/BranchText5}({oReqModel>/Zbranch5})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch6" />
+                                            <Input id="idBranch6" value="{oReqModel>/BranchText6}({oReqModel>/Zbranch6})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch7" />
+                                            <Input id="idBranch7" value="{oReqModel>/BranchText7}({oReqModel>/Zbranch7})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch8" />
+                                            <Input id="idBranch8" value="{oReqModel>/BranchText8}({oReqModel>/Zbranch8})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch9" />
+                                            <Input id="idBranch9" value="{oReqModel>/BranchText9}({oReqModel>/Zbranch9})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" />
+                                            <Label text="Branch10" />
+                                            <Input id="idBranch10" value="{oReqModel>/BranchText10}({oReqModel>/Zbranch10})" valueHelpRequest="onValueHelpReqZB($event, 'AR')" showValueHelp="true" valueHelpOnly="true" /> -->
+
+                                            <core:Title text="" />
+
+                                            <Label text="Zone1" />
+                                            <Text text="{oReqModel>/ZoneText1}({oReqModel>/Zzone1})" />
+                                            <Label text="Zone2" />
+                                            <Text text="{oReqModel>/ZoneText2}({oReqModel>/Zzone2})" />
+                                            <Label text="Zone3" />
+                                            <Text text="{oReqModel>/ZoneText3}({oReqModel>/Zzone3})" />
+                                            <!-- <Label text="Zone4" />
+                                            <Text text="{oReqModel>/ZoneText4}({oReqModel>/Zzone4})" />
+                                            <Label text="Zone5" />
+                                            <Text text="{oReqModel>/ZoneText5}({oReqModel>/Zzone5})" />
+                                            <Label text="Zone6" />
+                                            <Text text="{oReqModel>/ZoneText6}({oReqModel>/Zzone6})" />
+                                            <Label text="Zone7" />
+                                            <Text text="{oReqModel>/ZoneText7}({oReqModel>/Zzone7})" />
+                                            <Label text="Zone8" />
+                                            <Text text="{oReqModel>/ZoneText8}({oReqModel>/Zzone8})" />
+                                            <Label text="Zone9" />
+                                            <Text text="{oReqModel>/ZoneText9}({oReqModel>/Zzone9})" />
+                                            <Label text="Zone10" />
+                                            <Text text="{oReqModel>/ZoneText10}({oReqModel>/Zzone10})" /> -->
+                                            <!-- <core:Title text="" visible="Hide"/>
+                                            <Label text="City Agglomeration ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText1}({oReqModel>/CityAgglom1})" />
+                                            <Label text="City Agglomeration ">
+                                                <layoutData> -->
+                                                    <!-- <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText2}({oReqModel>/CityAgglom2})" />
+                                            <Label text="City Agglomeration ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText3}({oReqModel>/CityAgglom3})" />
+                                            <Label text="City Agglomeration  "> -->
+                                                <!-- <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText4}({oReqModel>/CityAgglom4})" />
+                                            <Label text="City Agglomeration  ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText5}({oReqModel>/CityAgglom5})" />
+                                            <Label text="City Agglomeration  ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText6}({oReqModel>/CityAgglom6})" />
+                                            <Label text="City Agglomeration  ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label> -->
+                                            <!-- <Text text="{oReqModel>/CityAgglomText7}({oReqModel>/CityAgglom7})" />
+                                            <Label text="City Agglomeration  ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText8}({oReqModel>/CityAgglom8})" />
+                                            <Label text="City Agglomeration  ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData> -->
+                                            <!-- </Label>
+                                            <Text text="{oReqModel>/CityAgglomText9}({oReqModel>/CityAgglom9})" />
+                                            <Label text="City Agglomeration   ">
+                                                <layoutData>
+                                                    <l:GridData span="XL6 L6 M6 S6"/>
+                                                </layoutData>
+                                            </Label>
+                                            <Text text="{oReqModel>/CityAgglomText10}({oReqModel>/CityAgglom10})" /> -->
+                                        </f:content>
+                                    </f:SimpleForm>
+
+                                    <f:SimpleForm id="reason" editable="true" layout="ResponsiveGridLayout" title="Additional Details" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="3" columnsL="2" columnsM="2" singleContainerFullSize="false">
+                                        <f:content>
+                                            <core:Title text="" />
+                                            <Label required="true" text="Reason" />
+                                            <Input id="idReason" value="{oReqModel>/Reason}" showValueHelp="true" valueHelpRequest="onValueHelpReqZB($event, 'R')" valueHelpOnly="true" />
+                                            <Label text="Reason Description" />
+                                            <TextArea id="idReasonD" value="{oReqModel>/ReasonText}" maxLength="100" showExceededText="true" valueState="{= ${oReqModel>/ReasonText}.length > 100 ? 'Error' : 'None' }" valueStateText="Description Limit Exceeded " showValueStateMessage="true">
+                                            </TextArea>
+                                        </f:content>
+                                    </f:SimpleForm>
+
+                                    <UploadCollection 
+                                        id="UploadCollection" 
+                                        maximumFilenameLength="50" 
+                                        maximumFileSize="10" 
+                                        multiple="true" 
+                                        sameFilenameAllowed="false" 
+                                        instantUpload="false" 
+                                        fileType="pdf,jpg" 
+                                        uploadUrl="/sap/opu/odata/sap/ZTR_ADMIN_INTER_OFF_TRANSFER_SRV/AttachmentSet" 
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" 
+                                        change="onAttachmentPress" 
+                                        fileDeleted="onFileDeleted" 
+                                        filenameLengthExceed="onFilenameLengthExceed" 
+                                        fileSizeExceed="onFileSizeExceed" 
+                                        typeMissmatch="onTypeMissmatch" 
+                                        uploadComplete="onUploadComplete" 
+                                        beforeUploadStarts="onBeforeUploadStarts" 
+                                        uploadEnabled="true"/>
+                                </VBox>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+            <Bar design="Auto">
+                <contentMiddle />
+                <contentRight>
+                    <Button id="idSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="true"/>
+                    <Button id="idCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" enabled="true"/>
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

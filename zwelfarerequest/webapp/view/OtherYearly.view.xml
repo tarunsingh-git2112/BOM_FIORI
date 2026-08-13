@@ -1,0 +1,264 @@
+<mvc:View 
+    controllerName="zwelfarerequest.controller.OtherYearly"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+    <pages>
+        <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" 
+                title="Other Yearly Scheme" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <FlexBox>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <!-- <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button> -->
+                                     <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                    <!-- <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button> -->
+                                </FlexBox>
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {OtherYearlyLocalMDL>/Ename}"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {OtherYearlyLocalMDL>/Ename}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {=${OtherYearlyLocalMDL>/OtherPernr}==='00000000'?${OtherYearlyLocalMDL>/Pernr}:${OtherYearlyLocalMDL>/OtherPernr}}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1"  text="PF Number: {=${OtherYearlyLocalMDL>/OtherPernr}==='00000000'?${OtherYearlyLocalMDL>/Pernr}:${OtherYearlyLocalMDL>/OtherPernr}}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>                        
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {OtherYearlyLocalMDL>/CadreText}({OtherYearlyLocalMDL>/Cadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {OtherYearlyLocalMDL>/ZoneText}({OtherYearlyLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Account No: {OtherYearlyLocalMDL>/AccNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {OtherYearlyLocalMDL>/BranchText}({OtherYearlyLocalMDL>/Branch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                    </uxap:headerContent>  
+                     <uxap:sections>
+            <uxap:ObjectPageSection title="CREATE REQUEST" showTitle="true" visible="true">
+              <uxap:subSections >
+                <uxap:ObjectPageSubSection visible="true" >
+                
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection title="Scheme Details">
+                  <uxap:blocks>
+                    <Panel>
+                    <f:SimpleForm editable="true">
+                    <Label text="Scheme Name" required="true"></Label>
+                    <ComboBox id="idComboScheme" selectedKey ="{OtherYearlyLocalMDL>/Schty}" value="{OtherYearlyLocalMDL>/Schnm}" items="{OtherYearlyLocalMDL>/SchemeNav/results}" change="onChangeSceme" width="40%">
+                              <core:ListItem key="{OtherYearlyLocalMDL>Schty}" text="{OtherYearlyLocalMDL>Schnm}" ></core:ListItem>
+                    </ComboBox>
+                    </f:SimpleForm>
+                      <Table id="idOtherYearlyTable" inset="false" items="{path:'schemeTableModel>/', templateShareable:false}" mode="SingleSelectLeft" growing="true" visible="true">
+                        <headerToolbar>
+                          <OverflowToolbar>
+                            <content>
+                              <Title text="Request" level="H2"/>
+                              <ToolbarSpacer />
+                              <Button text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem"></Button>
+                              <Button text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteItem"></Button>
+                            </content>
+                          </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                          <!-- <Column demandPopin="true"   width="8em">
+                            <Text text = "{i18n>Scheme Name}" ></Text>
+                          </Column> -->
+                           <Column demandPopin="true"   width="8em">
+                            <Text text = "{i18n>Name}" ></Text>
+                          </Column>
+                          <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                            <Text text = "{i18n>DOB}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Small" width="6em">
+                            <Text text = "{i18n>Gender}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text = "{i18n>Age}"></Text>
+                          </Column>
+                             <Column demandPopin="true"   width="8em">
+                            <Text text = "{i18n>PHY Status}" ></Text>
+                          </Column>
+                          <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                            <Text text = "Confirmation Status"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Small" width="8em">
+                            <Text text = "{i18n>Date of Expense}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text = "{i18n>Claim Amount}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text = "{i18n>Comments}"></Text>
+                          </Column>
+                        </columns>
+                        <items>
+                          <ColumnListItem >
+                            <cells>
+                            <!-- <Input id="idname" value="{OtherYearlyLocalMDL>Schnm}" editable="false"/> -->
+                            <!-- <Input id="idClaimtype" value = "{OtherYearlyLocalMDL>DepTxt}"  change="onChangeDependent" width="100%"/> -->
+                                <ComboBox id="idClaimtype" items="{path:'OtherYearlyLocalMDL>/HeadSelfNav/results', templateShareable:false}" selectedKey="{schemeTableModel>DepTyp}"
+                                change="onClaimDependent">
+                                <items>
+                                <core:Item key="{OtherYearlyLocalMDL>DepKey}" text="{OtherYearlyLocalMDL>DepTxt}-{OtherYearlyLocalMDL>Ename}"/>
+                                </items>
+                                </ComboBox>
+                            <Input id="idDOB" value="{path:'schemeTableModel>DtBirth',type:'sap.ui.model.type.DateTime', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}}" editable="false"/>
+                            <Input id="idGender" value="{schemeTableModel>GenderText}" editable="false"/>
+                            <Input id="idAge" value="{schemeTableModel>Age}" editable="false"/>
+                            <Input id="idphystatus" value="{schemeTableModel>PhyStatus}" editable="false"/>
+                            <Input id="idConfirmationstatus" value="{schemeTableModel>ConfStatus}" editable="false"/>
+                            <DatePicker id="idDate" maxDate="{oVisibleMdl>/oMaxDate}" value="{path: 'schemeTableModel>DtExpense', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                            <Input id="idAmt" value="{schemeTableModel>ClaimAmt}" maxLength="06" editable="true" change="onchangenumber"/>
+                            <Input id="comments" value="{schemeTableModel>Comm}" editable="true"/>
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table>
+
+                    
+                     <f:SimpleForm  id="idform" editable="true"  visible= "false" layout="ResponsiveLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+                      <f:content>
+                        <Label text="Sum of Claim Amount"/>
+                        <Input id="totalsum" value="{OtherYearlyLocalMDL>/TotClAmt}" editable="false" width="50%"/>
+                        <Label text="Eligibilty Amount"/>
+                        <Input id="eligibleamt" value="{OtherYearlyLocalMDL>/EligAmt}" editable="false" width="50%"/>
+                         
+                      </f:content>
+                    </f:SimpleForm >
+                 <CheckBox text="I Confirm that above information is correct as per best of my knowledge." wrapping="true" id="idcheck" valueState="Information" select="onChangeBox" visible="{=${OtherYearlyLocalMDL>/Schnm}===''?false:true}"/>
+            
+                    </Panel>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection title="ATTACHMENTS">
+                <uxap:blocks>
+            <VBox >
+                    <MessageStrip id="idMessageupload" text="Please attach the Receipts with Filetypes .PDF, .JPG and .JPEG" type="Warning"
+										    showIcon="true" showCloseButton="false"/>
+
+                    <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"/>
+                                                </VBox>
+                    
+                </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection titleUppercase="false"  title="CLAIM HISTORY" visible="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection title="CLAIM HISTORY"  titleUppercase="false">
+                  <uxap:blocks>
+                  <ScrollContainer vertical="true">
+                    <Table id="idClaimHistoryTable"  inset="false" class="sapUiSizeCompact" items="{OtherYearlyHistoryMDL>/}">
+                      <columns>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="13rem">
+                          <Text text="Req Id" wrapping="true" />
+                        </Column>
+                         <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Pernr" wrapping="true" />
+                        </Column>
+                        <!-- <Column demandPopin="true">
+                          <Text text="Scheme Type" wrapping="true" />
+                        </Column> -->
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Scheme name" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Approval Date" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Amount Claimed" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="CBS Status" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Claim Status" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                          <Text text="Reject Reason" />
+                        </Column>
+                      </columns>
+                      <items>
+                        <ColumnListItem>
+                          <cells>
+                            <Text text="{OtherYearlyHistoryMDL>ReqId}" wrapping="true" width="13rem"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>Pernr}" wrapping="true" width="8rem"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>Schnm}" wrapping="true" width="8rem"></Text>
+                            <Text width="8rem" text="{path: 'OtherYearlyHistoryMDL>SanctionDate3', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>TotClAmt}" wrapping="false" width="8rem"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>CbsExStatus}" wrapping="true" width="8rem"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>ReqStText}" wrapping="true" width="8rem"></Text>
+                            <Text text="{OtherYearlyHistoryMDL>RejReason}" wrapping="true" width="8rem"></Text>
+                          </cells>
+                        </ColumnListItem>
+                      </items>
+                    </Table>
+                    </ScrollContainer>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <!-- <footer>
+          <Bar design="Auto">
+            <contentMiddle />
+            <contentRight>
+              <Button id="idSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit"  class="sapUiSizeCompact" visible="{oVisibleMdl>/SubmitVisible}" enabled="{=${OtherYearlyLocalMDL>/Schnm}===''?false:true}"/>
+              <Button  id="idCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" visible="{oVisibleMdl>/SubmitVisible}" enabled="{=${OtherYearlyLocalMDL>/Schnm}===''?false:true}"/>
+            </contentRight>
+          </Bar>
+        </footer>                -->
+          <footer>
+            <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+              <content>
+                <ToolbarSpacer />
+                <Button id="idSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit"  class="sapUiSizeCompact" visible="{oVisibleMdl>/SubmitVisible}" enabled="{=${OtherYearlyLocalMDL>/Schnm}===''?false:true}"/>
+                <Button  id="idCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" visible="{oVisibleMdl>/SubmitVisible}" enabled="{=${OtherYearlyLocalMDL>/Schnm}===''?false:true}"/>
+              </content>
+            </OverflowToolbar>
+          </footer>
+        </Page>
+    </pages>
+    </App>
+</mvc:View>

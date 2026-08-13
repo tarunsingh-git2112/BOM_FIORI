@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog contentWidth="30rem" title="Employee PF No">
+
+<SearchField id="idSrchPf" class="sapUiResponsiveMargin" width="20rem"  search="onSearch"></SearchField>
+<HBox >
+<CheckBox id="idBranchchk" select="fnSelectCheckBox" text="Branch Specific"  class="sapUiTinyMargin sapUiResponsiveMargin"/>
+<CheckBox id="idZonechk" select="fnSelectCheckBoxzone" text="Zone Specific"  class="sapUiTinyMargin sapUiResponsiveMargin"/>     
+</HBox>
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="idtable"
+		items="{/ZCDS_C_HR_PERNR_F4}" >
+        	
+		<ColumnListItem id="template" press="onConfirm" type="Active"> 
+		<cells>
+				<Text text="{PERNR}"/>
+				<Text text="{NAME}"/>
+                <Text text="{BRANCH}"/>
+                <Text text="{ZZONE}"/>
+                <Text text="{CADRE}"/>
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="PF NO"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Description"/>
+				</header>
+			</Column>
+            <Column width="6rem">
+				<header>
+					<Text text="Branch Name"/>
+				</header>
+			</Column>
+            <Column width="5rem">
+				<header>
+					<Text text="Zone"/>
+				</header>
+			</Column>
+            <Column width="5rem">
+				<header>
+					<Text text="Cadre"/>
+				</header>
+			</Column>
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnCancel"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>

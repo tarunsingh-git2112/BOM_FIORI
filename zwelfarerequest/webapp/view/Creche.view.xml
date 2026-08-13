@@ -1,0 +1,211 @@
+<mvc:View controllerName="zwelfarerequest.controller.Creche"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic"
+  xmlns:u="sap.ui.unified"
+  xmlns:t="sap.ui.table"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="CRECHE FACILITY" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+            
+        <IconTabBar id="idIconTabBarNoIcons" class="sapUiResponsiveContentPadding" select="onChangeSection">
+            <items>
+                <IconTabFilter text="CRECHE REIMBURSEMENT" key="Details">
+                    <VBox >
+                        <OverflowToolbar >
+                            <!-- <Title text="" /> -->
+                                <ToolbarSpacer/>
+                                <Button id="idOthersSwitchUserBtn" text="{i18n>SwitchUser}" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                <!-- <Button id="idSelfSwitchUserBtn" text="{i18n>Self}" type='Transparent' press="onPressSelfUser"></Button> -->
+                        </OverflowToolbar>
+                        <f:SimpleForm id="SimpleFormChange" editable="true" layout="ColumnLayout" labelSpanXL="6" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+                            <f:content>
+                                <Label text="{i18n>PFNo}"/>
+                                <Input id="idPfno" value="{CrecheMDL>/Pernr}" width="75%" editable="false"/>  
+                                <Label text="{i18n>Name}" />
+                                <Input id="idName" value="{CrecheMDL>/Name}" width="75%" editable="false"/>
+                                <Label text="{i18n>Cadre}" />
+                                <Input id="idCadre" value="{CrecheMDL>/CadreName}" width="75%" editable="false"/>
+                                <Label text="{i18n>Gen}" />
+                                <!-- <Input id="iGen" value="{CrecheMDL>/Gender}" width="75%" editable="false"/> -->
+                                <ComboBox id="idGen" selectedKey="{CrecheMDL>/Gender}" width="75%" editable="false">
+                                    <core:Item key="M" text="Male"/>
+                                    <core:Item key="F" text="Female"/>
+                                </ComboBox>
+                                <!-- <Label text="{i18n>Age}" />
+                                <Input id="idAge" value="{CrecheMDL>/Age}" width="75%" editable="false"/> -->
+                                <Label text="{i18n>SStatus}" />
+                                <Input id="idSStatus" value="{CrecheMDL>/StaffStatus}" width="75%" editable="false"/>
+                                <Label text="{i18n>CZone}" />
+                                <Input id="idCZone" value="{CrecheMDL>/ZoneName}" width="75%" editable="false"/>
+                                <Label text="{i18n>CBranch}" />
+                                <Input id="idCBranch" value="{CrecheMDL>/BranchName}" width="75%" editable="false"/>
+                                <Label text="{i18n>BCat}" />
+                                <Input id="idBCat" value="{CrecheMDL>/BRANCH_CAT}" width="75%" editable="false"/>  
+                                <Label text=""/>                        
+                                <Label text="{i18n>CName}" required="true"/>
+                                <Select items="{CrecheLocalMDL>/}" forceSelection="false" id="idCName" width="75%" selectedKey="{CrecheMDL>/ChildDetails}" change="onSelectChild" valueState="{CrecheMDL>/WardNoVs}">
+                                    <core:Item key="{CrecheLocalMDL>WardNo}" text="{CrecheLocalMDL>WardNo} - {CrecheLocalMDL>Wardname}" /> 
+                                </Select>
+                                <Label text="{i18n>CBDate}" />                         
+                                <Input id="idCBDate" value="{path: 'CrecheMDL>/Birth_date', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="75%" editable="false"/>
+                                <Label text ="{i18n>CGen}"/>
+                                <!-- <Input id="idCGen" value="{CrecheMDL>/Gender}" width="75%" editable="false"/> -->
+                                <ComboBox id="idCGen" selectedKey="{CrecheMDL>/CGender}" width="75%" editable="false">
+                                    <core:Item key="1" text="Male"/>
+                                    <core:Item key="2" text="Female"/>
+                                </ComboBox>
+                                <!-- <Label text ="{i18n>CNo}"/>
+                                <Input id="idCNo" value="{CrecheMDL>/WardNo}" width="75%" editable="false"/> -->
+                                <!-- <Label text="{i18n>SDate}" required="true"/>
+                                    <DatePicker id="idStartDate" width="75%" value="{CrecheMDL>/StartDate}" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" change="handleChange" class="sapUiTinyMarginEnd" tooltip="You can only put the first date of the month"></DatePicker>
+                                <Label text="{i18n>EDate}" required="true"/>
+                                    <DatePicker id="idEndDate" width="75%" value="{CrecheMDL>/EndDate}" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" change="handleChange" class="sapUiTinyMarginEnd" tooltip="You can only put the last date of the month"></DatePicker> -->
+                                <Label text="{i18n>SMY}" required="true"/>
+                                    <DatePicker id="idMonthYear" width="75%" minDate="{CrecheMDL>/minDateMonthYr}" maxDate="{CrecheMDL>/maxDateMonthYr}"  valueFormat="MM-yyyy" value="{CrecheMDL>/CLAIM_MONTH_YEAR}" valueState="{CrecheMDL>/CLAIM_MONTH_YEARVs}" displayFormat="MM-yyyy"  change="onChangeReimDate"/>
+                                <Label text ="{i18n>EA}"/>
+                                <Input id="idSA" value="{CrecheMDL>/ZsanctionAmount}" width="75%" editable="false"/>
+                                <Label text ="{i18n>CA}" required="true"/>
+                                <Input id="idCA" maxLength="10" value="{CrecheMDL>/ClaimAmount}" valueState="{CrecheMDL>/ClaimAmountVs}" change="onChangeClaimAmt" width="75%" editable="true"/>
+                                <Label text ="{i18n>AccNo}"/>
+                                <Input id="idAccNo" value="{CrecheMDL>/AccountNo}" width="75%" editable="false"/>
+                                <!-- <Label text ="{i18n>SDate}"/>
+                                <Input id="idSDate" width="75%" editable="false"/> -->
+                                <!-- <Label text="{i18n>Upload}"/> -->
+                                <!-- <u:FileUploader id="fileUploader" width="77%" icon="sap-icon://upload" name="myFileUpload" fileType="pdf,jpg" change="onPressUpload" tooltip="Upload your file to the local server" /> -->
+                            </f:content>
+                        </f:SimpleForm>
+
+                            <MessageStrip id="idMessageupload" text="Kindly upload invoice/fees receipt in .PDF, .PNG, .JPEG/.JPG format only." type="Warning" showIcon="true" showCloseButton="false"/>
+
+                            <UploadCollection      
+                                id="UploadCollection"
+                                maximumFilenameLength="50"
+                                maximumFileSize="10"
+                                multiple="false"
+                                sameFilenameAllowed="false"
+                                instantUpload="false"
+                                fileType="pdf,jpg,jpeg,png"
+                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                change="onAttachmentPress"
+                                fileDeleted="onFileDeleted"
+                                filenameLengthExceed="onFilenameLengthExceed"
+                                fileSizeExceed="onFileSizeExceed"
+                                typeMissmatch="onTypeMissmatch"
+                                uploadComplete="onUploadComplete"
+                                beforeUploadStarts="onBeforeUploadStarts" 
+                                uploadEnabled="true"/>
+
+                    
+                        <Label/>
+                        <Label text="{i18n>Dec}" required="true"/>
+                        <CheckBox id ="idcheckbox" text ="{i18n>Declare}" selected="{CrecheMDL>/Declaration}" wrapping="true" class="sapUiSizeCompact"/>
+                    </VBox>
+                </IconTabFilter>
+                <IconTabFilter text="REIMBURSEMENT HISTORY" key="History">
+                    <VBox >
+                        <t:Table id="idTable1" rows="{CrecheHistoryMDL>/results}" selectionMode="None" visibleRowCount="10" threshold="15" enableBusyIndicator="true" ariaLabelledBy="title">
+                            <t:columns>
+                                <t:Column id="idColumn" sortProperty="Reqid" filterProperty="Reqid" autoResizable="false" width="12rem">
+                                    <Label id="idLabel" text="REQ ID" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idReqId" text="{Reqid}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn1" sortProperty="Pernr" filterProperty="Pernr" autoResizable="true" width="12rem">
+                                    <Label id="idLabel1" text="PF ID " wrapping="true"/>
+                                    <t:template>
+                                        <Text id="idPernr" text="{Pernr}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn2" sortProperty="ChildName" filterProperty="ChildName" autoResizable="true" width="12rem">
+                                    <Label id="idLabel2" text="CHILD NAME" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idWName" text="{ChildName}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn7" sortProperty="CLAIM_MONTH_YEAR" filterProperty="CLAIM_MONTH_YEAR" autoResizable="true" width="12rem">
+                                    <Label id="idLabel7" text="CLAIM MONTH AND YEAR" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idClaimMonth" text="{CLAIM_MONTH_YEAR}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                                <t:columns>
+                                <t:Column id="idColumn3" sortProperty="ZClaimdate" filterProperty="ZClaimdate" autoResizable="true" width="12rem">
+                                    <Label id="idLabel3" text="CLAIM PROCESSED DATE" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idCMY" text="{path: 'ZClaimdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn4" sortProperty="ClaimAmount" filterProperty="ClaimAmount" autoResizable="true" width="12rem">
+                                    <Label id="idLabel4" text="CLAIM AMOUNT" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idClaimAmt" text="{ClaimAmount}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn8" sortProperty="ZsanctionAmount" filterProperty="ZsanctionAmount" autoResizable="true" width="12rem">
+                                    <Label id="idLabel8" text="SANCTION AMOUNT" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idSanctionAmt" text="{ZsanctionAmount}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                            <t:columns>
+                                <t:Column id="idColumn5" sortProperty="ClaimStatus" filterProperty="ClaimStatus" autoResizable="true" width="12rem">
+                                    <Label id="idLabel5" text="STATUS" wrapping="true" />
+                                    <t:template>
+                                        <!-- <Text id="idStatus" text="{ClaimStatus}" wrapping="false"/> -->
+                                        <Text id="idStatus" text="{path: 'ClaimStatus', formatter: 'zwelfarerequest.model.formatter.fnClaimStatus'}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>                                               
+                            <t:columns>
+                                <t:Column id="idColumn6" sortProperty="RejectionReason" filterProperty="RejectionReason" autoResizable="true" width="12rem">
+                                    <Label id="idLabel6" text="REJECT REASON" wrapping="true" />
+                                    <t:template>
+                                        <Text id="idRReason" text="{RejectionReason}" wrapping="true"/>
+                                    </t:template>
+                                </t:Column>
+                            </t:columns>
+                        </t:Table>
+                    </VBox>
+                </IconTabFilter>
+            </items>                     
+        </IconTabBar>
+        <!-- <footer>
+          <Bar design="Auto">
+            <contentMiddle/>
+            <contentRight>
+              <Button id="idSubmit" visible="{CrecheMDL>/submitEnable}" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCozy"/>
+            </contentRight>
+          </Bar>
+        </footer> -->
+        <footer>
+            <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                <content>
+                    <ToolbarSpacer />
+                    <Button id="idSubmit" visible="{CrecheMDL>/submitEnable}" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCozy"/>
+                </content>
+            </OverflowToolbar>
+        </footer>
+      </Page>
+      </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,68 @@
+{
+    "TileMssData": [
+        {
+            "header": "Punch Joining Date Approver",
+            "icon": "sap-icon://accept",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "monitor",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Relieving Order",
+            "icon": "sap-icon://customer-order-entry",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "change",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "HO Transfer",
+            "icon": "sap-icon://addresses",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "release",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Intra Zone Transfer",
+            "icon": "sap-icon://key-user-settings",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "lookup",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Transfer Eligibility Report",
+            "icon": "sap-icon://manager-insight",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "displayFactSheet",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Forward Transfer Request",
+            "icon": "sap-icon://approvals",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "ZRequest_Transfer",
+            "Action": "update",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Allowance carrying Post",
+            "icon": "sap-icon://wallet",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "allow",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Transfer Represent MSS",
+            "icon": "sap-icon://building",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "representapp",
+            "group": "ZBOM_MSS_TRANSFER_GROUP"
+        }
+    ]
+}

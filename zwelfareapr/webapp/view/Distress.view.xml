@@ -1,0 +1,121 @@
+<mvc:View controllerName="zwelfareapr.controller.Distress"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Distress Approval Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <!-- <Page id="page" enableScrolling="true" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Distress Relief on Death Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"> -->
+                <VBox id="idApplication">
+                    <VBox alignItems="Center">
+                        <Text text="DISTRESS APPLICATION DETAILS" textAlign="Center" class="bold" wrapping="true"/>
+                        <!-- <Text text="{i18n>ApplicationText2}" textAlign="Center" class="bold" wrapping="true"/> -->
+                    </VBox >
+
+                    <f:SimpleForm editable="true" id="OwnHRAForm" layout="ColumnLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                        <f:content>
+                            <Label text="Name of the Employee"/>
+                            <Input id="idName" value="{DistressLocalMDL>/Name}" editable="false" />
+                            <Label text="Employee Cadre"/>
+                            <Input id="idcadre" value="{DistressLocalMDL>/CadreText}" editable="false"/>
+                            <Label text="Employee Branch"/>
+                            <Input id="idbranch" value="{DistressLocalMDL>/ZbranchText}" editable="false"/>
+                            <Label text="Employee Zone"/>
+                            <Input id="idzone" value="{DistressLocalMDL>/ZzoneText}" editable="false"/>
+                            <Label text="Employee Status (Active/Retiree)"/>
+                            <Input id="idEmpstatus" value="{DistressLocalMDL>/EmpStatus}" editable="false"/>
+                            <Label text="Date Of Application" />
+                            <DatePicker id="iddapplication" required="true" editable="false" change="onChangedate" valueFormat="MM-dd-yyyy" dateValue="{DistressLocalMDL>/DateofApp}" displayFormat="dd-MM-yyyy" />
+                            <Label text="Date Of Expired" required="true"/>
+                            <DatePicker id="idexpired" change="onChangedate" editable="false" valueFormat="MM-dd-yyyy" displayFormat="dd-MM-yyyy" dateValue="{DistressLocalMDL>/DateofExpiry}"/>
+                            <Label text="Dependent" required="true" />
+                            <Input id="iddependent" width="100%" editable="false" value="{DistressLocalMDL>/Dependent}"/>
+                            <Label text="Relation" required="true" />
+                            <Input id="idrelation" width="100%" editable="false" value="{DistressLocalMDL>/Relationship}"/>
+                            <Label id="idOther" text="Other than Dependent in the Family" />
+                            <Input id="idOtherFamily" value="{DistressLocalMDL>/OtherDependent}" editable="false"/>
+                            <Label text="Eligible Amount" />
+                            <Input id="idamount" value="{DistressLocalMDL>/EligibleAmount}" editable="false" />
+                            <Label text="Bank Details of the Dependent" />
+                            <Input id="idbankaccount" editable="false" value="{DistressLocalMDL>/DependentAccno}" />
+                            <Label text="Remarks"/>
+                            <TextArea id="idRemarks" editable="false" value="{DistressLocalMDL>/Remark}" />
+                           <Label text="Sanctioning Authority PF Number"/>
+                            <Input id="idSan" value="{DistressLocalMDL>/SanctionPernr}" editable="true"/>
+                        </f:content>
+                    </f:SimpleForm>
+                        <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                            <headerToolbar>
+                                <OverflowToolbar>
+                                    <content>
+                                        <Title text="Attachments" level="H2"/>
+                                    </content>
+                                </OverflowToolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column demandPopin="true">
+                                    <Text text="File Name" ></Text>
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Inactive">
+                                    <cells>
+                                        <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                                                           <!-- <Title text="Note" level="H6"/> -->
+                <MessageStrip id="idMessageupload" visible="{DistressLocalMDL>/ApproverAttachment}" text="Kindly upload Note in .PDF, .PNG, .JPEG/.JPG format only." type="Information" showIcon="true" showCloseButton="false"/>
+
+                <UploadCollection      
+                    id="UploadCollection"
+                    visible="{DistressLocalMDL>/ApproverAttachment}"
+                    maximumFilenameLength="50"
+                    maximumFileSize="10"
+                    multiple="false"
+                    sameFilenameAllowed="false"
+                    instantUpload="false"
+                    fileType="pdf,jpg,jpeg,png"
+                    noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                    change="onChange"
+                    fileDeleted="onFileDeleted"
+                    filenameLengthExceed="onFilenameLengthExceed"
+                    fileSizeExceed="onFileSizeExceed"
+                    typeMissmatch="onTypeMissmatch"
+                    uploadComplete="onUploadComplete"
+                    beforeUploadStarts="onBeforeUploadStarts" 
+                    uploadEnabled="true"
+                />
+                </VBox >
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idDFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                             <Button id="idDBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                            <Button id="idDBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

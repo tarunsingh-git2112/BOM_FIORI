@@ -1,0 +1,209 @@
+<mvc:View
+    controllerName="zwelfarerequest.controller.LFC"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="LFC Incentive Scheme" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {LfcHeaderMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox21" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {LfcHeaderMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {LfcHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {LfcHeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox11" justifyContent="SpaceBetween">
+                            <Text text="Designation: {LfcHeaderMDL>/CadreName} " />
+                            <Text text="Branch: {LfcHeaderMDL>/BranchName}" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox121" justifyContent="SpaceBetween">
+                            <Text text="Zone: {LfcHeaderMDL>/ZoneName}" />
+                            <Text text="Account No: {LfcHeaderMDL>/AccountNo}" />
+                        </FlexBox>
+                        <FlexBox id="flexbox3" justifyContent="SpaceBetween">
+                            <Text text="Position: {LfcHeaderMDL>/ZpositionTxt}" />
+                            <Text text="Date Of Joining: {path: 'LfcHeaderMDL>/DateOfJoin', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" showTitle="true" title="Create Request" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                            <f:SimpleForm
+                                                id="Form"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                emptySpanXL="0"
+                                                emptySpanL="0"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                adjustLabelSpan="true"
+                                                singleContainerFullSize="true"
+                                                class="sapUiSizeCozy"
+                                            >
+                                                <f:content>
+                                                    <Label text="LFC Request ID" />
+                                                    <Input id="idLFCReqid" value="{LfcHeaderMDL>/Reqid}" width="19rem" editable="false" />
+
+                                                    <Label text="LFC Availment Start/End Date" />
+                                                    <FlexBox>
+                                                        <DatePicker id="idStartDate" class="sapUiTinyMarginEnd" width="9rem" value="{path: 'LfcHeaderMDL>/AvailStDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                        <DatePicker id="idEndDate" width="9rem" value="{path: 'LfcHeaderMDL>/AvailEndDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" editable="false" />
+                                                    </FlexBox>
+
+                                                    <Label text="LFC Incentive Start/End Date" />
+                                                    <FlexBox>
+                                                        <DatePicker id="idStdt" class="sapUiTinyMarginEnd" value="{path: 'LfcHeaderMDL>/LfcIncStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="true" change="onchangeInStrtDt" />
+                                                        <DatePicker id="idEndt" value="{path: 'LfcHeaderMDL>/LfcIncEnddt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="true" change="onchangeInStrtDt"/>
+                                                    </FlexBox>
+
+                                                    <Label text="Total LFC Approved Days" />
+                                                    <Input id="idTotalAppDays" value="{LfcHeaderMDL>/TotalAppDays}" width="19rem" editable="false" />
+
+                                                    <Label text="LFC Incentive Maximum Eligible Days" />
+                                                    <Input id="idMaxEligDays" value="{LfcHeaderMDL>/MaxEligDays}" width="19rem" editable="false" />
+
+                                                    <Label text="Block Start/End Date" />
+                                                    <FlexBox>
+                                                        <Input id="idBlockStdt" class="sapUiTinyMarginEnd" value="{path: 'LfcHeaderMDL>/BlockStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false" />
+                                                        <Input id="idBlockEndt" value="{path: 'LfcHeaderMDL>/BlockEndt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false" />
+                                                    </FlexBox>
+
+                                                    <!-- <Label text="Block End Date"/> -->
+                                                    <!-- <Input id="idBlockEndt" value="{path: 'LfcHeaderMDL>/BlockEndt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="19rem" editable="false"></Input> -->
+
+                                                    <Label text="No of Dependents" />
+                                                    <Input id="idNoofDep" value="{LfcHeaderMDL>/NoofDep}" width="19rem" editable="false" />
+
+                                                    <Label text="No of Days Claimed" />
+                                                    <Input id="idDaysClaimed" value="{LfcHeaderMDL>/DaysClaimed}" width="19rem" change="onChangeDays" type="Number" editable="true" />
+
+                                                    <!-- <Label text="Total No of Lfc Days Claimed" />
+                                                    <Input id="idTotLfcDay" value="{LfcHeaderMDL>/TotalLfcDays}" width="19rem" editable="false" /> -->
+
+                                                    <Label text="Total Amount Eligible" />
+                                                    <Input id="idTotEligibleAmt" value="{LfcHeaderMDL>/TotEligibleAmt}" width="19rem" editable="false" />
+                                                    
+                                                    
+                                                </f:content>
+                                            </f:SimpleForm>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="idHistory" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection titleUppercase="false" title="Claim History">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <ScrollContainer vertical="true">
+                                                    <Table id="idHistoryTable" inset="false" class="sapUiSizeCompact" items="{LfcClaimHistoryMDL>/}" >
+                                                        <columns>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                                                <Text text="Request ID" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="Claim Raise Date" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="Amount Claimed" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="Claim Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="CBS Status" wrapping="true" />
+                                                            </Column>
+                                                            <Column minScreenWidth="Phone" demandPopin="true" width="10rem">
+                                                                <Text text="Reject Reason" wrapping="true" />
+                                                            </Column>
+                                                        </columns>
+
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Text text="{path: 'LfcClaimHistoryMDL>Reqid', formatter:'zwelfarerequest.model.formatter.typeFontChange'}" wrapping="true" width="12rem"/>
+                                                                    <Text text="{path: 'LfcClaimHistoryMDL>ClaimDate', formatter:'zwelfarerequest.model.formatter.formatDate' }" wrapping="true" width="10rem"/>
+                                                                    <Text text="{LfcClaimHistoryMDL>TotEligibleAmt}" width="10rem"/>
+                                                                    <Text text="{path: 'LfcClaimHistoryMDL>ClaimStatus', formatter:'zwelfarerequest.model.formatter.fnStatus'}" wrapping="true" width="10rem"/>
+                                                                    <Text text="{path: 'LfcClaimHistoryMDL>CbsStatus', formatter:'zwelfarerequest.model.formatter.fnStatus'}" wrapping="true" width="10rem"/>
+                                                                    <Text text="{LfcClaimHistoryMDL>RejectReason}" wrapping="true" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+                                                    </Table>
+                                                </ScrollContainer>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="idBar" design="Auto">
+                        <contentRight>
+                            <Button visible="{LfcHeaderMDL>/SubmitVisible}" id="idSubmitBtn" text="Submit" type="Accept" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="{LfcHeaderMDL>/SubmitVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{LfcHeaderMDL>/SubmitVisible}" id="idLFCSubmitBtn" text="Submit" type="Accept" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button visible="{LfcHeaderMDL>/SubmitVisible}" id="idLFCBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                            <!-- <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" /> -->
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

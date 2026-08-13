@@ -1,0 +1,177 @@
+<mvc:View xmlns:shape="sap.gantt.shape" controllerName="zbpunch.controller.Punch"
+        xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m" >
+
+    <Page id="page" title="{i18n>title}">
+         <uxap:ObjectPageLayout id="Id_ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{oPModel>/Sname}"  />
+        </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text text="{oPModel>/Pernr}"  />	
+            </HBox>
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped" text="{oPModel>/Sname}" class="sapMTextBold" />		
+            </uxap:snappedContent>
+           <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button>
+
+                </uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation" text="{oPModel>/CadreDesignation}({oPModel>/Zcadre})"  />
+                </HBox>
+        <HBox >
+         <Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"  text="{oPModel>/BranchText}({oPModel>/Zbranch})" />
+                </HBox>
+                <HBox >
+                   <Text text="{i18n>Zone}" />
+				    <Text id="idZone" text="{oPModel>/ZoneText}({oPModel>/Zzone})"  />
+
+                </HBox>
+
+              </VBox>
+        </FlexBox>
+       
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+     <uxap:ObjectPageSection title = "Punch Joining Date" titleUppercase="false" showTitle="false">
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection  >
+    <uxap:blocks>
+    
+<f:SimpleForm  editable="true" layout="ResponsiveGridLayout" >
+
+<Label text="Actual Date of joining" required="true"></Label>
+<DatePicker id="idDatePicker" value="{path: 'oPModel>/ActJoiningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"  width="20%" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy"  change="onDateChange"
+ maxDate="{oLocalModel>/todaysDate}"></DatePicker>
+<Label text="Reason For Action" ></Label>
+<!-- <TextArea id="idReason" value="" width="20%" maxLength="20" showExceededText="true" liveChange="onTextAreaChange" ></TextArea> -->
+<!-- <ComboBox id="idReason"  items="{oLocalModel>/ReasonActions}" selectedKey="{oPModel>/Massg}" width="20%" change="onChangeReason" showSecondaryValues="true">
+<core:ListItem key="{oLocalModel>key}" text="{oLocalModel>text}" additionalText="{oLocalModel>key}"/>
+</ComboBox> -->
+<Text text="{=${oPModel>/Massg}==='01'?'01-Transfer To Zone':'02-Transfer To Branch'}"/>
+<Label text="New Zone"></Label>
+<Text text="{oPModel>/ZzoneAfRep}({oPModel>/ZzoneAfRepText})"/>
+<Label text="New Branch"></Label>
+<Text text="{oPModel>/ZbranchAfRep}({oPModel>/ZbranchAfRepText})"/>
+<Label text="New Department"></Label>
+<Text text="{oPModel>/OrgehAfRep}({oPModel>/OrgehAfRepText})" ></Text>
+<Label text="New Position"></Label>
+<Text text="{oPModel>/PlansAfRep}({oPModel>/PlansAfRepText})" ></Text>
+<Label text="Cadre Code"></Label>
+<Text text="{oPModel>/Zcadre}" ></Text>
+<Label text="Current Address" design="Bold"></Label>
+<!-- <CheckBox select="onCheckBoxSelected"  ></CheckBox> -->
+<Text text=""></Text>
+<Label text="Care Of" visible="{=${oPModel>/selected}===false?false:true}"></Label>
+<Input id="id_care" value="" width="20%" visible="{=${oPModel>/selected}===false?false:true}"></Input>
+<Label text="House Name,No " visible="{=${oPModel>/selected}===false?false:true}"></Label>
+<Input id="id_House" value="" width="20%" visible="{=${oPModel>/selected}===false?false:true}"></Input>
+<Label text="Lane Name" visible="{=${oPModel>/selected}===false?false:true}"></Label>
+<Input id="id_Lane" value="" width="20%" visible="{=${oPModel>/selected}===false?false:true}"></Input>
+<Label text="Postal code" required="true" visible="{=${oPModel>/selected}===false?false:true}"></Label>
+<Input id="idPostal" value="" width="20%" visible="{=${oPModel>/selected}===false?false:true}" maxLength="6" liveChange="onPostalChange"></Input>
+
+</f:SimpleForm>
+<!-- <f:SimpleForm  editable="true" layout="ResponsiveGridLayout" labelSpanXL="2" labelSpanL="6" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="formHiddenTitle"	>
+<CheckBox text="Present Address" select="onCheckBoxSelected" ></CheckBox>
+<Label text="CareOf"></Label>
+<Input value="" width="30%"></Input>
+<Label text="House Name,No "></Label>
+<Input value="" width="30%"></Input>
+<Label text="Lane Name"></Label>
+<Input value="" width="30%"></Input>
+<Label text="Postal code" required="true"></Label>
+<Input value="" width="30%"></Input>
+</f:SimpleForm>     -->
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+       
+<uxap:ObjectPageSection id="ObjectPageSectionHistory" titleUppercase="false" title="History" >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionHistory" title="History" titleUppercase="false">
+                                    <uxap:blocks>
+                                         <Table  id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{HistoryModel>/}">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <ToolbarSpacer/>
+                                                        <SearchField  visible="false" id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField>
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                             <columns>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="Request ID" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="PF No" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="Request Date" />
+                                                </Column>                                   
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="Approved Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="Type" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="Request Status" />
+                                                </Column>
+                                                
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{HistoryModel>RequestId}"></Text>
+                                                        <Text text="{HistoryModel>pernr}"></Text>
+                                                        <Text text="{path: 'HistoryModel>ProcessedDate', type:'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd MMMM yyyy '}}"></Text>
+                                                        <Text text="{path: 'HistoryModel>ApprovalDate', type:'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd MMMM yyyy '}}"></Text>
+                                                        <Text text="{HistoryModel>Type}"></Text>
+                                                        <ObjectStatus text="{path:'HistoryModel>ReqStatus',formatter:'.Status'}" state="{path:'HistoryModel>ReqStatus',formatter:'.State'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                           
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+    </uxap:sections>
+       </uxap:ObjectPageLayout>
+ <footer>
+                    <Bar  design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="id_BtnSubmit" enabled="true" type="Accept" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            <!-- <Button visible="true" id="id_BtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/> -->
+                        </contentRight>
+                    </Bar>
+                </footer> 
+    </Page>
+</mvc:View>

@@ -1,0 +1,183 @@
+<mvc:View
+    controllerName="zwelfareapr.controller.Farewell"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" 
+                title="Farewell Scheme" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" >
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {FarewellHeaderApprMDL>/Ename}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {FarewellHeaderApprMDL>/Ename}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {FarewellHeaderApprMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {FarewellHeaderApprMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {FarewellHeaderApprMDL>/CadreDesignation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Branch: {FarewellHeaderApprMDL>/ZbranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus4" text="Zone: {FarewellHeaderApprMDL>/ZzoneText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus3" text="Position: {FarewellHeaderApprMDL>/Plstx}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox23" justifyContent="Start">
+                                <ObjectStatus id="ObjectStatus5" text="Account No: {FarewellHeaderMDL>/Accno}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>    
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" >
+
+                            <uxap:subSections>
+                                <!-- <uxap:ObjectPageSubSection id="OjectPageSubSection" title=" RequestID:{FarewellDetailsApprMDL>/Reqid}"> -->
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection" >
+                                    <VBox>
+                                    <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4"
+                                        labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3"
+                                        emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" >
+                                        
+                                        <f:content>
+                                            <Label text="Request ID" />
+                                            <Input id="idReqid" value="{FarewellDetailsApprMDL>/Reqid}" editable="false" width="19rem"/>
+
+                                            <Label text="Claim Date"/>
+                                            <DatePicker id="idClaimDate" value="{path: 'FarewellDetailsApprMDL>/ZClaimdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        editable="false"/>
+                                            <Label text="Retirement Date"/>
+                                            <DatePicker id="idRetirementDate" value="{path: 'FarewellDetailsApprMDL>/ZretirementDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        editable="false"/>
+                                            <Label text="Eligible Amount"/>
+                                            <Input id="idEligibleAmt" value="{FarewellDetailsApprMDL>/EligibleAmt}" editable="false"/>
+                                            <Label text="Description"/>
+                                            <Input id="idDespcription" value="{FarewellDetailsApprMDL>/Zdesc}" editable="false" />
+                                            <Label text="Bill Amount"/>
+                                            <Input id="idBillAmt" value="{FarewellDetailsApprMDL>/ZbillAmt}" editable="false"/>
+                                            <Label text="Date Of Bill"/>
+                                            <DatePicker id="idBillDate" value="{path: 'FarewellDetailsApprMDL>/ZbillDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                editable="false" />
+                                            <Label text="Payment Account Number"/>
+                                            <Input id="idAccAmt" value="{FarewellDetailsApprMDL>/ZpayAccNo}" editable="false" />
+                                            <Label text="Sanctioned Amount"/>
+                                            <Input id="idSanctionAmt" value="{FarewellDetailsApprMDL>/ZsanctionAmt}" editable="false"/>
+                                            <Label text="Final Approval PF No"/>
+                                            <!-- <Input id="idFinalApprPFNo" value="{FarewellCreateApprMDL>/FINAL_APPROVER_PF}" required="true" change="onActionFinalPFNo" visible="{FarewellHeaderApprMDL>/UploadVisible}" /> -->
+                                            <MaskInput mask="CCCCCCCC" id="idFinalApprPFNo" 
+                                                        value="{FarewellCreateApprMDL>/FINAL_APPROVER_PF}" visible="{FarewellHeaderApprMDL>/UploadVisible}">
+                                                        <rules>
+                                                            <MaskInputRule maskFormatSymbol="C" regex="[0-9]"/>
+                                                        </rules>
+                                                    </MaskInput>
+                                        </f:content>
+                                    </f:SimpleForm>
+
+                                    <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Attachment" level="H2"/>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column demandPopin="true">
+                                                        <Text text="File Name" ></Text>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Inactive">
+                                                        <cells>
+                                                            <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                    </Table>
+
+                                    <UploadCollection
+                                            visible="{FarewellHeaderApprMDL>/UploadVisible}"
+                                            id="UploadCollection"
+                                            maximumFilenameLength="50"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onChange"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts" 
+                                            uploadEnabled="true"
+                                    />
+
+                                    <CheckBox text="I here by declared that I have purchased an article amounting to the above declared amount" wrapping="true" id="idcheckbox" valueState="Information" selected="true" displayOnly="true"/>
+                                            
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+
+                </uxap:ObjectPageLayout>    
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="idApproveBtn" text="Approve" type="Accept" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="true" id="idRejectBtn" text="Reject" type="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer>
+             -->
+             <footer>
+                    <OverflowToolbar id="idFFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="true" id="idFApproveBtn" text="Approve" type="Accept" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button visible="true" id="idFRejectBtn" text="Reject" type="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

@@ -1,0 +1,65 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog id="F4DialogID" contentWidth="30rem" >
+
+<SearchField id="idF4Search" class="sapUiResponsiveMargin" width="20rem"  search="onZoneSearch"></SearchField>
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="id_ZoneTable" items="{GlobalF4HelpModel>/}" >
+        	<ColumnListItem id="zoneItem" press="onPressConfirmF4" type="Active"> 
+		<cells>
+		        <Text text="" visible="{=${localModel>/okey}==='B'?false:true}"/>
+				<Text text="{GlobalF4HelpModel>CODE}" visible="{=${localModel>/okey}==='R'?false:true}"/>
+				<Text text="{GlobalF4HelpModel>TEXT}"/>
+                 <Text text="{GlobalF4HelpModel>ZCODE}" visible="{=${localModel>/okey}==='B'?true:false}"/>
+                <Text text="{GlobalF4HelpModel>ZTEXT}" visible="{=${localModel>/okey}==='B'?true:false}" />
+                <!-- <Text text="{GlobalF4HelpModel>ZCITY}"/>
+                <Text text="{GlobalF4HelpModel>ZCITY_TEXT}"/>  -->
+
+
+			</cells>
+		</ColumnListItem>
+		<columns>
+					<Column width="4rem" visible="{=${localModel>/okey}==='B'?false:true}">
+				<header>
+					<Text text="" />
+				</header>
+			</Column>
+
+			<Column width="6rem">
+				<header>
+					<Text text="{path:'localModel>/okey',formatter:'.formatter.eCode'}" visible="{path:'localModel>/okey',formatter:'.formatter.eCodeVisible'}"/>
+				</header>
+			</Column>
+			<Column width="8rem">
+				<header>
+					<Text text="{path:'localModel>/okey',formatter:'.formatter.eDescription'}"/>
+				</header>
+			</Column>
+            
+                        <Column width="5rem">
+				<header>
+					<Text text="Zone code" visible="{=${localModel>/okey}==='B'?true:false}"/>
+				</header>
+			</Column>
+            <Column width="10rem">
+				<header>
+					<Text text="Zone text" visible="{=${localModel>/okey}==='B'?true:false}"/>
+				</header>
+			</Column>
+            <!-- <Column width="10rem">
+				<header>
+					<Text text="city code"/>
+				</header>
+			</Column>
+
+            <Column width="10rem">
+				<header>
+					<Text text="City text"/>
+				</header>
+			</Column>
+              -->
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnOnF4Cancel"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:unified="sap.ui.unified" xmlns:form="sap.ui.layout.form">
+	<Dialog title="{i18n>UploadAttachmet}"  contentWidth="35%" >
+			<Panel>
+	
+			<form:SimpleForm id="SimpleFormChange354" editable="true" layout="ColumnLayout" 
+				labelSpanS="12" adjustLabelSpan="false"  columnsXL="1" columnsL="1" columnsM="1"
+				singleContainerFullSize="false">
+				<form:content>
+					<Label text="File" labelFor="UploadCollection"/>
+					<unified:FileUploader id="UploadCollection" name="myFileUpload" uploadUrl="upload/" tooltip="Choose file to be uploaded"
+						uploadComplete="handleMassUploadComplete"  fileType="pdf,jpg" change="onChangeFile"/>
+					</form:content>
+			</form:SimpleForm>
+	  
+			</Panel>
+			
+			<buttons>
+		<Button text="{i18n>Attach}" icon="sap-icon://accept" type="Accept" press="handleSaveAttachments"/>
+		<Button text="{i18n>Cancel}" icon="sap-icon://cancel" type="Reject" press="handleCloseAttachments"/>
+		</buttons>	
+	
+	</Dialog>
+</core:FragmentDefinition>

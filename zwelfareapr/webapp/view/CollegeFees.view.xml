@@ -1,0 +1,192 @@
+<mvc:View
+    controllerName="zwelfareapr.controller.CollegeFees"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" 
+                title="College Fees Approval Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <!-- <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {CollegeFeeApprLocalMDL>/Name}" wrapping="true"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {CollegeFeeApprLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {CollegeFeeApprLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {CollegeFeeApprLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {CollegeFeeApprLocalMDL>/ZcadreDesc}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {CollegeFeeApprLocalMDL>/ZoneTxt}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Account No: {CollegeFeeApprLocalMDL>/Accno}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {CollegeFeeApprLocalMDL>/BranchTxt}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" showTitle="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <!-- <uxap:blocks> -->
+                                        <VBox>
+                                            <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4"
+                                            labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3"
+                                            emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" title="Request ID: {CollegeFeeApprLocalMDL>/RequestId}">
+                                                <f:content>
+                                                    <Label text="Academic year"/>
+                                                    <Input id="idAcadYear" value="{CollegeFeeApprLocalMDL>/ZacademicYear}" editable="false"/>
+                                                    <Label text="Eligible Amount"/>
+                                                    <Input id="idEligibleAmt" value="{CollegeFeeApprLocalMDL>/ZeligibleAmount}" editable="false"/>
+                                                    <Label text="Claim Amount"/>
+                                                    <Input id="idClaimAmt" value="{CollegeFeeApprLocalMDL>/ZENTERED_AMOUNT}" editable="false"/>
+                                                    <Label text="Sanction Amount"/>
+                                                    <Input id="idSanctionAmt" value="{CollegeFeeApprLocalMDL>/ZSANCTION_AMT}" editable="false"/>
+                                                    <Label text="Ward Name"/>
+                                                    <Input id="idWardName" value="{CollegeFeeApprLocalMDL>/ZwardNo} - {CollegeFeeApprLocalMDL>/ZwardName}" editable="false"/>
+                                                    <Label text="Name of Course"/>
+                                                    <Input id="idCourse" value="{CollegeFeeApprLocalMDL>/ZcourseName}" editable="false"/>
+                                                    <Label text="Name of College"/>
+                                                    <Input id="idCollege" value="{CollegeFeeApprLocalMDL>/ZcollageName}" editable="false"/>
+                                                    <Label text="Claim Date"/>
+                                                    <DatePicker id="idClaimDate" value="{path: 'CollegeFeeApprLocalMDL>/ZClaimdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        editable="false"/>
+                                                    <Label text="Date of Fee Receipt"/>
+                                                    <DatePicker id="idFeeDate" value="{path: 'CollegeFeeApprLocalMDL>/ZFeedate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        editable="false"/>
+                                                    <Label text="PF No of Sanctioning Authority"/>
+                                                    <!-- <Input id="idAuthPF3" value="{CollegeFeeApprLocalMDL>/FINAL_APPROVER_PF}" editable="false" visible="false"/> -->
+                                                    <MaskInput mask="CCCCCCCC" placeholderSymbol=" " id="idAuthPF3" 
+                                                        value="{CollegeFeeApprLocalMDL>/FINAL_APPROVER_PF}" editable="false" visible="false">
+                                                        <rules>
+                                                            <MaskInputRule maskFormatSymbol="C" regex="[0-9]"/>
+                                                        </rules>
+                                                    </MaskInput>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Attachments" level="H2"/>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column demandPopin="true">
+                                                        <Text text="File Name" ></Text>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Inactive">
+                                                        <cells>
+                                                            <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+                                            <MessageStrip id="idMessageupload" text="Only one 'Note' as attachment is allowed with File-Type as .PDF and .JPG" type="Warning"
+										        showIcon="true" showCloseButton="false" visible="false"/>
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"
+                                                visible="false"/>
+
+                                        </VBox>
+                                    <!-- </uxap:blocks> -->
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idCFFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                             <Button id="idCFBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                            <Button id="idCFBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

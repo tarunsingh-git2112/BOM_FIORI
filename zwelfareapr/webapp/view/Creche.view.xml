@@ -1,0 +1,140 @@
+<mvc:View controllerName="zwelfareapr.controller.Creche"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic"
+  xmlns:u="sap.ui.unified"
+  xmlns:t="sap.ui.table"
+  xmlns:fb="sap.ui.comp.filterbar"
+  xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="CRECHE FACILITY" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        
+        <f:SimpleForm id="SimpleFormChange" title="CRECHE REIMBURSEMENT APPROVER" editable="true" layout="ColumnLayout" labelSpanXL="6" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false">
+            <f:content>
+                <Label text="{i18n>PFNo}"/>
+                <Input id="idPfno" value="{CrecheMDL>/Pernr}" width="75%" editable="false"/>  
+                <Label text="{i18n>Name}" />
+                <Input id="idName" value="{CrecheMDL>/Name}" width="75%" editable="false"/>
+                <Label text="{i18n>Cadre}" />
+                <Input id="idCadre" value="{CrecheMDL>/CadreName}" width="75%" editable="false"/>
+                <Label text="{i18n>Gen}" />
+                <ComboBox id="idGen" selectedKey="{CrecheMDL>/Gender}" width="75%" editable="false">
+                    <core:Item key="M" text="Male"/>
+                    <core:Item key="F" text="Female"/>
+                </ComboBox>
+                <!-- <Label text="{i18n>Age}" />
+                <Input id="idAge" value="{CrecheMDL>/Age}" width="75%" editable="false"/> -->
+                <Label text="{i18n>SStatus}" />
+                <Input id="idSStatus" value="{CrecheMDL>/StaffStatus}" width="75%" editable="false"/>
+                <Label text="{i18n>CZone}" />
+                <Input id="idCZone" value="{CrecheMDL>/ZoneName}" width="75%" editable="false"/>
+                <Label text="{i18n>CBranch}" />
+                <Input id="idCBranch" value="{CrecheMDL>/BranchName}" width="75%" editable="false"/>
+                <Label text="{i18n>BCat}" />
+                <Input id="idBCat" value="{CrecheMDL>/BRANCH_CAT}" width="75%" editable="false"/>                          
+                <Label text="{i18n>CName}" />
+                <Input id="idCName" value="{CrecheMDL>/ChildName}" width="75%" editable="false" />                          
+                <Label text="{i18n>CBDate}" />                         
+                <Input id="idCBDate" value="{path: 'CrecheMDL>/ChildBirthDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="75%" editable="false"/>
+                <Label text ="{i18n>CGen}"/>
+                <ComboBox id="idCGen" selectedKey="{CrecheMDL>/ChildGender}" width="75%" editable="false">
+                    <core:Item key="1" text="Male"/>
+                    <core:Item key="2" text="Female"/>
+                </ComboBox>
+                <Label text ="{i18n>CNo}"/>
+                <Input id="idCNo" value="{CrecheMDL>/ChildNumber}" width="75%" editable="false"/>
+                <!-- <Label text="{i18n>SDate}"/>
+                <Input id="idSDate" value="{CrecheMDL>StartDate}" width="75%" editable="false"/> -->
+                    <!-- <DatePicker id="idStartDate" width="75%" value="{CrecheMDL>/StartDate}" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" change="handleChange" class="sapUiTinyMarginEnd" tooltip="You can only put the first date of the month"></DatePicker> -->
+                <!-- <Label text="{i18n>EDate}"/>
+                <Input id="idEDate" value="{CrecheMDL>EndDate}" width="75%" editable="false"/> -->
+                    <!-- <DatePicker id="idEndDate" width="75%" value="{CrecheMDL>/EndDate}" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" change="handleChange" class="sapUiTinyMarginEnd" tooltip="You can only put the last date of the month"></DatePicker> -->
+                <Label text="{i18n>RMY}"/>
+                    <DatePicker id="idMonthYear" editable="false" width="75%" value="{CrecheMDL>/CLAIM_MONTH_YEAR}"/>
+                <Label text ="{i18n>SA}"/>
+                <Input id="idSA" value="{CrecheMDL>/ZsanctionAmount}" width="75%" editable="false"/>
+                <!-- <Label text ="{i18n>CA}" />
+                <Input id="idCA" value="{CrecheMDL>ClaimAmount}" width="75%" editable="false"/> -->
+                <Label text ="{i18n>AccNo}"/>
+                <Input id="idAccNo" value="{CrecheMDL>/AccountNo}" width="75%" editable="false"/>
+                <!-- <Label text ="{i18n>SDate}"/>
+                <Input id="idSDate" width="75%" editable="false"/> -->
+                <!-- <Label text ="{i18n>AName}"/>
+                <Input id="idAName" value="{CrecheMDL>AName}" width="75%" editable="false"/> -->
+                <!-- <Label text="{i18n>Upload}"/>
+                    <u:FileUploader id="fileUploader" width="75%" icon="sap-icon://upload" name="myFileUpload" fileType="pdf,jpg" change="onPressUpload" tooltip="Upload your file to the local server" /> -->
+                <Label text ="{i18n>ApprPF}"/>
+                <Input id="idAppPF" value="{CrecheMDL>/App_pfno}" change="onChangeAPF" width="75%" editable="true"/>
+                <!-- <Label text ="{i18n>Remarks}"/>
+                <TextArea width="75%" editable="true"/> -->
+            </f:content>
+        </f:SimpleForm>
+            <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title text="Attachments" level="H2"/>
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column demandPopin="true">
+                        <Text text="File Name" ></Text>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Inactive">
+                        <cells>
+                            <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        <!-- <MessageStrip id="idMessageupload" text="Kindly do not upload files other than .PDF, .PNG, .JPG and .JPEG" type="Warning" showIcon="true" showCloseButton="false"/>
+        
+        <UploadCollection      
+            id="UploadCollection"
+            visible="false"
+            maximumFilenameLength="50"
+            maximumFileSize="10"
+            multiple="false"
+            sameFilenameAllowed="false"
+            instantUpload="false"
+            fileType="pdf,jpg,jpeg,png"
+            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+            change="onAttachmentPress"
+            fileDeleted="onFileDeleted"
+            filenameLengthExceed="onFilenameLengthExceed"
+            fileSizeExceed="onFileSizeExceed"
+            typeMissmatch="onTypeMissmatch"
+            uploadComplete="onUploadComplete"
+            beforeUploadStarts="onBeforeUploadStarts" 
+            uploadEnabled="true"/> -->
+            <!-- <footer>
+                <Bar id="bar" design="Auto">
+                    <contentMiddle />
+                    <contentRight>
+                        <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                        <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                    </contentRight>
+                </Bar>
+            </footer> -->
+            <footer>
+                <OverflowToolbar id="idCrFooterToolbar" class="sapUiSizeCompact">
+                    <content>
+                        <ToolbarSpacer />
+                        <Button id="idCrBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact"/>
+                        <Button id="idCrBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact"/>
+                    </content>
+                </OverflowToolbar>
+            </footer>
+        </Page>
+    </pages>
+    </App>
+</mvc:View>

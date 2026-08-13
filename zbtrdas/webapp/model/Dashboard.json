@@ -1,0 +1,52 @@
+{
+    "TileData": [
+        {
+            "header": "Punch Joining Date",
+            "icon": "sap-icon://customer",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "approve",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Display Forms",
+            "icon": "sap-icon://pdf-reader",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "create",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Transfer Request",
+            "icon": "sap-icon://request",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "ZRequest_Transfer",
+            "Action": "create",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Represent ESS",
+            "icon": "sap-icon://account",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "represent",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "New Branch Request",
+            "icon": "sap-icon://create-form",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "forecast",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Transfer Admin Request",
+            "icon": "sap-icon://activity-individual",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "adminrequest",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        }
+    ]
+}

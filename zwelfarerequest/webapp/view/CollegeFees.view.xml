@@ -1,0 +1,267 @@
+<mvc:View
+    controllerName="zwelfarerequest.controller.CollegeFees"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" 
+                title="College Fees of Ward Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <!-- <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button> -->
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {CollegeFeesHeaderLocalMDL>/Ename}" wrapping="true"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {CollegeFeesHeaderLocalMDL>/Ename}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {CollegeFeesHeaderLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {CollegeFeesHeaderLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {CollegeFeesHeaderLocalMDL>/CadreDesignation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {CollegeFeesHeaderLocalMDL>/ZzoneText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Account No: {CollegeFeesHeaderLocalMDL>/Accno} ({CollegeFeesHeaderLocalMDL>/Acctype})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {CollegeFeesHeaderLocalMDL>/ZbranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox justifyContent="Start">
+                                <ObjectStatus text="Position: {CollegeFeesHeaderLocalMDL>/Plstx}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4"
+                                            labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3"
+                                            emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                            <f:content>
+                                                <Label text="Academic year" required="true"/>
+                                                <Select id="idAcadYear" items="{oAcadYear>/Years}" selectedKey="{CollegeFeesCreateLocalMDL>/ZacademicYear}" change="onoAcadYearChange">
+                                                    <core:Item key="{oAcadYear>Years}" text="{oAcadYear>Years}"/>
+                                                </Select>
+                                                <Label text="Eligible Amount"/>
+                                                <Input id="idEligibleAmt" value="{CollegeFeesCreateLocalMDL>/ZeligibleAmount}" editable="false"/>
+                                                <Label text="Claim Amount" required="true"/>
+                                                <Input id="idClaimAmt" value="{CollegeFeesCreateLocalMDL>/ZENTERED_AMOUNT}" editable="true"
+                                                    change="onActionClaimAmt" valueState="{CollegeFeesCreateLocalMDL>/AmountVs}" maxLength="9"/>
+                                                <Label text="Ward Name" required="true"/>
+                                                <ComboBox id="idWardName" items="{path: 'oWardNameSetModel>/WardNameList', length:10000}" showSecondaryValues="true" 
+                                                    selectedKey="{CollegeFeesCreateLocalMDL>/ZwardNo}" selectionChange="onWardNameListChange" valueState="{CollegeFeesCreateLocalMDL>/ZwardNoVs}">
+                                                    <items>
+                                                        <core:ListItem key="{oWardNameSetModel>WardNo}" text="{oWardNameSetModel>WardNo} - {oWardNameSetModel>Wardname}"/>
+                                                    </items>
+                                                </ComboBox>
+                                                <!-- <Label text="Ward Number"/>
+                                                <ComboBox id="idWardNo" items="{path: 'oWardNameSetModel>/WardNameList', length:10000}" showSecondaryValues="true" 
+                                                    selectedKey="{CollegeFeesCreateLocalMDL>/WardNo}" editable="false">
+                                                    <items>
+                                                        <core:ListItem key="{oWardNameSetModel>WardNo}" text="{oWardNameSetModel>WardNo}"/>
+                                                    </items>
+                                                </ComboBox> -->
+                                                <Label text="Name of Course" required="true"/>
+                                                <Input id="idCourse" value="{CollegeFeesCreateLocalMDL>/ZcourseName}" valueState="{CollegeFeesCreateLocalMDL>/ZcourseNameVs}" 
+                                                    change="onActionCourse" placeholder="Enter text" maxLength="50"/>
+                                                <!-- <MaskInput mask="CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC" placeholder="Enter text" placeholderSymbol=" " id="idCourse" 
+                                                    value="{CollegeFeesCreateLocalMDL>/ZcourseName}" valueState="{CollegeFeesCreateLocalMDL>/ZcourseNameVs}" change="onActionCourse">
+                                                    <rules>
+                                                        <MaskInputRule maskFormatSymbol="C" regex="[A-Za-z,.'] [ ]"/>
+                                                    </rules>
+                                                </MaskInput> -->
+                                                <Label text="Name of College" required="true"/>
+                                                <Input id="idCollege" value="{CollegeFeesCreateLocalMDL>/ZcollageName}" placeholder="Enter text"
+                                                    change="onActionCollege" valueState="{CollegeFeesCreateLocalMDL>/ZcollageNameVs}" maxLength="40"/>
+                                                <!-- <MaskInput mask="CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC" placeholder="Enter text" placeholderSymbol=" " id="idCollege" 
+                                                    value="{CollegeFeesCreateLocalMDL>/ZcollageName}" valueState="{CollegeFeesCreateLocalMDL>/ZcollageNameVs}" change="onActionCollege">
+                                                    <rules>
+                                                        <MaskInputRule maskFormatSymbol="C" regex="/^[A-Za-z]+$/"/>
+                                                    </rules>
+                                                </MaskInput> -->
+                                                <Label text="Date of Fee Receipt" required="true"/>
+                                                <DatePicker id="idFeeDate" value="{path: 'CollegeFeesCreateLocalMDL>/ZFeedate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    minDate="{CollegeFeesCreateLocalMDL>/MinFeeDate}" maxDate="{CollegeFeesCreateLocalMDL>/MaxFeeDate}" change="onActionFeeDate" class="disabledInput" valueState="{CollegeFeesCreateLocalMDL>/ZFeedateVs}"/>
+                                            </f:content>
+                                        </f:SimpleForm>
+
+                                        <MessageStrip id="idMessageupload" text="Only one 'Fee Receipt' as attachment is allowed with File-Type as .PDF, .JPG and .JPEG" type="Warning"
+										    showIcon="true" showCloseButton="false"/>
+
+                                        <UploadCollection
+                                            id="UploadCollection"
+                                            maximumFilenameLength="50"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg,jpeg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onChange"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts" 
+                                            uploadEnabled="true"/>
+
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                    <ScrollContainer vertical="true">
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{CollegeFeesHistoryModel>/}">
+                                            <columns>
+                                                <Column id="Column6" width="12rem" minScreenWidth="Phone">
+                                                    <Text id="Text1" text="Request ID" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column7" width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                    <Text id="Text2" text="PF No" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column8" width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                    <Text id="Text3" text="Academic Year" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column12" width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                    <Text id="Text7" text="Name of Ward" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column15" width="9rem" minScreenWidth="Phone" demandPopin="true">
+                                                    <Text id="Text10" text="Eligible Amount" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column13" width="9rem" minScreenWidth="Phone" demandPopin="true">
+                                                    <Text id="Text8" text="Claim Amount" wrapping="true"/>
+                                                </Column>
+                                                <Column minScreenWidth="Phone" width="5rem" demandPopin="true">
+                                                    <Text text="Status" wrapping="true"/>
+                                                </Column>
+                                                <Column id="Column14" minScreenWidth="Phone" width="6rem" demandPopin="true">
+                                                    <Text id="Text9" text="Reject Reason" wrapping="true"/>
+                                                </Column>
+                                            </columns>
+                                                <!-- <Column id="Column6" width="12rem">
+                                                    <Text id="Text1" text="Request ID" />
+                                                </Column>
+                                                <Column id="Column7" width="4rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text2" text="PF No" />
+                                                </Column>
+                                                <Column id="Column8" width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text3" text="Academic Year" />
+                                                </Column>
+                                                <Column id="Column12" width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text7" text="Name of Ward" />
+                                                </Column>
+                                                <Column id="Column15" width="9rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text10" text="Eligible Amount" />
+                                                </Column>
+                                                <Column id="Column13" width="9rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text8" text="Claim Amount" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" width="5rem" demandPopin="true">
+                                                    <Text text="Status" />
+                                                </Column>
+                                                <Column id="Column14" minScreenWidth="Tablet" width="6rem" demandPopin="true">
+                                                    <Text id="Text9" text="Reject Reason"/>
+                                                </Column>
+                                            </columns> -->
+                                            <items>
+                                                <ColumnListItem id="ColumnListItem1">
+                                                    <cells>
+                                                        <Text id="ReqId" text="{path: 'CollegeFeesHistoryModel>RequestId', formatter: 'zwelfarerequest.model.formatter.typeFontChange'}" width="12rem" wrapping="true"></Text>
+                                                        <Text id="PfNo" text="{path: 'CollegeFeesHistoryModel>PfNo', formatter: 'zwelfarerequest.model.formatter.trimPernr'}" wrapping="true" width="8rem"></Text>
+                                                        <Text id="idAcadYear1" text="{CollegeFeesHistoryModel>ZacademicYear}" wrapping="true" width="8rem"></Text>
+                                                        <Text id="idWardname" text="{CollegeFeesHistoryModel>ZwardName}" wrapping="true" width="8rem"></Text>
+                                                        <Text id="idEligibleAmount" text="{CollegeFeesHistoryModel>ZeligibleAmount}" wrapping="true" width="8rem"></Text>
+                                                        <Text id="idAmt" text="{CollegeFeesHistoryModel>Amount}" wrapping="true" width="8rem"></Text>
+                                                        <Text text="{CollegeFeesHistoryModel>ClaimStatus}" wrapping="true" width="8rem"></Text>
+                                                        <Text id="Remarks" text="{CollegeFeesHistoryModel>REJECTION_REASON}" wrapping="true" width="8rem"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{CollegeFeesCreateLocalMDL>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{CollegeFeesCreateLocalMDL>/SubmitEnable}"/>
+                            <Button visible="{CollegeFeesCreateLocalMDL>/SubmitVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{CollegeFeesCreateLocalMDL>/SubmitVisible}" id="idcoBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{CollegeFeesCreateLocalMDL>/SubmitEnable}"/>
+                            <Button visible="{CollegeFeesCreateLocalMDL>/SubmitVisible}" id="idcoBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

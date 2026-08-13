@@ -1,0 +1,190 @@
+<mvc:View
+    controllerName="zwelfareapr.controller.Reimcovid19"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Reimbursement of Hospitalization expenses for Covid 19 Approval Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {Reimcovid19LocalMDL>/StaffName}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {Reimcovid19LocalMDL>/StaffName}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {Reimcovid19LocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {Reimcovid19LocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {Reimcovid19LocalMDL>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone: {Reimcovid19LocalMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Account No: {Reimcovid19LocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {Reimcovid19LocalMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="false" id="ObjectPageSection">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Eligible Amount" />
+                                                    <Input id="idEligibleAmt" value="{Reimcovid19LocalMDL>/EligibleAmount}" editable="false" />
+                                                    <Label text="Balance Amount" />
+                                                    <Input id="idBalanceAmt" value="{Reimcovid19LocalMDL>/BalanceAmount}" editable="false" />
+                                                    <Label text="Claim Date" />
+                                                    <DatePicker
+                                                        id="idClaimDate"
+                                                        editable="false"
+                                                        value="{path: 'Reimcovid19LocalMDL>/ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        change="_onMonthYearSelect"
+                                                        valueFormat="dd.MM.yyyy"
+                                                        displayFormat="dd/MM/yyyy"
+                                                    />
+                                                    <Label text="Date of Bills" />
+                                                    <DatePicker
+                                                        id="idBillDate"
+                                                        editable="false"
+                                                        value="{path: 'Reimcovid19LocalMDL>/DateOfBill', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        change="_onMonthYearSelect"
+                                                        valueFormat="dd.MM.yyyy"
+                                                        displayFormat="dd/MM/yyyy"
+                                                    />
+                                                    <Label text="Claim Amount" />
+                                                    <Input id="idClaimAmt" value="{Reimcovid19LocalMDL>/ClaimAmount}" editable="false" change="onActionClaimAmt" maxLength="9" />
+                                                    <Label text="Self / Dependent" />
+                                                    <Input id="idDep" value="{Reimcovid19LocalMDL>/Dependent}" editable="false" />
+                                                    <Label text="Relationship" />
+                                                    <Input id="idRelShip" value="{Reimcovid19LocalMDL>/Relationship}" editable="false" />
+                                                    <Label text="Remarks" />
+                                                    <Input id="idRemark" value="{Reimcovid19LocalMDL>/Remarks}" editable="false" />
+                                                    <Label text="Sanction Authority PF Number" />
+                                                <Input id="idSan" value="{Reimcovid19LocalMDL>/SanctionedApprover}" type="Number" editable="true" visible="false"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Bills Attached" level="H2" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column demandPopin="true">
+                                                        <Text text="File Name" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem type="Inactive">
+                                                        <cells>
+                                                            <Link text="{AttachModel>FileName}" press="handleLinkPress" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+                                            <!-- <f:SimpleForm
+                                                layout="GridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="8" adjustLabelSpan="true" emptySpanXL="0"  emptySpanL="0" emptySpanM="0"  emptySpanS="0"
+                                                columnsXL="2" columnsL="2"
+                                                columnsM="2"singleContainerFullSize="false"
+                                                class="sapUxAPObjectPageSubSectionAlignContent">
+                                                <f:content>
+                                                    <Label id="SAPfNoLbl" text="Sanction Authority PF Number" visible="false" />
+                                                    <Input id="SAPfNo" maxLength="8" value="{AnnualmedicalcheckupLocalMDL>/SanctionedApprover}" enabled="true" width="6rem" visible="false" />
+                                                </f:content>
+                                            </f:SimpleForm> -->
+                                            <!-- <Title text="Note" level="H6"/> -->
+                                            <MessageStrip id="idMessageupload" visible="{Reimcovid19LocalMDL>/ApproverAttachment}" text="Kindly upload Note in .PDF, .PNG, .JPEG/.JPG format only." type="Information" showIcon="true" showCloseButton="false" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                visible="{Reimcovid19LocalMDL>/ApproverAttachment}"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="false"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnApprove" type="Accept" text="Approve" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button id="idBtnReject" type="Reject" text="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

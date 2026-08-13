@@ -1,0 +1,54 @@
+<mvc:View controllerName="zbtrdas.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+     xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:tnt="sap.tnt"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form">
+   <Page>
+<content>
+<Toolbar >
+<ToolbarSpacer/>
+<ToolbarSpacer ></ToolbarSpacer>
+<SearchField width="300PX" class="sapUiSmallMargin"  liveChange="onSearchChange"/>
+</Toolbar>
+		
+    <Panel height="100%" width="100%" backgroundDesign="Transparent">
+    <layout:Grid containerQuery="true" defaultSpan="XL12 L12 M12 S12" width="100%">
+<layout:VerticalLayout width="100%" class="gridwrapper">
+<FlexBox id="idessFlex" alignItems="Center" alignContent="Center" direction="Row" renderType="Bare" wrap="Wrap" width="100%" displayInline="true" fitContainer="true" items="{DashboardModel>/TileData}">
+<items>
+    <GenericTile   header="{DashboardModel>header}"  press="onTilePress" 
+		frameType="OneByOne" class="sapUiTinyMarginBegin sapUiTinyMarginTop">
+        <TileContent>
+			<ImageContent src="{DashboardModel>icon}" />
+		</TileContent>
+	</GenericTile>
+</items>
+</FlexBox>
+<FlexBox id="idmssFlex" alignItems="Center" alignContent="Center" direction="Row" renderType="Bare" wrap="Wrap" width="100%" displayInline="true" fitContainer="true" items="{DashboardmssModel>/TileMssData}">
+<items>
+    <GenericTile   header="{DashboardmssModel>header}"  press="onMssTilePress" 
+		frameType="OneByOne" class="sapUiTinyMarginBegin sapUiTinyMarginTop">
+        <TileContent>
+			<ImageContent src="{DashboardmssModel>icon}" />
+		</TileContent>
+	</GenericTile>
+</items>
+</FlexBox>
+<FlexBox id="idFlexMob" alignItems="Center" alignContent="Center" direction="Row" renderType="Bare" wrap="Wrap" width="100%" displayInline="true" fitContainer="true" items="{DashboardModelMob>/TileDataMob}">
+<items>
+    <GenericTile   header="{DashboardModelMob>header}"  press="onTileDataMob" 
+		frameType="OneByOne" class="sapUiTinyMarginBegin sapUiTinyMarginTop">
+        <TileContent>
+			<ImageContent src="{DashboardModelMob>icon}" />
+		</TileContent>
+	</GenericTile>
+</items>
+</FlexBox>
+</layout:VerticalLayout>
+</layout:Grid>
+    </Panel>
+    </content>
+</Page>
+</mvc:View>

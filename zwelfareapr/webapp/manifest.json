@@ -1,0 +1,478 @@
+{
+  "_version": "1.17.0",
+  "sap.app": {
+    "id": "zwelfareapr",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap-ux/fiori-freestyle-writer:basic",
+      "version": "0.11.15",
+      "toolsId": "33010fbc-a6fa-4e0a-99f5-3fe4444d52eb"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/zwe_gw_appr_list_srv/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "CollegeFeeOData": {
+        "uri": "/sap/opu/odata/sap/ZWE_GW_STAFF_WELFARE_APPR_SRV",
+        "type": "OData",
+        "settings": {
+            "odataVersion": "2.0",
+            "localUri": "localService/metadata.xml"
+        }
+      },
+      "AcademicOData": {
+        "uri": "/sap/opu/odata/sap/ZWF_GW_REWARD_WARD_SRV",
+        "type": "OData",
+        "settings": {
+            "odataVersion": "2.0",
+            "localUri": "localService/metadata.xml"
+        }
+      },
+      "LfcApprOData": {
+        "uri": "/sap/opu/odata/sap/ZWF_GW_LFC_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "FarewellApprOData": {
+        "uri": "/sap/opu/odata/sap/ZWE_GW_FAREWELL_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "CrecheApprOData": {
+        "uri": "/sap/opu/odata/sap/ZWE_GW_CRECHE_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "AnnualmedicalcheckupOData": {
+        "uri": "/sap/opu/odata/sap/ZWF_GW_ANN_MEDICAL_WEL_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "DistressOData": {
+        "uri": "/sap/opu/odata/sap/ZHR_SW_DISTRESS_RELEIF_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "Reimcovid19OData": {
+        "uri": "/sap/opu/odata/sap/ZHR_SW_HOSPITAL_EXPENSE_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "EyecheckupOData": {
+        "uri": "/sap/opu/odata/sap/ZWF_GW_APR_EYE_CHECK_UP_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "MEOData": {
+        "uri": "/sap/opu/odata/sap/ZWE_GW_HOSPITAL_REIMB_ADVANCE_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "DistressRelief": {
+        "uri":"/sap/opu/odata/sap/ZSW_GW_RELIEF_IN_DISTRESS_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "DisabilitiesOData": {
+        "uri": "/sap/opu/odata/sap/ZWF_GW_REQ_WELFARE_ELG_SRV",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "OYOData": {
+        "uri": "/sap/opu/odata/sap/ZWE_GW_OTHER_WELF_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.71.19",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zwelfareapr.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "CollegeFeeOData": {
+        "dataSource": "CollegeFeeOData",
+        "preload": true
+      },
+      "AcademicOData": {
+        "dataSource": "AcademicOData",
+        "preload": true
+      },
+      "LfcApprOData": {
+        "dataSource": "LfcApprOData",
+        "preload": true
+      },
+      "FarewellApprOData": {
+        "dataSource": "FarewellApprOData",
+        "preload": true
+      },
+      "CrecheApprOData": {
+        "dataSource": "CrecheApprOData",
+        "preload": true
+      },
+      "AnnualmedicalcheckupOData": {
+        "dataSource": "AnnualmedicalcheckupOData",
+        "preload": true
+      },
+      "DistressOData": {
+        "dataSource": "DistressOData",
+        "preload": true
+      },
+      "Reimcovid19OData": {
+        "dataSource": "Reimcovid19OData",
+        "preload": true
+      },
+      "EyecheckupOData": {
+        "dataSource": "EyecheckupOData",
+        "preload": true
+      },
+      "MEOData": {
+        "dataSource": "MEOData",
+        "preload": true
+      },
+      "DistressRelief": {
+        "dataSource": "DistressRelief",
+        "preload": true,
+        "settings": {
+            "defaultUpdateMethod":"PUT"
+        }
+      },
+      "DisabilitiesOData": {
+        "dataSource": "DisabilitiesOData",
+        "preload": true
+      },
+      "OYOData": {
+        "dataSource": "OYOData",
+        "preload": true,
+        "settings": {
+            "defaultUpdateMethod":"PUT"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zwelfareapr.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+            "name": "collegeFees",
+            "pattern": "collegeFees/{RequestId}/{PfNo}",
+            "target": [
+                "collegeFees"
+            ]
+        },
+        {
+            "name": "lfc",
+            "pattern": "lfc/{RequestId}/{PfNo}",
+            "target": [
+                "lfc"
+            ]
+        },
+        {
+            "name": "academic",
+            "pattern": "academic/{RequestId}/{PfNo}",
+            "target": [
+                "academic"
+            ]
+        },
+        {
+            "name": "farewell",
+            "pattern": "farewell/{RequestId}/{PfNo}",
+            "target": [
+                "farewell"
+            ]
+        },
+        {
+            "name": "creche",
+            "pattern": "creche/{RequestId}/{PfNo}",
+            "target": [
+                "creche"
+            ]
+        },
+        {
+            "name": "annualmedicalcheckup",
+            "pattern": "annualmedicalcheckup/{RequestId}/{PfNo}",
+            "target": [
+                "annualmedicalcheckup"
+            ]
+        },
+        {
+            "name": "Distress",
+            "pattern": "Distress/{RequestId}/{PfNo}",
+            "target": [
+                "Distress"
+            ]
+        },
+        {
+            "name": "reimcovid19",
+            "pattern": "reimcovid19/{RequestId}/{PfNo}",
+            "target": [
+                "reimcovid19"
+            ]
+        },
+        {
+            "name": "eyecheckup",
+            "pattern": "eyecheckup/{RequestId}/{PfNo}",
+            "target": [
+                "eyecheckup"
+            ]
+        },
+        {
+            "name": "MedicalExpenses",
+            "pattern": "MedicalExpenses/{RequestId}/{PfNo}/{ApprPFNo}",
+            "target": [
+                "MedicalExpenses"
+            ]
+        },
+        {
+            "name": "distressrelief",
+            "pattern": "distressrelief/{RequestId}/{PfNo}",
+            "target": [
+                "distressrelief"
+            ]
+        },
+        {
+            "name": "disabilities",
+            "pattern": "disabilities/{RequestId}/{PfNo}",
+            "target": [
+                "disabilities"
+            ]
+        },
+        {
+            "name": "OtherYearly",
+            "pattern": "OtherYearly/{RequestId}/{PfNo}",
+            "target": [
+                "OtherYearly"
+            ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "View1",
+          "viewName": "View1"
+        },
+        "collegeFees": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "collegeFees",
+            "viewLevel": 2,
+            "viewName": "CollegeFees"
+        },
+        "lfc": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "lfc",
+            "viewLevel": 2,
+            "viewName": "LFC"
+        },
+        "academic": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "academic",
+            "viewLevel": 2,
+            "viewName": "Academic"
+        },
+        "farewell": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "farewell",
+            "viewLevel": 2,
+            "viewName": "Farewell"
+        },
+        "creche": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "creche",
+            "viewLevel": 2,
+            "viewName": "Creche"
+        },
+        "annualmedicalcheckup": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "annualmedicalcheckup",
+            "viewLevel": 2,
+            "viewName": "Annualmedicalcheckup"
+        },
+        "Distress": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "Distress",
+            "viewLevel": 2,
+            "viewName": "Distress"
+        },
+        "reimcovid19": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "reimcovid19",
+            "viewLevel": 2,
+            "viewName": "Reimcovid19"
+        },
+        "eyecheckup": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "eyecheckup",
+            "viewLevel": 2,
+            "viewName": "Eyecheckup"
+        },
+        "MedicalExpenses": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "MedicalExpenses",
+            "viewLevel": 2,
+            "viewName": "MedicalExpenses"
+        },
+        "distressrelief": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "distressrelief",
+            "viewLevel": 2,
+            "viewName": "DistressRelief"
+        },
+        "disabilities": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "disabilities",
+            "viewLevel": 2,
+            "viewName": "Disabilities"
+        },
+        "OtherYearly": {
+            "viewType": "XML",
+            "transition": "slide",
+            "clearControlAggregation": false,
+            "viewId": "OtherYearly",
+            "viewLevel": 2,
+            "viewName": "OtherYearly"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zwelfareapr.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

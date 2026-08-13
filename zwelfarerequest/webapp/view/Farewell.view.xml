@@ -1,0 +1,210 @@
+<mvc:View
+    controllerName="zwelfarerequest.controller.Farewell"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Farewell Scheme" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {FarewellHeaderMDL>/Ename}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox11" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBox12" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {FarewellHeaderMDL>/Ename}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {FarewellHeaderMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {FarewellHeaderMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                            <FlexBox id="FlexBox21" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {FarewellHeaderMDL>/CadreDesignation}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Branch: {FarewellHeaderMDL>/ZbranchText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox22" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus3" text="Position: {FarewellHeaderMDL>/Plstx}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus4" text="Zone: {FarewellHeaderMDL>/ZzoneText}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox23" justifyContent="Start">
+                                <ObjectStatus id="ObjectStatus5" text="Account No: {FarewellHeaderMDL>/Accno}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>    
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" title="Create Request" titleUppercase="false">
+
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="OjectPageSubSection1" title="Create Request" titleUppercase="false">
+                                    <VBox>
+                                    <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4"
+                                        labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="3" emptySpanL="3" emptySpanM="3"
+                                        emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                        
+                                        <f:content>
+                                            <Label text="Retirement Date" />
+                                            <DatePicker id="idRetirementDate" value="{path: 'FarewellDetailsAmtMDL>/ZretirementDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        editable="false"/>
+                                            <Label text="Eligible Amount" />
+                                            <Input id="idEligibleAmt" value="{FarewellDetailsAmtMDL>/EligibleAmt}" editable="false"/>
+                                            <Label text="Description" required="true"/>
+                                            <Input id="idDespcription" value="{FarewellCreateMDL>/Zdesc}"  placeholder="Description for Purchase"
+                                                   change="onActionDescription" valueState="{FarewellCreateMDL>/ZdescVs}" maxLength="30" />
+                                            <Label text="Bill Amount" required="true"/>
+                                            <Input id="idBillAmt" value="{FarewellCreateMDL>/ZbillAmt}" change="onActionBillAmt" type="Number" valueState="{FarewellCreateMDL>/ZbillAmtVs}" maxLength="11"/>
+                                            <Label text="Date Of Bill" required="true"/>
+                                            <DatePicker id="idBillDate" value="{path: 'FarewellCreateMDL>/ZbillDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                            minDate="{FarewellDetailsAmtMDL>/mindate}" maxDate="{FarewellCreateMDL>/maxdate}" change="onActionBillDate" class="disabledInput" valueState="{FarewellCreateMDL>/ZbillDateVs}"/>
+                                            <Label text="Payment Account Number" required="true"/>
+                                            <Input id="idAccNo" value="{FarewellCreateMDL>/ZpayAccNo}" change="onActionAccNo" valueState="{FarewellCreateMDL>/ZpayAccNoVs}" maxLength="11"/>
+                                        </f:content>
+                                    </f:SimpleForm>
+
+                                    <MessageStrip id="idMessageupload" text="Only one 'Bill Receipt' as attachment is allowed with File-Type as .PDF or .JPG" type="Warning"
+										    showIcon="true" showCloseButton="false" />
+
+                                        <UploadCollection
+                                            id="UploadCollection"
+                                            maximumFilenameLength="50"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="true"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onChange"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts" 
+                                            uploadEnabled="true"
+                                            />
+
+                                    <CheckBox text="I here by declared that I have purchased an article amounting to the above declared amount." wrapping="true" id="idcheckbox" valueState="Information" select="onChangeBox" />
+
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection2" title="Claim History" titleUppercase="false">
+                            
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection2" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox >
+                                        <Panel>
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idHistoryTable" inset="false" class="sapUiSizeCompact" items="{FarewellClaimHistoryModel>/}"> 
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" demandPopin="true"  width="12rem">
+                                                        <Text text="Request ID" wrapping="true"/>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true"  width="8rem" >
+                                                        <Text text="Claim Raise Date" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Amount Claimed" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Sanctioned Amount" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Aprroval Date" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Claim Status" wrapping="true"/>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text=" CBS Status" wrapping="true"/>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                        <Text text="Reject Reason" wrapping="true" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                        <cells>
+                                                        <Text text="{path: 'FarewellClaimHistoryModel>Reqid', formatter:'zwelfarerequest.model.formatter.typeFontChange'}" wrapping="true" width="12rem"></Text>
+                                                        <Text text="{path: 'FarewellClaimHistoryModel>ZClaimdate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" wrapping="true" ></Text>
+                                                        <Text text="{FarewellClaimHistoryModel>ZbillAmt}" width="8rem" wrapping="true" ></Text>
+                                                        <Text text="{FarewellClaimHistoryModel>ZsanctionAmt}" width="8rem" wrapping="true" ></Text>
+                                                        <Text text="{path: 'FarewellClaimHistoryModel>LastApprovedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" width="8rem" wrapping="true" ></Text>
+                                                        <Text text="{FarewellClaimHistoryModel>ClaimStatus}" wrapping="true" width="8rem"></Text>
+                                                        <Text text="{FarewellClaimHistoryModel>CbsStatus}" wrapping="true" width="8rem"></Text>
+                                                        <Text text="{FarewellClaimHistoryModel>RejectReason}" width="8rem"></Text>
+                                                        </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                        </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>                       
+
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+
+                </uxap:ObjectPageLayout>    
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{FarewellHeaderMDL>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{FarewellHeaderMDL>/SubmitEnable}"/>
+                            <Button visible="{FarewellHeaderMDL>/SubmitVisible}" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                 <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{FarewellHeaderMDL>/SubmitVisible}" id="idFareBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{FarewellHeaderMDL>/SubmitEnable}"/>
+                            <Button visible="{FarewellHeaderMDL>/SubmitVisible}" id="idFareBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>

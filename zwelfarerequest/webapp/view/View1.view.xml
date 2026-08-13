@@ -1,0 +1,79 @@
+<mvc:View controllerName="zwelfarerequest.controller.View1" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns="sap.m">
+    <Page id="page" title="{i18n>title}" showHeader="false">
+        <!-- <content /> -->
+        <VBox>
+            <Text text="" />
+            <core:HTML id="idScrollText" />
+            <f:SimpleForm
+                editable="true"
+                id="idForm"
+                layout="ColumnLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="5"
+                labelSpanS="10"
+                adjustLabelSpan="true"
+                emptySpanXL="0"
+                emptySpanL="4"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="3"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+                class="sapUiSizeCompact"
+            >
+                <f:content>
+                    <Text text="" />
+                    <Label text="Welfare Types" />
+                    <!-- <ComboBox id="idWelfareTypes" selectedKey="{WelfareModel>/WelfareType}" selectionChange="onWelfareTypeListChange" valueState="{WelfareModel>/WelfareTypesVs}" class="disabledInput">
+                        <core:Item key="CollegeFees" text="College Fees of Ward" />
+                        <core:Item key="Academic" text="Academic Excellence of Ward" />
+                        <core:Item key="LFC" text="LFC Incentive" />
+                        <core:Item key="Distress" text="Distress Relief on Death" />
+                        <core:Item key="Creche" text="Creche Facility" />
+                        <core:Item key="Annualmedicalcheckup" text="Annual Medical Checkup" />
+                        <core:Item key="Eyecheckup" text="Eye Checkup" /> 
+                        <core:Item key="Farewell" text="Farewell" />
+                        <core:Item key="Reimcovid19" text="Reimbursement of Hospitalization expenses for Covid 19" />
+                        <core:Item key="IBAActive" text="IBA Active" />
+                        <core:Item key="IBARetire" text="IBA Retire" />
+                        <core:Item key="MedicalExpenses" text="Advance against Reimbursement of Hospital Expenses" />
+                        <core:Item key="DistressRelief" text="Relief to the Employees in Distress" />
+                        <core:Item key="OtherYearly" text="Other Yearly Welfare Scheme" />
+                        <core:Item key="Disabilities" text="Aid to Employees with Disabilities" />
+                        <core:Item key="IBARetiredOct" text="IBA Retired for October Premium" />
+                        <core:Item key="BOMMarchPolicy" text="BOM March Policy" />
+                    </ComboBox> -->
+
+                    <ComboBox id="idWelfareTypes" items="{path: 'oInItSetModel>/WelfareSchemeList', length:10000}" showSecondaryValues="true" 
+                        selectedKey="{WelfareModel>/WelfareType}" selectionChange="onWelfareTypeListChange" valueState="{WelfareModel>/WelfareTypesVs}" class="disabledInput">
+                        <items>
+                            <core:ListItem key="{oInItSetModel>Key}" text="{oInItSetModel>WelfareScheme}"/>
+                        </items>
+                    </ComboBox>
+                    
+                    <!-- In Production: 
+                    1.CollegeFees
+                    2.Academic
+                    3.Distress
+                    4.Creche
+                    5.Annualmedicalcheckup
+                    6.Farewell
+                    7.IBARetire
+                    8.DistressRelief
+                    9.OtherYearly
+                    10.Disabilities 
+                    11.IBA Active
+                    12.March Policy
+                    13.October Premiun
+                    -->
+
+                </f:content>
+            </f:SimpleForm>
+        </VBox>
+        <VBox alignItems="Center">
+            <Button id="idApply" text="Apply" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+        </VBox>
+    </Page>
+</mvc:View>

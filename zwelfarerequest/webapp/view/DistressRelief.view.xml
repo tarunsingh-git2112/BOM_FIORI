@@ -1,0 +1,305 @@
+<mvc:View
+    controllerName="zwelfarerequest.controller.DistressRelief"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Relief to the Employees in Distress" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox id="FlexBoxSwitchUser"> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onSwitchUserPress" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName0" text="Name:{HeaderMDL>/StaffName}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name:{HeaderMDL>/StaffName}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HeaderMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre:{HeaderMDL>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone:{HeaderMDL>/ZoneName} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Account No:{HeaderMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {HeaderMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <List	items="{oLeaveModel>/results/}"
+		headerText="Leave Details">
+        	<DisplayListItem
+					label="{oLeaveModel>LeaveType}"
+					value="{oLeaveModel>LeaveDays}" />
+	</List> -->
+                                            <Toolbar>
+                                                <Title text="Leave Details" level="H4" titleStyle="H4" visible="{CreateLocalMDL>/Enable}" />
+                                                <ToolbarSpacer />
+                                                <ToolbarSpacer />
+                                            </Toolbar>
+                                            <FlexBox items="{oLeaveModel>/results/}" class="sapUiTinyMarginTop" visible="{CreateLocalMDL>/Enable}">
+                                                <items>
+                                                    <HBox class="sapUiSmallMarginEnd">
+                                                        <Label text="{oLeaveModel>LeaveType}:" class="sapUiTinyMarginEnd" />
+                                                        <Label text="{oLeaveModel>LeaveDays}" design="Bold" />
+                                                    </HBox>
+                                                </items>
+                                            </FlexBox>
+
+                                            <f:SimpleForm
+                                                title="Create Request"
+                                                id="form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Name of Employee" />
+                                                    <Text text=" {HeaderMDL>/StaffName}" />
+                                                    <Label text="PF Number" />
+                                                    <Text text=" {HeaderMDL>/Pernr}" />
+
+                                                    <Label text="Requestor/Self/Dependent" required="true" />
+                                                    <ComboBox id="idComboBox" width="60%" enabled="{CreateLocalMDL>/Enable}" selectedKey="{HeaderMDL>/DependentName}" items="{oDepModel>/results/}" change="onChangeDependant" class="disabledInput">
+                                                        <core:ListItem key="{oDepModel>DependentName}" text="{oDepModel>DependentName}" additionalText="{oDepModel>Relationship}" />
+                                                    </ComboBox>
+                                                    <Label text="Relationship" />
+                                                    <Input id="idrelation" value="{HeaderMDL>/Relationship}" width="60%" editable="false" />
+                                                    <Label text="Eligible Amount " />
+                                                    <Input id="idEAmount" value="{HeaderMDL>/EligibleAmount}" width="60%" editable="false" />
+
+                                                    <Label text="No Of Relief Availed" />
+                                                    <Input value="{HeaderMDL>/Daysavailed}" width="60%" editable="false" />
+                                                    <Label text="Last Drawn Salary" />
+                                                    <Input id="idLastDrawn" value="{HeaderMDL>/Lastdrawnsal}" width="60%" editable="false" />
+
+                                                    <Label text="Last Relief From" />
+                                                    <Input value="{path:'HeaderMDL>/ReliefSdate_P',type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}" width="60%" editable="false" />
+                                                    <Label text="Last Relief To" />
+                                                    <Input value="{path:'HeaderMDL>/ReliefEdate_P',type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}" width="60%" editable="false" />
+                                                    <Label text="Start Date" required="true" />
+                                                    <DatePicker
+                                                        id="idStartDate"
+                                                        enabled="{CreateLocalMDL>/Enable}"
+                                                        change="onDateChange($event,'S')"
+                                                        maxDate="{CreateLocalMDL>/oMaxDate}"
+                                                        value="{path:'HeaderMDL>/ReliefSdate',type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
+                                                        displayFormat="dd/MM/yyyy"
+                                                        valueFormat="dd/MM/yyyy"
+                                                        width="60%"
+                                                    />
+                                                    <Label text="End Date" required="true" />
+                                                    <DatePicker
+                                                        id="idEndDate"
+                                                        enabled="{CreateLocalMDL>/Enable}"
+                                                        change="onDateChange($event,'E')"
+                                                        maxDate="{CreateLocalMDL>/oEDMaxDate}"
+                                                        minDate="{CreateLocalMDL>/oEDMinDate}"
+                                                        value="{path:'HeaderMDL>/ReliefEdate',type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd/MM/yyyy'}}"
+                                                        displayFormat="dd/MM/yyyy"
+                                                        valueFormat="dd/MM/yyyy"
+                                                        width="60%"
+                                                    />
+
+                                                    <!-- <Label text="Date of Fee Receipt" required="true"/>
+                                                <DatePicker id="idFeeDate" value="{path: 'CollegeFeesCreateLocalMDL>/ZFeedate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    minDate="{CollegeFeesCreateLocalMDL>/MinFeeDate}" maxDate="{CollegeFeesCreateLocalMDL>/MaxFeeDate}" change="onActionFeeDate" class="disabledInput" valueState="{CollegeFeesCreateLocalMDL>/ZFeedateVs}"/> -->
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <MessageStrip text="Please attach the Medical Bills with File type PDF,JPG,JPEG " type="Warning" showIcon="true" showCloseButton="false" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                numberOfAttachmentsText="Medical Certificate(s)"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="true"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg"
+                                                uploadUrl="/sap/opu/odata/sap/ZSW_GW_RELIEF_IN_DISTRESS_SRV/AttachmentSet"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <ScrollContainer vertical="true">
+                                            <Table id="idClaimHistoryTable" inset="false" mode="SingleSelectLeft" selectionChange="onRowSelection" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{DistressHistoryModel>/results/}">
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" id="Column6" width="12rem">
+                                                        <Text id="Text1" text="Request ID" wrapping="true"/>
+                                                    </Column>
+                                                    <Column  id="Column7" width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="PF No" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Amount" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Claim Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Relief Start Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Relief End Date" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Total Days" wrapping="true"/>
+                                                    </Column>
+                                                    <Column width="8rem" minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Maximum Allowed Amount" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" width="8rem" demandPopin="true">
+                                                        <Text text="Status" wrapping="true"/>
+                                                    </Column>
+                                                    <Column id="Column14" minScreenWidth="Phone" width="8rem" demandPopin="true">
+                                                        <Text id="Text9" text="Reject Reason" wrapping="true"/>
+                                                    </Column>
+                                                </columns>
+                                                <!-- <columns>
+                                                    <Column id="Column6" width="7.5rem">
+                                                        <Text id="Text1" text="Request ID" />
+                                                    </Column>
+                                                    <Column id="Column7" width="4rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="PF No" />
+                                                    </Column>
+                                                    <Column width="4rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Amount" />
+                                                    </Column>
+                                                    <Column width="5rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Claim Date" />
+                                                    </Column>
+                                                    <Column width="5rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Relief Start Date" />
+                                                    </Column>
+                                                    <Column width="5rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Relief End Date" />
+                                                    </Column>
+                                                    <Column width="4rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Total Days" />
+                                                    </Column>
+                                                    <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text="Maximum Allowed Amount" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" width="5rem" demandPopin="true">
+                                                        <Text text="Status" />
+                                                    </Column>
+                                                    <Column id="Column14" minScreenWidth="Tablet" width="6rem" demandPopin="true">
+                                                        <Text id="Text9" text="Reject Reason" />
+                                                    </Column>
+                                                </columns> -->
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem1">
+                                                        <cells>
+                                                            <Text id="ReqId" text="{path: 'DistressHistoryModel>Reqid', formatter: 'zwelfarerequest.model.formatter.typeFontChange'}" wrapping="true" width="12rem"/>
+                                                            <Text id="PfNo" text="{path: 'DistressHistoryModel>Pernr', formatter: 'zwelfarerequest.model.formatter.trimPernr'}" wrapping="true" width="8rem"/>
+                                                            <Text text="{DistressHistoryModel>Amount}" wrapping="true" width="8rem"/>
+                                                            <Text text="{path:'DistressHistoryModel>ClaimDate',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                            <Text text="{path:'DistressHistoryModel>ReliefSdate',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                            <Text text="{path:'DistressHistoryModel>ReliefEdate',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                            <Text text="{DistressHistoryModel>Totaldays}" wrapping="true" width="8rem"/>
+                                                            <Text text="{DistressHistoryModel>EligibleAmount}" wrapping="true" width="8rem"/>
+                                                            <ObjectStatus text="{path:'DistressHistoryModel>ClaimStatus',formatter:'.status'}" state="{path:'DistressHistoryModel>ClaimStatus',formatter:'.fnState'}"  />
+                                                            <Text id="Remarks" text="{DistressHistoryModel>RejectionReason}" wrapping="true" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnSubmit" enabled="{CreateLocalMDL>/Enable}" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idBtnCancel" enabled="{CreateLocalMDL>/Enable}" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button id="idReqCancel" type="Reject" text="Request Cancel" visible="false" press="onRequestCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button id="idBtnSubmit" enabled="{CreateLocalMDL>/Enable}" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" />
+                            <Button id="idBtnCancel" enabled="{CreateLocalMDL>/Enable}" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button id="idReqCancel" type="Reject" text="Request Cancel" visible="false" press="onRequestCancel" class="sapUiSizeCompact" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

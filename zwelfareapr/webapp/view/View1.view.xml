@@ -1,0 +1,145 @@
+<mvc:View controllerName="zwelfareapr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form">
+
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false">
+                <!-- <content /> -->
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <!-- <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {WelfareHeaderLocalMDL>/Name}" wrapping="true"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {WelfareHeaderLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {WelfareHeaderLocalMDL>/ApproverPfNo}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {WelfareHeaderLocalMDL>/ApproverPfNo}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre:{WelfareHeaderLocalMDL>/CadreText} ({WelfareHeaderLocalMDL>/Cadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone:{WelfareHeaderLocalMDL>/ZzoneText} ({WelfareHeaderLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus4" text="Branch:{WelfareHeaderLocalMDL>/BranchTxt} ({WelfareHeaderLocalMDL>/Branch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus text="Position:{WelfareHeaderLocalMDL>/Position} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox justifyContent="Start">
+                                <ObjectStatus text=" Account No:{WelfareHeaderLocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idApprTable" inset="false" itemPress="onApprLisItempress" items="{oApprlistModel>/}" growing="true" sticky="ColumnHeaders">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="Pending List ({WelfareHeaderLocalMDL>/PendingListCount})" level="H2"/>
+                                                                <ToolbarSpacer/>
+                                                                <SearchField id="idlivesearch" width="50%" liveChange="onLiveSearchTable"></SearchField>
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+
+                                                    <columns>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="14em">
+                                                            <Text text = "Request ID"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                            <Text text = "Employee ID"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text = "Name"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                            <Text text = "Date"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text = "Welfare Type"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                            <Text text = "Amount"></Text>
+                                                        </Column>
+                                                    </columns>
+                                                    
+                                                    <items>
+                                                        <ColumnListItem type="Navigation" press="onPress">
+                                                            <cells>
+                                                                <Text text="{oApprlistModel>RequestId}" width="14em"></Text>
+                                                                <Text text="{oApprlistModel>RequestorPfNo}" width="8em"></Text>
+                                                                <Text text="{oApprlistModel>Name}" width="8em"></Text>
+                                                                <Text text="{oApprlistModel>ClaimDate}" width="8em"></Text>
+                                                                <Text text="{oApprlistModel>AllowType}" width="8em"></Text>
+                                                                <Text text="{oApprlistModel>ClaimAmnt}" width="8em"></Text>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

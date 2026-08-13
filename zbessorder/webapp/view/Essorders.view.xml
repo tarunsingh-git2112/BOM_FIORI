@@ -1,0 +1,122 @@
+<mvc:View controllerName="zbessorder.controller.Essorders"
+    xmlns:mvc="sap.ui.core.mvc" xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m"
+    >
+    <App id="app">
+    <pages>
+        <Page id="page" title="{i18n>title}">
+            <uxap:ObjectPageLayout id="Id_ObjectPageLayout"  upperCaseAnchorBar="false" showTitleInHeaderContent="true" >
+                <uxap:headerTitle>
+                    <uxap:ObjectPageDynamicHeaderTitle >
+                        <uxap:expandedHeading>
+                            <Title  text ="{i18n>EmployeeNameDetails}{oOrdersModel>/Sname}"  wrapping="true"/>
+                    </uxap:expandedHeading>
+                        <uxap:expandedContent>
+                            <HBox >
+                                <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold"  wrapping="true"/>
+                                <Text text="{oOrdersModel>/Pernr}"   wrapping="true"/>	
+                            </HBox>
+                        </uxap:expandedContent>
+                        <uxap:snappedContent>
+                            <Text text ="{i18n>EmployeeNameDetails}"  />
+                            <Text id="idEmpApptextsnapped" text="{oOrdersModel>/Sname}" class="sapMTextBold"  wrapping="true"/>		
+                        </uxap:snappedContent>
+                        <uxap:actions>
+                            <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+                            <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button>
+                        </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                <uxap:headerContent> 
+                    <HBox justifyContent="SpaceBetween">
+                        <FlexBox justifyContent="SpaceBetween">
+                            <VBox>
+                                <HBox>
+                                    <Text text="{i18n>Designation}" />
+                                    <Text id="idDesignation" text="{oOrdersModel>/CadreDesignation}"  />
+                                </HBox>
+                                <HBox >
+                                    <Text text="{i18n>BankBranchCode}" />
+                                    <Text id="idBankBranchCode"  text="{oOrdersModel>/BranchText}" />
+                                </HBox>
+                                <HBox>
+                                    <Text text="{i18n>Zone}" />
+                                    <Text id="idZone" text="{oOrdersModel>/ZoneText}"  />
+                                </HBox>
+                                <HBox >
+                                    <Text text="{i18n>Position}" />
+                                    <Text  text="{oOrdersModel>/Plans}"  />
+                                </HBox>
+                            </VBox>
+                        </FlexBox>
+                    </HBox>
+                </uxap:headerContent>
+                <uxap:sections>
+                    <uxap:ObjectPageSection title="Punch Joining Date" id="ObjectPageSection" titleUppercase="false" showTitle="false">
+                        <uxap:subSections>
+                            <uxap:ObjectPageSubSection  id="ObjectPageSubSection">
+                                <uxap:blocks>
+                                    <VBox>
+                                        <ScrollContainer vertical='true'>
+                                            <Table id="idTable1" inset="false" class="sapUiSizeCompact" items="{oOrdersModel>/OrderList/results}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar >
+                                                        <content>
+                                                            <Title  text="" level="H4"/>
+                                                            <ToolbarSpacer/>   
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                    <columns>
+                                                        <!-- <Column  width="12rem" mergeDuplicates="true">
+                                                            <Label  text="PF number" />
+                                                        </Column>  -->
+                                                        <Column  width="12rem" mergeDuplicates="true">
+                                                            <Label  text="Order No" />
+                                                        </Column>
+                                                    <Column  width="10rem" mergeDuplicates="false">
+                                                            <Label  text="Order Date" />
+                                                        </Column>
+                                                            <Column  width="16rem">
+                                                            <Label  text="File Name" />
+                                                        </Column> 
+                                                        <Column  width="12rem">
+                                                            <Label  text="Zone/Branch Transfer" />
+                                                        </Column>
+                                                        <Column width="16rem" mergeDuplicates="false">
+                                                            <Label  text="Transfer Type" />
+                                                        </Column>
+                                                            <Column  width="16rem">
+                                                            <Label  text="Request Status" />
+                                                        </Column> 
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem >
+                                                            <cells>
+                                                                <!-- <Text text="{oOrdersModel>Pernr}" /> -->
+                                                                <Text text="{oOrdersModel>OrderNo}" />
+                                                                <Text text="{path:'oOrdersModel>Year',type:'sap.ui.model.type.DateTime',formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'}}"/>
+                                                                <HBox>
+                                                                    <core:Icon src="{path:'oOrdersModel>MimeType', formatter:'.AttachmentIcon'}" color="blue" class="sapUiTinyMarginEnd"/>
+                                                                    <Link text="{oOrdersModel>FileName}" href="{oOrdersModel>Url}" target="_blank"></Link>                           
+                                                                </HBox>
+                                                                <Text text="{oOrdersModel>RegionofTransfer}"/>
+                                                                <Text text="{oOrdersModel>TransferType}"/>
+                                                                <ObjectStatus text="{path:'oOrdersModel>RequestStatus',formatter:'.formatter.fnStatus'}" state="{path:'oOrdersModel>RequestStatus',formatter:'.formatter.fnState'}" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                    </VBox>
+                                </uxap:blocks>
+                            </uxap:ObjectPageSubSection>  
+                        </uxap:subSections>    
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+        </Page>
+    </pages>
+    </App>
+</mvc:View>

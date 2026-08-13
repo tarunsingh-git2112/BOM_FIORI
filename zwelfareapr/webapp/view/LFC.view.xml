@@ -1,0 +1,161 @@
+<mvc:View
+    controllerName="zwelfareapr.controller.LFC"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="LFC Incentive Scheme" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {LfcApprLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {LfcApprLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF NUMBER: {LfcApprLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF NUMBER: {LfcApprLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <Text id="idDesignation" text="Designation: {LfcApprLocalMDL>/CadreName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <Text id="idBranch" text="Branch: {LfcApprLocalMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <Text id="idZone" text="Zone: {LfcApprLocalMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <Text id="idPosition" text="Position: {LfcApprLocalMDL>/ZpositionTxt}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox3" justifyContent="SpaceBetween">
+                            <Text id="idAccno" text="Account No: {LfcApprLocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <Text id="idDateofJoin" text="Date of Joining: {path: 'LfcApprLocalMDL>/DateOfJoin', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection" showTitle="false" title="LFC Details">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection">
+                                    <uxap:blocks>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="Form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="3"
+                                                emptySpanL="3"
+                                                emptySpanM="3"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="true"
+                                                class="sapUiSizeCozy"
+                                            >
+                                                <f:content>
+                                                    <Label text="LFC Request ID" />
+                                                    <Input id="idLFCReqid" value="{LfcApprLocalMDL>/Reqid}" editable="false" width="18rem"/>
+                                                    <Label text="LFC Availment Start/End Date" />
+                                                    <FlexBox>
+                                                        <Input id="idAvailStDt" value="{path: 'LfcApprLocalMDL>/AvailStDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiTinyMarginEnd" width="9rem" editable="false" />
+                                                        <Input id="idAvailEndDt" value="{path: 'LfcApprLocalMDL>/AvailEndDt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false" />
+                                                    </FlexBox>
+
+                                                    <Label text="LFC Incentive Start/End Date" />
+                                                    <FlexBox>
+                                                        <Input id="idStdt"  class="sapUiTinyMarginEnd" value="{path: 'LfcApprLocalMDL>/LfcIncStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false" />
+                                                        <Input id="idEndt" value="{path: 'LfcApprLocalMDL>/LfcIncEnddt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false"/>
+                                                    </FlexBox>
+
+                                                    <Label text="Total LFC Approved Days" />
+                                                    <Input id="idTotAppDays" width="18rem" value="{LfcApprLocalMDL>/TotalAppDays}" editable="false" />
+                                                    <Label text="LFC Incentive Maximum Eligible Days" />
+                                                    <Input id="idMaxEligDays" width="18rem" value="{LfcApprLocalMDL>/MaxEligDays}" editable="false" />
+                                                    <Label text="Block Start/End Date" />
+                                                    <FlexBox>
+                                                        <Input id="idBlockStdt" value="{path: 'LfcApprLocalMDL>/BlockStdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" class="sapUiTinyMarginEnd" width="9rem" editable="false" />
+                                                        <Input id="idBlockEndt" value="{path: 'LfcApprLocalMDL>/BlockEndt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}" width="9rem" editable="false" />
+                                                    </FlexBox>
+                                                    <Label text="No of Dependents" />
+                                                    <Input id="idNoofDep" value="{LfcApprLocalMDL>/NoofDep}" editable="false" />
+                                                    <Label text="No of Days Claimed" />
+                                                    <Input id="idDaysClaimed" value="{LfcApprLocalMDL>/DaysClaimed}" editable="true" />
+                                                    <!-- <Input id="idDaysClaimed" value="{LfcApprLocalMDL>/DaysClaimed}" editable="true" change="onChangeDays" type="Number"/> -->
+                                                    <Label text="Total Amount Eligible" />
+                                                    <Input id="idTotEligibleAmt" value="{LfcApprLocalMDL>/TotEligibleAmt}" editable="false" />
+                                                    <Label text="PF No of Sanctioning Authority" />
+                                                    <MaskInput mask="CCCCCCCC" id="idAuthPF3" value="{LfcApprLocalMDL>/Approver4}" editable="false" visible="false">
+                                                        <rules>
+                                                            <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
+                                                        </rules>
+                                                    </MaskInput>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                                visible="false"
+                                            />
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="Bar" design="Auto">
+                        <contentRight>
+                            <Button id="idApproveBtn" text="Approve" type="Accept" press="onPressApprove" class="sapUiSizeCompact" />
+                            <Button id="idRejectBtn" text="Reject" type="Reject" press="onPressReject" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,28 @@
+{
+    "TileDataMob": [
+        {
+            "header": "Display Forms",
+            "icon": "sap-icon://pdf-reader",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "create",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Transfer Request",
+            "icon": "sap-icon://request",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "ZRequest_Transfer",
+            "Action": "create",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        },
+        {
+            "header": "Represent ESS",
+            "icon": "sap-icon://account",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Transfer",
+            "Action": "represent",
+            "group": "ZBOM_ESS_TRANSFER_GROUP"
+        }
+    ]
+}
