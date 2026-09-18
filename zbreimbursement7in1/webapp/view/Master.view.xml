@@ -1,0 +1,25 @@
+<mvc:View
+	controllerName="zbreimbursement7in1.controller.Master"
+	xmlns="sap.m"
+	xmlns:semantic="sap.m.semantic"
+	xmlns:mvc="sap.ui.core.mvc">
+
+    <semantic:MasterPage id="page" title="Reimbursement Types" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+		<semantic:content>
+            <Button  type="{MasterLocalMDL>/festivalAdvBtnType}" width="100%" press="_onfestivalAdvPress" text="{i18n>festivalAdv}"></Button>
+            <Button type="{MasterLocalMDL>/festivalAdvPreBtnType}" width="100%" press="_onfestivalAdvPrePress" text="{i18n>festivalAdvPre}"></Button>
+            <!-- <Button visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/feesReimBtnType}" width="100%" press="_onFeesReimPress" text="{i18n>feesReim}"/> -->
+            <Button  type="{MasterLocalMDL>/mediAidReimBtnType}" width="100%" press="_onmediAidReimPress" text="{i18n>mediAidReim}"></Button>
+            <Button type="{MasterLocalMDL>/curtainReimBtnType}" width="100%" press="_oncurtainReimPress" text="{i18n>curtainReim}"></Button>
+            <Button visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/mediAndHospBtnType}" width="100%" press="_onmediAndHospPress" text="{i18n>mediAndHosp}"></Button>
+            <Button type="{MasterLocalMDL>/mobHandsetBtnType}" width="100%" press="_onmobHandsetPress" text="{i18n>mobHandset}"></Button>
+            <Button type="{MasterLocalMDL>/BDEReimBtnType}" width="100%" press="_onBDEReimPress" text="{i18n>BDEReim}"></Button>
+            <Button visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/uniformReimBtnType}" width="100%" press="_onuniformReimPress" text="{i18n>uniformReim}"></Button>
+            <Button visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/clubMembrshipBtnType}" width="100%" press="_onclubMembrshipPress" text="{i18n>clubMembrship}"></Button>
+            <Button visible="{oGlobalModel>/visible}" type="{MasterLocalMDL>/BDFReimBtnType}" width="100%" press="_onBDFReimPress" text="{i18n>BDFReim}"></Button>
+
+
+            <!-- <Button type="{MasterLocalMDL>/BDEReimBtnType1}" width="100%" press="_onBDEReimPress1" text="Business Development Expenses 1"></Button> -->
+        </semantic:content>
+	</semantic:MasterPage>
+</mvc:View>

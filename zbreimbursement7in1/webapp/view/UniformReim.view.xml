@@ -1,0 +1,276 @@
+<mvc:View controllerName="zbreimbursement7in1.controller.UniformReim" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.f" xmlns="sap.m" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:forms="sap.ui.layout.form" xmlns:core="sap.ui.core">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Uniform Reimbursement Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{UniformReimLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{UniformReimLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageUniform" class="sapUiSizeCompact" enableLazyLoading="true" useIconTabBar="true" showTitleInHeaderContent="true" upperCaseAnchorBar="false" navigate="changeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="idheader">
+                            <uxap:expandedHeading>
+                                <Title id="idName" text="Name: {Ename}" class="abc" />
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox fitContainer="true" alignItems="Center">
+                                    <Title text="{Ename}" wrapping="true" />
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Text id="idPfNo" text="PF Number: {Pernr}" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <ObjectStatus title="PF Number" text="{Pernr}" />
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <FlexBox>
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser" enabled="{UniformReimLocalMDL>/enable}" />
+                                </FlexBox>
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox wrap="Wrap" id="idHeaderContent" justifyContent="SpaceBetween">
+                            <ObjectStatus id="idCadre" title="Cader" text="{CadreText}({Cadre})" />
+                            <ObjectStatus id="idZone" title="Zone" text="{ZzoneText}({Zzone})" />
+                        </FlexBox>
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus id="idAccNo" title="Account Number" text="{path:'Accountno',formatter: '.formatter.fnRemoveZero'}" />
+                            <ObjectStatus id="idBranch" title="Branch" text="{ZbranchText}({Branch})" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="Create request" titleUppercase="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Create request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox id="idFragmentView">
+                                            <HBox justifyContent="Start">
+                                                <Label text="Select Month-Year" visible="true" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin" />
+                                                <DatePicker
+                                                    id="bomMonthYear1"
+                                                    enabled="{UniformReimLocalMDL>/enable}"
+                                                    minDate="{UniformReimLocalMDL>/minDateMonthYr}"
+                                                    maxDate="{UniformReimLocalMDL>/maxDateMonthYr}"
+                                                    visible="true"
+                                                    valueFormat="MM-yyyy"
+                                                    value="{BDELocalMDL>/MonthYearVal}"
+                                                    displayFormat="MM-y"
+                                                    change="_onMonthYearSelect"
+                                                />
+                                            </HBox>
+                                            <Panel id="ipanel" visible="false">
+                                                <forms:SimpleForm
+                                                    id="SimpleFormChange354"
+                                                    class="sapUiSizeCompact"
+                                                    title="Eligibilty Details"
+                                                    editable="true"
+                                                    visible="true"
+                                                    layout="ResponsiveGridLayout"
+                                                    labelSpanXL="4"
+                                                    labelSpanL="4"
+                                                    labelSpanM="4"
+                                                    labelSpanS="12"
+                                                    adjustLabelSpan="true"
+                                                    emptySpanXL="0"
+                                                    emptySpanL="0"
+                                                    emptySpanM="0"
+                                                    emptySpanS="0"
+                                                    columnsXL="3"
+                                                    columnsL="2"
+                                                    columnsM="2"
+                                                    singleContainerFullSize="false"
+                                                >
+                                                    <core:Title text="" />
+                                                    <Label text="Gender" />
+                                                    <Input id="idGender" value="{Gender}" editable="false" />
+                                                    <Label text="Position" />
+                                                    <Input id="idPosition" value="{Position}" editable="false" />
+                                                    <Label text="Date of current bill" required="true" />
+                                                    <DatePicker id="idCurrentDate" valueFormat="yyyy-MM-dd" displayFormat="dd-MM-yyyy" change="handleChange" class="sapUiSmallMarginBottom" />
+                                                    <core:Title text="" />
+                                                    <Label text="Last claim bill Date Summer Uniform" />
+                                                    <DatePicker id="idLastSummer" value="{Lastclaimsummer}" valueFormat="yyyy-MM-dd" displayFormat="dd-MM-yyyy" editable="false" />
+                                                    <Label text="Last claim bill Date Winter Uniform" />
+                                                    <DatePicker id="idLastWinter" value="{Lastclaimwinter}" valueFormat="yyyy-MM-dd" displayFormat="dd-MM-yyyy" editable="false" />
+                                                </forms:SimpleForm>
+                                                <Table id="idCreateRequest" mode="SingleSelectLeft" items="{oUniformModel>/}" visible="false" class="sapUiSizeCompact" selectionChange="onSelectionIllness">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar id="idToolbar" visible="false">
+                                                            <content>
+                                                                <Title text="Uniform Expenses" level="H4" />
+                                                                <ToolbarSpacer />
+                                                                <Button text="Add" icon="sap-icon://add" press="OnaddItem" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                    <layoutData>
+                                                                        <FlexItemData growFactor="1" />
+                                                                    </layoutData>
+                                                                </Button>
+                                                                <Button text="Delete" icon="sap-icon://delete" press="OndeleteItem" type="Reject" class="sapUiContentPadding" />
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Bill Number" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem" visible="false">
+                                                            <Text text="Bill Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Type of Uniform" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="No. of Uniforms" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Eligibility per Uniform (Stitching + Cloth)" />
+                                                            <!-- <Text text="Eligibility per uniform" /> -->
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Final Eligibility Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Additional Items" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="No. of Additional Items" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Additional Item Amount" />
+                                                        </Column>
+                                                        <Column demandPopin="true" width="10rem">
+                                                            <Text text="Total Amount" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Input value="{oUniformModel>BillNo}" />
+                                                                <Input value="{oUniformModel>BillAmount}" change="onCurrencychange" />
+                                                                <!-- <ComboBox id="iduniTypeCombo" selectedKey="{oUniformModel>Typeofunif}" items="{oUnModel>/results}" selectionChange="fnChangeTypeOfUniform" editable="{oUnModel>/Editable}"> -->
+                                                                <ComboBox id="iduniTypeCombo" selectedKey="{oUniformModel>Typeofunif}" items="{oUnModel>/results}" selectionChange="fnChangeTypeOfUniform">
+                                                                    <core:Item key="{oUnModel>TypeofunifKey}" text="{oUnModel>Typeofunif}" />
+                                                                </ComboBox>
+                                                                <Input value="{oUniformModel>Noofunif}" change="fnChangeNoOfUniform" type="Number" editable="false" />
+                                                                <!-- <Input value="{oUniformModel>Noofunif}" change="fnChangeNoOfUniform" type="Number" editable="{oUnModel>/UnoEditable}" /> -->
+                                                                <Input value="{oUniformModel>Eligperuniform}" editable="false" />
+                                                                <Input value="{oUniformModel>Eligibilityamt}" editable="false" />
+                                                                <ComboBox id="idAddIteams" items="{oAddModel>/results}" selectedKey="{oUniformModel>Adtionalitems}" selectionChange="fnChangeAddItems" editable="{oAddModel>/Editable}">
+                                                                    <core:Item key="{oAddModel>OtherType}" text="{oAddModel>OtherType}" />
+                                                                </ComboBox>
+                                                                <!-- <Input value="{oUniformModel>NoOfAddItem}" change="fnChangeNoOfAddItems" type="Number" editable="{oAddModel>/noEditable}" /> -->
+                                                                <Input value="{oUniformModel>NoOfAddItem}" change="fnChangeNoOfAddItems" type="Number" editable="false" />
+                                                                <Input value="{oUniformModel>Additemamt}" editable="false" />
+                                                                <Input value="{oUniformModel>TotalAmount}" editable="false" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                                <FlexBox id="idflexbox" visible="false" alignItems="Center" justifyContent="Center">
+                                                    <!-- <Text text="Total Bill Amount :  " />
+                                                    <Input id="idinput" editable="false" /> -->
+                                                    <Text text="Total Claim Amount :  "/>
+                                                    <Input id="idclaiminput" editable="false" class="sapUiTinyMarginBegin"/>
+                                                </FlexBox>
+                                            </Panel>
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                visible="false"
+                                                maximumFilenameLength="55"
+                                                maximumFileSize="10"
+                                                multiple="true"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onChange"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Table mode="SingleSelectLeft" id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{/results}">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <Title id="idlistcount" text="Claim Details" level="H2" />
+                                                        <ToolbarSpacer />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Req ID}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Claim Raise Date}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Amount Claimed}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Sanctioned Amount}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Approval Date}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Status}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>CBSStatus}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>RejectReason}" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{Reqidn}" />
+                                                        <Text text="{Clraisedate}" />
+                                                        <!-- <Text text="{Clformy}"></Text> -->
+                                                        <Text text="{Clamt}" />
+                                                        <Text text="{Snamt}" />
+                                                        <Text text="{Appdate}" />
+                                                        <Text text="{path:'Status',formatter: '.formatter.fnStatus'}" />
+                                                        <Text text="{path:'Cbstatus',formatter: '.formatter.fnCbsStatus'}" />
+                                                        <Text text="{RejectReason}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="idBtnCreate" enabled="{UniformReimLocalMDL>/enable}" type="Emphasized" text="Submit" press="onPressCreate" class="sapUiSizeCompact" />
+                            <Button visible="true" id="idBtnCancel" type="Reject" enabled="{UniformReimLocalMDL>/enable}" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

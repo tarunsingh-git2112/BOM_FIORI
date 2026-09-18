@@ -1,0 +1,233 @@
+<mvc:View controllerName="zbreimbursement7in1.controller.MediAidReim"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Medical Aid Reimbursement Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <headerContent>
+          <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{MediAidReimLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{MediAidReimLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <uxap:ObjectPageLayout id="MedAidObjectPageLayout" useIconTabBar="true" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:actions>
+                <Button id="idMaOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                <Button id="idMaSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+              </uxap:actions>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {MediAidReimLocalMDL>/Name}" wrapping="true"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {MediAidReimLocalMDL>/Name}" wrapping="true"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {MediAidReimLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {MediAidReimLocalMDL>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Cadre: {MediAidReimLocalMDL>/CadreTxt} ({MediAidReimLocalMDL>/Cadre})" />
+                    <Text id="idDesignation" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Account No: {MediAidReimLocalMDL>/MediAccNo}" />
+                    <Text id="idAccount" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+              <FlexBox justifyContent="End" alignItems="End">
+                <VBox >
+                  <HBox >
+                    <Text text="Zone: {MediAidReimLocalMDL>/MediZoneTxt}({MediAidReimLocalMDL>/MediZone})" />
+                    <Text id="idZone" />
+                  </HBox>
+                  <HBox >
+                    <Text text="Branch: {MediAidReimLocalMDL>/BranchTxt} ({MediAidReimLocalMDL>/Branch})" />
+                    <Text id="idBankBranchCode" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection title="{i18n>ClaimRequest}" showTitle="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                  <FlexBox >
+                    <Label text="Claim Date" visible="true" class="sapUiTinyMarginTop sapUiTinyMarginEnd sapUiSmallMarginBegin"></Label>
+                    <DatePicker id="idMediClaimDate" visible="true" value="{MediAidReimLocalMDL>/ClaimDate}" change="_onMonthYearSelect" valueFormat="dd.MM.yyyy" displayFormat="dd/MM/yyyy"/>
+                  </FlexBox>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection visible="{MediAidReimLocalMDL>/DetailsVisible}">
+                  <uxap:blocks>
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+                      <f:content>
+                        <Label text="{i18n>ClaimYear}"/>
+                        <Input editable="false" value="{MediAidReimLocalMDL>/ClaimYear}"/>
+                        <Label text="{i18n>Eligibility}"/>
+                        <Input value="{MediAidReimLocalMDL>/MedEligblty}" editable="false"/>
+                        <Label text="{i18n>CurrentBalance}"/>
+                        <Input value="{MediAidReimLocalMDL>/CurrYearBal}" editable="false"/>
+                      </f:content>
+                    </f:SimpleForm >
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection visible="{MediAidReimLocalMDL>/DetailsVisible}">
+                  <uxap:blocks>
+                    <Panel>
+                      <Table id="idMedAidReimTable" inset="false" items="{oMedAidReimListModel>/}" mode="SingleSelectLeft" growing="true" visible="true">
+                        <headerToolbar>
+                          <OverflowToolbar>
+                            <content>
+                              <Title text="{i18n>ReimbursementList}" level="H2"/>
+                              <ToolbarSpacer />
+                              <Button text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem"></Button>
+                              <Button text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteItem"></Button>
+                            </content>
+                          </OverflowToolbar>
+                        </headerToolbar>
+                        <columns>
+                          <Column demandPopin="true" width="8em">
+                            <Text text = "{i18n>Dependant}"></Text>
+                          </Column>
+                          <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+                            <Text text = "{i18n>Ailment}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text = "{i18n>ConsultationFee}"></Text>
+                          </Column>
+                          <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                            <Text text = "{i18n>ClinicalFee}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Small" width="6em">
+                            <Text text = "{i18n>Medicines}"></Text>
+                          </Column>
+                          <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                            <Text text = "{i18n>Total}"></Text>
+                          </Column>
+                        </columns>
+                        <items>
+                          <ColumnListItem >
+                            <cells>
+                              <Select id="idDependent" change="onChangeDependent" selectedKey="{oMedAidReimListModel>MDep}" items="{oDependentListModel>/}" width="100%">
+                                <core:Item key="{oDependentListModel>Stext}" text="{oDependentListModel>Stext}" />
+                              </Select>
+                              <Input value="{oMedAidReimListModel>MNameOfAilDis}" change="onDiseaseChange"/>
+                              <Input value="{oMedAidReimListModel>MConsulFee}" change="onConsFeeChange"/>
+                              <Input value="{oMedAidReimListModel>MClinicExamFee}" change="onClinicFeeChange"/>
+                              <Input value="{oMedAidReimListModel>MMedicines}" change="onMedicineChange"/>
+                              <Input value="{oMedAidReimListModel>TotalAmount}" editable="false"/>
+                            </cells>
+                          </ColumnListItem>
+                        </items>
+                      </Table>
+                      <FlexBox id="idtotflexbox" visible="true" alignItems="End" alignContent="End" justifyContent="End">
+                        <Text class="TotalsFont" text="Total Amount: {MediAidReimLocalMDL>/TotalAmount}"/>
+                      </FlexBox>
+                      <FlexBox justifyContent="Start" alignItems="Start">
+                        <CheckBox text="{i18n>Declaration}" selected="{MediAidReimLocalMDL>/Declaration}"></CheckBox>
+                      </FlexBox>
+                    </Panel>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+                <uxap:ObjectPageSubSection visible="{MediAidReimLocalMDL>/DetailsVisible}">
+                  <uxap:blocks>
+                    <UploadCollection id="UploadCollection" maximumFilenameLength="55" maximumFileSize="10" multiple="false" sameFilenameAllowed="true" instantUpload="false" fileType="pdf,jpg" noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload" change="onChange" fileDeleted="onFileDeleted" filenameLengthExceed="onFilenameLengthExceed" fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch" uploadComplete="onUploadComplete" beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"/>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection titleUppercase="false" title="Claim History" visible="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                  <uxap:blocks>
+                  <ScrollContainer vertical="true">
+                    <Table id="idClaimHistoryTable"  sticky="ColumnHeaders" inset="false" class="sapUiSizeCompact" items="{oClaimHistoryModel>/}">
+                      <columns>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>ReqID}" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>ClaimRaiseDate}" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>ClaimedMonth}" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>AmountClaimed}" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>SanctionedAmount}" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>AprovalDate}" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>Status}" wrapping="true"/>
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>CBSStatus}" wrapping="true" />
+                        </Column>
+                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                          <Text text="{i18n>RejectReason}" />
+                        </Column>
+                      </columns>
+                      <items>
+                        <ColumnListItem>
+                          <cells>
+                            <Text text="{oClaimHistoryModel>Requestid}" wrapping="true"></Text>
+                            <Text text="{oClaimHistoryModel>ClaimDate}" wrapping="true"></Text>
+                            <Text text="{oClaimHistoryModel>ClaimMonth}" wrapping="true"></Text>
+                            <Text text="{oClaimHistoryModel>Amount}" wrapping="true"></Text>
+                            <Text text="{oClaimHistoryModel>SanctionAmount}" wrapping="true"></Text>
+                            <Text text="{oClaimHistoryModel>Approvaldate}" wrapping="true"></Text>
+                            <Text wrapping="true" text="{path: 'oClaimHistoryModel>Status', formatter: 'zbreimbursement7in1.model.formatter.fnStatus'}"></Text>
+                            <Text wrapping="true" text="{path: 'oClaimHistoryModel>CbsStatus', formatter: 'zbreimbursement7in1.model.formatter.formatCbsStatus'}"></Text>
+                            <Text text="{oClaimHistoryModel>RejectReason}" wrapping="true"></Text>
+                          </cells>
+                        </ColumnListItem>
+                      </items>
+                    </Table>
+                    </ScrollContainer>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+  <Bar id="idFooterToolbar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button enabled="{MediAidReimLocalMDL>/submitEnable}" id="idSubmit" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapMBtn"/>
+      <Button enabled="{MediAidReimLocalMDL>/submitEnable}" id="idMACancel" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapMBtn"/>
+    </contentRight>
+  </Bar>
+</footer>
+
+      </Page>
+    </pages>
+  </App>
+
+
+</mvc:View>

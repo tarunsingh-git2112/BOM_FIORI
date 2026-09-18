@@ -1,0 +1,24 @@
+<core:FragmentDefinition
+   xmlns="sap.m"
+   xmlns:core="sap.ui.core" 
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form">
+   <Dialog
+      id="idSwitchUser"
+      title="Switch User">
+      <content>
+      <f:SimpleForm >
+      <f:content>
+      <Label text="Employee Id"/>
+      <Input id="idSwitchUserInput"/>
+      </f:content>
+      </f:SimpleForm>
+      </content>
+      <beginButton>
+      <Button text="{i18n>Ok}" press="onSwitchUserOk" type="Emphasized"></Button>
+      </beginButton>
+      <endButton>
+      <Button text="{i18n>Cancel}" press="onSwitchUserCancel" type="Emphasized"></Button>
+      </endButton>
+   </Dialog>
+</core:FragmentDefinition>

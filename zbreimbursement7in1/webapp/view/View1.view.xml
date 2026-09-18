@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="zbreimbursement7in1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns:f="sap.f"
+    xmlns="sap.m"
+>
+	<App
+		id="app">
+		<f:FlexibleColumnLayout
+			id="layout"
+			layout="{oGlobalModel>/Layout}"
+			backgroundDesign="Solid">
+		</f:FlexibleColumnLayout>
+	</App>
+</mvc:View>

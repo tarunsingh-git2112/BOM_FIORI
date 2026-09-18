@@ -1,0 +1,191 @@
+<mvc:View
+    controllerName="zbreimbursement7in1.controller.ClubMembrship"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+	<App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Club Membership Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode"
+                        visible="{ClubMembrshipLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode"
+                        visible="{ClubMembrshipLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column"
+                        visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <!-- <uxap:actions>
+                                <FlexBox>
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {ClubMembrshipHeaderLocalMDL>/Ename}"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {ClubMembrshipHeaderLocalMDL>/Ename}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {ClubMembrshipHeaderLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {ClubMembrshipHeaderLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Cadre: {ClubMembrshipHeaderLocalMDL>/CadreDesignation} ({ClubMembrshipHeaderLocalMDL>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus text="Zone: {ClubMembrshipHeaderLocalMDL>/ZzoneText} ({ClubMembrshipHeaderLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox justifyContent="SpaceBetween">
+                            <ObjectStatus text="Position: {ClubMembrshipHeaderLocalMDL>/Plstx} ({ClubMembrshipHeaderLocalMDL>/Plans})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            <ObjectStatus text="Branch: {ClubMembrshipHeaderLocalMDL>/ZbranchText} ({ClubMembrshipHeaderLocalMDL>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                        </FlexBox>
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Create request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Create Request" titleUppercase="false">
+                                    <!-- <uxap:blocks> -->
+                                        <VBox>
+
+                                            <f:SimpleForm editable="true" id="ClubMembrshipItems" layout="ResponsiveGridLayout" 
+                                                labelSpanXL="3" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" 
+                                                emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" 
+                                                columnsM="1" singleContainerFullSize="false" class="sapUiSizeCompact">
+                                                <f:content>
+                                                    <core:Title text="Create Request" level="H4"></core:Title>
+                                                    <Label text="Request for Club"></Label>
+                                                    <ComboBox id="idReqClub" placeholder="Request for Club" width="60%" selectedKey="{ClubMembrshipMDL>/ClubReq}"
+                                                        valueState="{ClubMembrshipMDL>/ClubReqVs}" change="onReqClubChange">
+                                                        <core:Item key="YES" text="Yes"/>
+                                                        <core:Item key="NO" text="No"/>
+                                                    </ComboBox>
+                                                    <Label text="Club Booking Date"></Label>
+                                                    <!-- <DatePicker displayFormat="dd-MM-yyyy" valueFormat="dd.MM.yyyy" change="_onClubMembrshipBookingDateValidate" value="{ClubMembrshipMDL>BookDate}"></DatePicker> -->
+                                                    <DatePicker id="idBookDate" placeholder="Club Booking Date" width="60%" value="{path: 'ClubMembrshipMDL>/BookDate', type: 'sap.ui.model.type.Date'}"
+                                                        change="_onClubMembrshipBookingDateValidate" valueState="{ClubMembrshipMDL>/BookDateVs}"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <Text text = ""/>
+
+                                            <CheckBox text="{i18n>DeclareText}" id="idCheckBoxDeclar" valueState="Information" selected="{ClubMembrshipMDL>/CheckBoxDeclar}">
+                                            </CheckBox>
+                                                    
+                                        </VBox>
+                                    <!-- </uxap:blocks> -->
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{CLBClaimHistoryModel>/}">
+                                            <columns>
+                                                <Column >
+                                                    <Text text="{i18n>ReqID}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Club Booking Date" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Club Name" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Club Address" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true" >
+                                                    <Text text="Club Validity" />
+                                                </Column>
+                                                <Column >
+                                                    <Text text="{i18n>Status}" />
+                                                </Column>
+                                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Remarks"/>
+                                                </Column>
+                                                <!-- <Column minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="{i18n>CBSStatus}" />
+                                                </Column> -->
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{path: 'CLBClaimHistoryModel>RequestId', formatter: 'zreimbursement7in1.model.formatter.typeFontChange'}"></Text>
+                                                        <!-- <Text text="{path: 'BDEClaimHistoryModel>RequestDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <!-- <Text text="{path: 'CLBClaimHistoryModel>ClubhouseApplicationdate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <Text text="{CLBClaimHistoryModel>ClubhouseClubbookingdate}"></Text>
+                                                        <Text text="{CLBClaimHistoryModel>ClubhouseClubname}"></Text>
+                                                        <Text text="{CLBClaimHistoryModel>ClubhouseClubaddress}"></Text>
+                                                        <!-- <Text text="{path: 'CLBClaimHistoryModel>SanctionDate', formatOptions: {pattern: 'dd/MM/yyyy', UTC:true}, constraints:{displayFormat: 'Date'}}"></Text> -->
+                                                        <Text text="{CLBClaimHistoryModel>ClubhouseMembvalidstratdate} - {CLBClaimHistoryModel>ClubhouseMembvalidenddate}"></Text>
+                                                        <Text text="{path: 'CLBClaimHistoryModel>ClaimStatus', formatter: 'zreimbursement7in1.model.formatter.fnStatus'}"></Text>
+                                                        <Text text="{CLBClaimHistoryModel>RejectReason}"></Text>
+                                                        <!-- <Text text="{BDEClaimHistoryModel>CbsStatus}"></Text> -->
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="true" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{ClubMembrshipLocalMDL>/SubmitEnabled}"/>
+                            <Button visible="true" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+    
+    
+</mvc:View>

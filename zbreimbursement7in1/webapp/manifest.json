@@ -1,0 +1,331 @@
+{
+	"_version": "1.17.0",
+	"sap.app": {
+		"id": "zbreimbursement7in1",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "0.0.1"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"sourceTemplate": {
+			"id": "@sap/generator-fiori:basic",
+			"version": "1.19.0",
+			"toolsId": "2a375a0a-4e7c-45eb-befb-1af71dade061"
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "/sap/opu/odata/sap/ZHR_REIM_MOBSET_SRV_01/",
+				"type": "OData",
+				"settings": {
+					"annotations": [],
+					"localUri": "localService/mainService/metadata.xml",
+					"odataVersion": "2.0"
+				}
+			},
+			"BDEOData": {
+				"uri": "/sap/opu/odata/sap/ZZBUSINESS_DEV_EXP_SRV_01",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"clubMemOData": {
+				"uri": "/sap/opu/odata/sap/ZRE_GW_CLUB_MEMBERSHIP_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"CurtainModel": {
+				"uri": "/sap/opu/odata/sap/ZHR_REIM_CURTAIN_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"HospitalModel": {
+				"uri": "/sap/opu/odata/sap/ZRE_GW_MEDICALHOSPITALIZATION_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"FestAdvPreModel": {
+				"uri": "/sap/opu/odata/sap/ZHCM_FESTIVAL_ADV_PRECLOSURE_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"UniformOData": {
+				"uri": "/sap/opu/odata/sap/ZRE_GW_UNIFORM_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"FestAdvModel": {
+				"uri": "/sap/opu/odata/sap/zre_gw_festival_advance_srv",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"MedAidReimModel": {
+				"uri": "/sap/opu/odata/sap/ZHR_REIM_MEDAID_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"BDFoData": {
+				"uri": "/sap/opu/odata/sap/ZRE_GW_BDF_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"icons": {
+			"icon": "sap-icon://task"
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"flexEnabled": false,
+		"dependencies": {
+			"minUI5Version": "1.71.70",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {},
+				"sap.f": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "zbreimbursement7in1.i18n.i18n"
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true
+			},
+			"oGlobalModel": {
+				"type": "sap.ui.model.json.JSONModel"
+			},
+			"BDEOData": {
+				"dataSource": "BDEOData",
+				"preload": true
+			},
+			"clubMemOData": {
+				"dataSource": "clubMemOData",
+				"preload": true
+			},
+			"CurtainModel": {
+				"dataSource": "CurtainModel",
+				"preload": true
+			},
+			"HospitalModel": {
+				"dataSource": "HospitalModel",
+				"preload": true
+			},
+			"FestAdvPreModel": {
+				"dataSource": "FestAdvPreModel",
+				"preload": true
+			},
+			"UniformOData": {
+				"dataSource": "UniformOData",
+				"preload": true
+			},
+			"FestAdvModel": {
+				"dataSource": "FestAdvModel",
+				"preload": true
+			},
+			"MedAidReimModel": {
+				"dataSource": "MedAidReimModel",
+				"preload": true
+			},
+			"BDFoData": {
+				"dataSource": "BDFoData",
+				"preload": true
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "zbreimbursement7in1.view",
+				"controlAggregation": "beginColumnPages",
+				"controlId": "layout",
+				"bypassed": {
+					"target": "master"
+				}
+			},
+			"routes": [
+				{
+					"name": "master",
+					"pattern": "",
+					"target": "master"
+				},
+				{
+					"name": "festivalAdv",
+					"pattern": "festivalAdv",
+					"target": "festivalAdv"
+				},
+				{
+					"name": "festivalAdvPre",
+					"pattern": "festivalAdvPre",
+					"target": "festivalAdvPre"
+				},
+				{
+					"name": "mediAidReim",
+					"pattern": "mediAidReim",
+					"target": "mediAidReim"
+				},
+				{
+					"name": "curtainReim",
+					"pattern": "curtainReim",
+					"target": "curtainReim"
+				},
+				{
+					"name": "mediAndHosp",
+					"pattern": "mediAndHosp",
+					"target": "mediAndHosp"
+				},
+				{
+					"name": "mobHandset",
+					"pattern": "mobHandset",
+					"target": "mobHandset"
+				},
+				{
+					"name": "BDEReim",
+					"pattern": "BDEReim",
+					"target": "BDEReim"
+				},
+				{
+					"name": "uniformReim",
+					"pattern": "uniformReim",
+					"target": "uniformReim"
+				},
+				{
+					"name": "clubMembrship",
+					"pattern": "clubMembrship",
+					"target": "clubMembrship"
+				},
+				{
+					"name": "BDEReim1",
+					"pattern": "BDEReim1",
+					"target": "BDEReim1"
+				},
+				{
+					"name": "BDFReim",
+					"pattern": "BDFReim",
+					"target": "BDFReim"
+				}
+			],
+			"targets": {
+				"master": {
+					"viewLevel": 0,
+					"viewId": "master",
+					"viewName": "Master"
+				},
+				"festivalAdv": {
+					"viewId": "festivalAdv",
+					"viewName": "FestivalAdv",
+					"controlAggregation": "midColumnPages"
+				},
+				"festivalAdvPre": {
+					"viewId": "festivalAdvPre",
+					"viewName": "FestivalAdvPre",
+					"controlAggregation": "midColumnPages"
+				},
+				"mediAidReim": {
+					"viewId": "mediAidReim",
+					"viewName": "MediAidReim",
+					"controlAggregation": "midColumnPages"
+				},
+				"curtainReim": {
+					"viewId": "curtainReim",
+					"viewName": "CurtainReim",
+					"controlAggregation": "midColumnPages"
+				},
+				"mediAndHosp": {
+					"viewId": "mediAndHosp",
+					"viewName": "MediAndHosp",
+					"controlAggregation": "midColumnPages"
+				},
+				"mobHandset": {
+					"viewId": "mobHandset",
+					"viewName": "MobHandset",
+					"controlAggregation": "midColumnPages"
+				},
+				"BDEReim": {
+					"viewId": "BDEReim",
+					"viewName": "BDEReim",
+					"controlAggregation": "midColumnPages"
+				},
+				"uniformReim": {
+					"viewId": "uniformReim",
+					"viewName": "UniformReim",
+					"controlAggregation": "midColumnPages"
+				},
+				"clubMembrship": {
+					"viewId": "clubMembrship",
+					"viewName": "ClubMembrship",
+					"controlAggregation": "midColumnPages"
+				},
+				"BDEReim1": {
+					"viewId": "BDEReim1",
+					"viewName": "BDEReim1",
+					"controlAggregation": "midColumnPages"
+				},
+				"BDFReim": {
+					"viewId": "BDFReim",
+					"viewName": "BDFReim",
+					"controlAggregation": "midColumnPages"
+				}
+			}
+		},
+		"rootView": {
+			"viewName": "zbreimbursement7in1.view.View1",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"flexBundle": false
+	}
+}

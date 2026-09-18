@@ -1,0 +1,9 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core">
+	<BusyDialog
+		title=""
+		text="Submitting Request... "
+		showCancelButton="false"
+		close="onDialogClosed"/>
+</core:FragmentDefinition>

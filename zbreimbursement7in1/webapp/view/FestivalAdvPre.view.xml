@@ -1,0 +1,244 @@
+<mvc:View controllerName="zbreimbursement7in1.controller.FestivalAdvPre"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="Festival Advance Preclosure Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{FestivalAdvPreLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{FestivalAdvPreLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+                <uxap:ObjectPageLayout id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" useIconTabBar="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press=" onPressSwitchUser"></Button>
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {FestivalAdvPreLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {FestivalAdvPreLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF Number: {FestivalAdvPreLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF Number: {FestivalAdvPreLocalMDL>/PfNo}" wrapping="true"/>
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween" >
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox >
+                                    <HBox>
+                                        <Text text="Cadre: {FestivalAdvPreLocalMDL>/CadreText} ({FestivalAdvPreLocalMDL>/Cadre})" />
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox >
+                                        <Text text="Account No: {FestivalAdvPreLocalMDL>/Accountno}" />
+                                        <Text id="idAccount" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="SpaceBetween" alignItems="SpaceBetween">
+                                <!-- <VBox >
+                                    <HBox > -->
+                                        <Text text="Branch: {FestivalAdvPreLocalMDL>/ZbranchText} ({FestivalAdvPreLocalMDL>/Branch})" />
+                                        <Text id="idBankBranchCode" />
+                                    <!-- </HBox>
+                                    <HBox > -->
+                                        <Text text="Zone: {FestivalAdvPreLocalMDL>/ZzoneText} ({FestivalAdvPreLocalMDL>/Zzone})" />
+                                        <Text id="idBankZoneText" />
+                                    <!-- </HBox>
+                                </VBox> -->
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection title="Claim Request" showTitle="true">
+    <uxap:subSections>
+        <uxap:ObjectPageSubSection>
+
+            <VBox class="sapUiMediumMargin">
+
+                <!-- Claim Date -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Claim Date" width="200px"/>
+                    <DatePicker
+                        id="idClaimDate"
+                        width="300px"
+                        editable="false"
+                        visible="true"
+                        valueFormat="yyyyMMdd"
+                        displayFormat="dd/MM/yyyy"
+                        value="{FestivalAdvPreLocalMDL>/ClaimDate}"
+                        change="onChangeClaimDate"/>
+                </HBox>
+
+                <!-- Outstanding Balance -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Outstanding Balance" width="200px"/>
+                    <Input
+                        width="300px"
+                        editable="false"
+                        value="{FestivalAdvPreLocalMDL>/Outstandingbal}"/>
+                </HBox>
+
+                <!-- Festival Adv SYS No -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Festival Adv SYS No." width="200px"/>
+                    <Input
+                        width="300px"
+                        editable="false"
+                        value="{FestivalAdvPreLocalMDL>/Advsysno}"/>
+                </HBox>
+
+                <!-- Amount to be Paid -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Amount to be Paid" width="200px"/>
+                    <Input
+                        width="300px"
+                        editable="true"
+                        required="true"
+                        value="{FestivalAdvPreLocalMDL>/Amttopaid}"
+                        change="onEnterAmount"/>
+                </HBox>
+
+                <!-- Checkbox -->
+                <HBox class="sapUiSmallMarginTop">
+                    <Label width="200px"/>
+                    <CheckBox
+                        text="I am maintaining sufficient amount to close festival advance"
+                        wrapping="true"
+                        selected="{FestivalAdvPreLocalMDL>/Flag}"/>
+                </HBox>
+
+            </VBox>
+
+        </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+</uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History" visible="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <!-- <uxap:blocks> -->
+                                        <!-- <VBox >
+                                            <Panel> -->
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idClaimHistoryTable" sticky="ColumnHeaders" inset="false" class="sapUiSizeCompact" items="{oHistoryModel>/}">
+                                                    <columns>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "{i18n>ReqID}"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text = "{i18n>ClaimRaisedDate}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "Claimed Year" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text = "{i18n>AmountClaimed}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "{i18n>SanctionedAmount}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "{i18n>ApprovalDate}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "{i18n>Status}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="8em">
+                                                            <Text text = "{i18n>CBSStatus}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true" width="8em">
+                                                            <Text text="{i18n>RejectReason}" />
+                                                        </Column>
+                                                    </columns>
+                                                    <!-- <columns>
+                                                        <Column demandPopin="true" width="6em">
+                                                            <Text text = "{i18n>ReqID}"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Tablet" demandPopin="true" width="8em">
+                                                            <Text text = "{i18n>ClaimRaisedDate}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="8em">
+                                                            <Text text = "Claimed Year" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Tablet" demandPopin="true" width="6em">
+                                                            <Text text = "{i18n>AmountClaimed}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Small" width="6em">
+                                                            <Text text = "{i18n>SanctionedAmount}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = "{i18n>ApprovalDate}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = "{i18n>Status}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text = "{i18n>CBSStatus}" wrapping="true"></Text>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>RejectReason}" />
+                                                        </Column>
+                                                    </columns> -->
+                                                    <items>
+                                                        <ColumnListItem type="Inactive">
+                                                            <cells>
+                                                                <Text text="{oHistoryModel>Requestid}"></Text>
+                                                                <!-- <Text text="{oHistoryModel>Claimdate}"></Text> -->
+                                                                <Text text="{path: 'oHistoryModel>Claimdate',type: 'sap.ui.model.type.Date',formatOptions: {source: {pattern: 'yyyy-MM-ddTHH:mm:ss'},pattern: 'dd/MM/yyyy'}}" />
+                                                                <Text text="{oHistoryModel>Claimmonthyr}"></Text>
+                                                                <Text text="{oHistoryModel>Claimamt}"></Text>
+                                                                <Text text="{oHistoryModel>Sanamt}"></Text>
+                                                                <!-- <Text text="{oHistoryModel>Appdat}"></Text> -->
+                                                                <Text text="{path: 'oHistoryModel>Appdat',type: 'sap.ui.model.type.Date',formatOptions: {source: {pattern: 'yyyy-MM-ddTHH:mm:ss'},pattern: 'dd/MM/yyyy'}}" />
+                                                                <Text text="{oHistoryModel>Clstatus}"></Text>
+                                                                <Text text="{oHistoryModel>Cbsstatus}"></Text>
+                                                                <Text text="{oHistoryModel>RejectReason}"></Text>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </ScrollContainer>
+                                            <!-- </Panel>
+                                        </VBox> -->
+                                    <!-- </uxap:blocks> -->
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+               <footer>
+  <Bar id="idFooterToolbar" design="Auto">
+    <contentMiddle />
+    <contentRight>
+      <Button id="idBtnSubmit" enabled="false" class="sapMBtn" visible="true" press="onPressSubmit" type="Emphasized" text="Submit"/>
+      <Button enabled="true" id="idCancel" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapMBtn"/>
+    </contentRight>
+  </Bar>
+</footer>
+
+            </Page>
+        </pages>
+    </App>
+    
+</mvc:View>

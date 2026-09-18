@@ -1,0 +1,33 @@
+div[id*='idFormPreClosure'] div h5 {
+    display: none !important;
+}
+
+div[id*='idFormPreClosure'] {
+    margin-top: -60px;
+}
+
+div[id*='idLFAForm'] {
+    margin-top: -30px;
+}
+
+div[id*='idClaimform'] {
+    margin-top: -40px;
+}
+
+div[id*='idClaimform'] {
+    margin-bottom: -40px;
+}
+
+.ClassFontChange {
+    font-weight: bold !important;
+    color: #000000 !important;
+}
+
+.sapMBtn {
+    touch-action: manipulation !important;
+}
+
+.iosButtonSpacing {
+    margin-left: 8px;
+    margin-right: 8px;
+}
