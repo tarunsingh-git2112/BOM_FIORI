@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Dialog id="openDialog" title="Select Rejection Reason" class="sapUiSizeCompact" contentWidth="30%">
+        <content>
+            <f:SimpleForm editable="false" layout="ResponsiveGridLayout" title="" labelSpanXL="5" labelSpanL="5" labelSpanM="5" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="2" emptySpanL="2" emptySpanM="2" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                <f:content>
+                    <Label text="Select Rejection Reason" required="true"/>
+                    <!-- <Select id="idRejReasonSelect" items="{ProjectData>/RejectionReasonList}" change="onChangeRejectionReason">
+                                <core:Item key="{ProjectData>Key}" text="{ProjectData>Text}"></core:Item>
+                                </Select> -->
+                    <TextArea id="idRejReasonTxtArea" rows="4" placeholder="Enter rejection reason"></TextArea>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="OK" press=".onPressOKReject"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".closeDialog"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,100 @@
+<mvc:View xmlns:charts="sap.ca.ui.charts" controllerName="zbreimbappr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:l="sap.ui.layout"
+    xmlns:cust="com.sap.fiori.dms.control">
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" class="sapUiSizeCompact" showHeader="false">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showEditHeaderButton="true" upperCaseAnchorBar="false" showTitleInHeaderContent="true" selectedSection="paymentSubSection" showFooter="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle class="sapUiSizeCompact">
+                            <uxap:snappedHeading>
+                                <FlexBox fitContainer="true" alignItems="Center">
+                                    <VBox>
+                                        <Title text="Name: {ProjectData>/HeaderDetails/Ename}" level="H4" wrapping="true" />
+                                        <Text text="PF No.: {parts:[{path:'ProjectData>/HeaderDetails/Pernr'}],formatter:'.formatter.formatNumber'}" />
+                                    </VBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedHeading>
+                                <FlexBox fitContainer="true" alignItems="Center">
+                                    <VBox>
+                                        <Title text="Name: {ProjectData>/HeaderDetails/Ename}" level="H4" wrapping="true" />
+                                        <Text text="PF No.: {parts:[{path:'ProjectData>/HeaderDetails/Pernr'}],formatter:'.formatter.formatNumber'}" />
+                                    </VBox>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <VBox>
+                            <Text text="Cadre: {parts:[{path:'ProjectData>/HeaderDetails/CadreDesignation'},{path:'ProjectData>/HeaderDetails/Zcadre'}],formatter:'.formatter.ConcatinateValues'}" />
+                            <Text text="Branch: {parts:[{path:'ProjectData>/HeaderDetails/ZbranchText'},{path:'ProjectData>/HeaderDetails/Zbranch'}],formatter:'.formatter.ConcatinateValues'}" />
+                        </VBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Document Management System" titleUppercase="false">
+                                    <Table id="idTable" items="{ProjectData>/PendingItemsList}" mode="SingleSelectMaster" selectionChange="onItemSelect" sticky="HeaderToolbar,ColumnHeaders">
+                                        <headerToolbar>
+                                            <OverflowToolbar>
+                                                <Title text="Reimbursement List ({ProjectData>/PendingItemsListLength})"></Title>
+                                                <ToolbarSpacer ></ToolbarSpacer>
+                                                <SearchField width="30%" liveChange="onLiveSearchTable"></SearchField>
+                                                <Button id="idReview" text="Review &amp; Approve" tooltip="Review &amp; Approve" type="Emphasized" press="onPressReview"/>
+                                                <Button id="idApprover" text="Approve" tooltip="Approve" type="Accept" press="onPressApprove" visible="false"/>
+                                                <Button id="idReject" text="Reject" tooltip="Reject" type="Reject" press="onPressReject"/>
+                                            </OverflowToolbar>
+                                        </headerToolbar>
+                                        <columns>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="20%">
+                                                <Label wrapping="true" design="Bold" text="Request ID"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="10%">
+                                                <Label wrapping="true" design="Bold" text="Employee ID"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="30%">
+                                                <Label wrapping="true" design="Bold" text="Name"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="10%">
+                                                <Label wrapping="true" design="Bold" text="Month-Year"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="20%">
+                                                <Label wrapping="true" design="Bold" text="Reimbursement Type"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="10%">
+                                                <Label wrapping="true" design="Bold" text="Amount"/>
+                                            </Column>
+                                            <Column minScreenWidth="Tablet" demandPopin="true" width="10%">
+                                                <Label wrapping="true" design="Bold" text="Claim Type"/>
+                                            </Column>
+                                        </columns>
+                                        <items>
+                                            <ColumnListItem >
+                                                <cells>
+                                                    <Text text="{ProjectData>Reqid}"/>
+                                                    <Text text="{parts:[{path:'ProjectData>Pernr'}],formatter:'.formatter.formatPernr'}"/>
+                                                    <Text text="{ProjectData>Name}"/>
+                                                    <Text text="{ProjectData>Mthyrs}"/>
+                                                    <Text text="{ProjectData>Reimtypd}"/>
+                                                    <!-- <Text text="{path:'ProjectData>Amtclaim', formatter:'.formatter.numberUnit'}"/> -->
+                                                    <Text text="{parts:[{path:'ProjectData>Amtclaim'},{path:'ProjectData>Drivtot'}],formatter:'.formatter.addClaimAmount'}"/>
+                                                    <!-- <Text text="{= ${ProjectData>Claimtyp} === 'D' ? 'Declaration' : 'Reimbursement'}"/> -->
+
+                                                    <Text text="{= ${ProjectData>Addl1} === 'R1' || ${ProjectData>Addl1} === 'D' ? 'Declaration' : 'Reimbursement'}"/>
+                                                </cells>
+                                            </ColumnListItem>
+                                        </items>
+                                    </Table>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

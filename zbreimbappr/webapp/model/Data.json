@@ -1,0 +1,200 @@
+{
+    "Declare": [
+        {
+            "declarText": "METER READING AT BEGINNING OF THE MONTH",
+            "declaration": "",
+            "declarationPlacehold": "in Kms",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "METER READING AT END OF THE MONTH",
+            "declaration": "",
+            "declarationPlacehold": "in Kms",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "TOTAL RUNNING OF VEHICLE IN THE MONTH (in Kms)",
+            "declaration": "",
+            "declarationPlacehold": "in Kms",
+            "Editable": false,
+            "Label": ""
+        },
+        {
+            "declarText": "TOTAL USAGE OF VEHICLE FOR PERSONAL PURPOSE (in Kms)",
+            "declaration": "",
+            "declarationPlacehold": "in Kms",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "AMOUNT TO BE PAID FOR PERSONAL PURPOSE",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "AMTPERS"
+        },
+        {
+            "declarText": "DRIVER SALARY",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": false,
+            "Label": "DRIVE"
+        },
+        {
+            "declarText": "WASHING ALLOWANCE",
+            "declaration": " ",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "WASH"
+        },
+        {
+            "declarText": "MOBILE RECHARGE",
+            "declaration": " ",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "MOBILE"
+        },
+        {
+            "declarText": "OUTSTATION DUTIES (Days in Major Cities)",
+            "declaration": "",
+            "declarationPlacehold": "Days in Major Cities",
+            "Editable": true,
+            "Label": "OUT1"
+        },
+        {
+            "declarText": "OUTSTATION DUTIES (Days in Other Cities)",
+            "declaration": "",
+            "declarationPlacehold": "Days in Other Cities",
+            "Editable": true,
+            "Label": "OUT2"
+        },
+        {
+            "declarText": "OUTSTATION DUTIES (Days in Transit without Halt)",
+            "declaration": "",
+            "declarationPlacehold": "Days in Transit without Halt",
+            "Editable": true,
+            "Label": "OUT3"
+        },
+        {
+            "declarText": "OUTSTATION DUTIES (TOTAL Days)",
+            "declaration": "",
+            "declarationPlacehold": "TOTAL Days",
+            "Editable": false,
+            "Label": ""
+        },
+        {
+            "declarText": "ADDITIONAL WORK HOURS AFTER 9 PM",
+            "declaration": "",
+            "declarationPlacehold": "in Hours",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "AMOUNT PAYABLE FOR ADDITIONAL WORK",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "ADDWORK"
+        },
+        {
+            "declarText": "ADDITIONAL WORK ON SUNDAYS AND HOLIDAYS (No. of Days Less than 6 Hours)",
+            "declaration": "",
+            "declarationPlacehold": "No. of Days Less than 6 Hours",
+            "Editable": true,
+            "Label": "ADDWEKND1"
+        },
+        {
+            "declarText": "ADDITIONAL WORK ON SUNDAYS AND HOLIDAYS (No. of Days More than 6 Hours)",
+            "declaration": "",
+            "declarationPlacehold": "No. of Days More than 6 Hours",
+            "Editable": true,
+            "Label": "ADDWEKND2"
+        },
+        {
+            "declarText": "ADDITIONAL WORK ON SUNDAYS AND HOLIDAYS (TOTAL Days)",
+            "declaration": "",
+            "declarationPlacehold": "TOTAL Days",
+            "Editable": false,
+            "Label": ""
+        },
+        {
+            "declarText": "HEALTH INSURANCE PREMIUM (Once in a Year)",
+            "declaration": "",
+            "declarationPlacehold": "Once in a Year",
+            "Editable": true,
+            "Label": "HEALTH"
+        },
+        {
+            "declarText": "ACCIDENTAL INSURANCE PREMIUM (NOT APPLICABLE CURRENTLY)",
+            "declaration": "",
+            "declarationPlacehold": "Per Month",
+            "Editable": true,
+            "Label": "ACCID"
+        },
+        {
+            "declarText": "LIFE INSURANCE PREMIUM (NOT APPLICABLE CURRENTLY)",
+            "declaration": "",
+            "declarationPlacehold": "Once in a Year",
+            "Editable": true,
+            "Label": "LIFE"
+        },
+        {
+            "declarText": "UNIFORM PURCHASE DATE",
+            "declaration": "",
+            "declarationPlacehold": "Enter Date in dd.MM.yyyy format",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "UNIFORM EXPENSES (Once in 2 year block)",
+            "declaration": "",
+            "declarationPlacehold": "Rs. 3000/- max (Once in 2 year block)",
+            "Editable": true,
+            "Label": "UNIFORM"
+        },
+        {
+            "declarText": "TOLL CHARGES",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "TOLL"
+        },
+        {
+            "declarText": "FESTIVAL BONUS (Max 1 Month Pay for 1 Year)",
+            "declaration": "",
+            "declarationPlacehold": "Max 1 Month Pay for 1 Year",
+            "Editable": true,
+            "Label": "FEST"
+        },
+        {
+            "declarText": "FESTIVAL BONUS DATE",
+            "declaration": "",
+            "declarationPlacehold": "Enter Date in dd.MM.yyyy format",
+            "Editable": true,
+            "Label": ""
+        },
+        {
+            "declarText": "REPAIRS AND MAINTENANCE CHARGE",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": true,
+            "Label": "REPAIRS"
+        },
+        {
+            "declarText": "AMOUNT CLAIMED FOR CAR EXPENSES",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": false,
+            "Label": ""
+        },
+        {
+            "declarText": "TOTAL SANCTIONED AMOUNT",
+            "declaration": "",
+            "declarationPlacehold": "in Rupees",
+            "Editable": false,
+            "Label": ""
+        }
+    ]
+}

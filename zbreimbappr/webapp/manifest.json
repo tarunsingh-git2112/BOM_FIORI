@@ -1,0 +1,133 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "zbreimbappr",
+    "type": "application",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "title": "Reimbursement Approval",
+    "description": "Reimbursement Approval Application",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZHR_REIM3IN1_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      },
+      "zaddressApp": {
+        "uri": "/sap/opu/odata/sap/ZADDRESS_TYPE_SRV/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true,
+    "icons": {
+      "icon": "sap-icon://task"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": false,
+
+    "rootView": {
+      "viewName": "zbreimbappr.view.View1",
+      "type": "XML",
+      "async": true,
+      "id": "View1"
+    },
+
+    "dependencies": {
+      "minUI5Version": "1.66.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.uxap": {},
+        "sap.ui.unified": {},
+        "sap.f": {}
+      }
+    },
+
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "useBatch": false
+        }
+      },
+
+      "zaddressApp": {
+        "dataSource": "zaddressApp",
+        "preload": true,
+        "settings": {
+          "useBatch": false
+        }
+      }
+    },
+
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "viewPath": "zbreimbappr.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true
+      },
+
+      "routes": [
+        {
+          "name": "View1",
+          "pattern": "",
+          "target": "TargetView1"
+        },
+        {
+          "name": "View2",
+          "pattern": "View2",
+          "target": "TargetView2"
+        }
+      ],
+
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "viewName": "View1"
+        },
+
+        "TargetView2": {
+          "viewType": "XML",
+          "viewName": "View2"
+        }
+      }
+    }
+  }
+}

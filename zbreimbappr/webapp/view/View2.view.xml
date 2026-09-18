@@ -1,0 +1,995 @@
+<mvc:View
+    xmlns:charts="sap.ca.ui.charts"
+    controllerName="zbreimbappr.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:layout="sap.ui.layout"
+    xmlns:cust="com.sap.fiori.dms.control"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" class="sapUiSizeCompact" showNavButton="true" navButtonPress="onBack" showSubHeader="false">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showEditHeaderButton="true" upperCaseAnchorBar="false" showTitleInHeaderContent="true" selectedSection="paymentSubSection" showFooter="true">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle class="sapUiSizeCompact">
+                            <uxap:actions>
+                                <Button text="Edit" type="Transparent" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}" press="onPressEdit" />
+                            </uxap:actions>
+                            <uxap:snappedHeading>
+                                <FlexBox fitContainer="true" alignItems="Center">
+                                    <VBox>
+                                        <Title text="{ProjectData>/oSelectedRow/Name}" level="H4" wrapping="true" />
+                                        <HBox>
+                                            <Text text="Request ID: {ProjectData>/oSelectedRow/Reqid}" class="sapUiSmallMarginBeginEnd" />
+                                            <Text text="Reimbursement Type: {ProjectData>/oSelectedRow/Reimtypd}" class="sapUiSmallMarginBeginEnd" />
+                                            <Text text="Claim Type: {= ${ProjectData>/oSelectedRow/Claimtyp} === 'D' ? 'Declaration' : 'Reimbursement'}" class="sapUiSmallMarginBeginEnd" />
+                                        </HBox>
+                                    </VBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedHeading>
+                                <FlexBox fitContainer="true" alignItems="Center">
+                                    <VBox>
+                                        <Title text="{ProjectData>/oSelectedRow/Name}" level="H4" wrapping="true" />
+                                        <HBox>
+                                            <Text text="Request ID: {ProjectData>/oSelectedRow/Reqid}" class="sapUiSmallMarginBeginEnd" />
+                                            <Text text="Reimbursement Type: {ProjectData>/oSelectedRow/Reimtypd}" class="sapUiSmallMarginBeginEnd" />
+                                            <Text text="Claim Type: {= ${ProjectData>/oSelectedRow/Claimtyp} === 'D' ? 'Declaration' : 'Reimbursement'}" class="sapUiSmallMarginBeginEnd" />
+                                        </HBox>
+                                    </VBox>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection titleUppercase="false" title="Title1" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="Tab1" titleUppercase="false">
+                                    <VBox>
+                                        <!-- Cadre Detail -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            id="bomClaimHeader"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Cadre Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>PFNo}" />
+                                                <Text text="{parts:[{path:'ProjectData>/oSelectedRow/Pernr'}],formatter:'.formatter.formatNumber'}" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Name}" />
+                                                <Text text="{ProjectData>/oSelectedRow/Name}" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Cadre}" />
+                                                <Text text="{ProjectData>/oSelectedRow/Cadre}" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Branch}" />
+                                                <Text text="{ProjectData>/oSelectedRow/Branch}" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Zone}" />
+                                                <Text text="{ProjectData>/oSelectedRow/Zone}" />
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <!-- ***************************** News Paper start ***************************** -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'NewsPaper' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <Table inset="false" class="sapUiSizeCompact" mode="None" items="{ProjectData>/BillDetails}" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'NewsPaper' ? true : false}">
+                                            <headerToolbar>
+                                                <OverflowToolbar />
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillNo}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>NewsPaperName}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>Amount}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{ProjectData>Billno}" enabled="false" />
+                                                        <DatePicker displayFormat="MM-dd-yyyy" valueFormat="dd.MM.yyyy" value="{ProjectData>Billdate}" enabled="false" />
+                                                        <Input value="{ProjectData>Newspaper}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>Amount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>SanctionedAmount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <Table inset="false" class="sapUiSizeCompact" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'NewsPaper' ? true : false}">
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" hAlign="End" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="TOTAL" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/BillAmount', formatter:'.formatter.numberUnit'}" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/TotalSanctionedAmount', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                                <ColumnListItem visible="{= ${ProjectData>/oSelectedRow/Addl4} === 'Level98' ? false : true}">
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Text text="" />
+                                                        <Label design="Bold" text="Newspaper Sale proceeds for previous months" wrapping="true" />
+                                                        <Input class="sapUiTinyMarginBegin" enabled="false" value="{path:'ProjectData>/oSelectedRow/Newspapersale', formatter:'.formatter.numberUnit'}" />
+                                                        <Input class="sapUiTinyMarginBegin" enabled="false" value="{path:'ProjectData>/oSelectedRow/Newspapersale', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="Net Payable Amount" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/oSelectedRow/Amtclaim', formatter:'.formatter.numberUnit'}" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{parts:[{path:'ProjectData>/TotalSanctionedAmount'},{path:'ProjectData>/oSelectedRow/Newspapersale'}],formatter:'.formatter.netPayableSanctionedAmount'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- ***************************** News Paper code end *****************************  -->
+
+                                        <!-- ***************************** Mobile code start ***************************** -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Mobile' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>MobileNo}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Mobileno}" enabled="false" />
+
+                                                <Label wrapping="true" design="Bold" text="Personal Mobile No" />
+                                                <Input value="{ProjectData>/oSelectedRow/Mis1}" enabled="false" />
+
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>MobilePorted}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Mobileport}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <Table inset="false" mode="None" class="sapUiSizeCompact" items="{ProjectData>/BillDetails}" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Mobile' ? true : false}">
+                                            <headerToolbar>
+                                                <OverflowToolbar />
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillNo}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>ClaimAmount}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{ProjectData>Billno}" enabled="false" />
+                                                        <DatePicker displayFormat="MM-dd-yyyy" valueFormat="dd.MM.yyyy" value="{ProjectData>Billdate}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>Amount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>SanctionedAmount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <Table inset="false" class="sapUiSizeCompact" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Mobile' ? true : false}">
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" hAlign="End" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="TOTAL" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/BillAmount', formatter:'.formatter.numberUnit'}" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/TotalSanctionedAmount', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- ***************************** Mobile code end ***************************** -->
+
+                                        <!-- ***************************** High Speed Internet code start ***************************** -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'High Speed Internet' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <!-- <Label wrapping="true" design="Bold" text="{i18n>MobileNo}"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Mobileno}" enabled="false"></Input> -->
+
+                                                <!-- <Label wrapping="true" design="Bold" text="Personal Mobile No"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Mis1}" enabled="false"></Input> -->
+
+                                                <core:Title />
+                                                <!-- <Label wrapping="true" design="Bold" text="{i18n>MobilePorted}"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Mobileport}" enabled="false"></Input> -->
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <Table inset="false" mode="None" class="sapUiSizeCompact" items="{ProjectData>/BillDetails}" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'High Speed Internet' ? true : false}">
+                                            <headerToolbar>
+                                                <OverflowToolbar />
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillNo}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>ClaimAmount}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{ProjectData>Billno}" enabled="false" />
+                                                        <DatePicker displayFormat="MM-dd-yyyy" valueFormat="dd.MM.yyyy" value="{ProjectData>Billdate}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>Amount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>SanctionedAmount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <Table inset="false" class="sapUiSizeCompact" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Mobile' ? true : false}">
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" hAlign="End" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="TOTAL" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/BillAmount', formatter:'.formatter.numberUnit'}" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/TotalSanctionedAmount', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- ***************************** High Speed Internet code end ***************************** -->
+
+                                        <!-- ***************************** House Maintenance Expense code start ***************************** -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'House Maintenance Expense' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" enabled="false" />
+                                                
+                                                <!-- <Label wrapping="true" design="Bold" text="{i18n>MobileNo}"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Mobileno}" enabled="false"></Input> -->
+
+                                                <!-- <Label wrapping="true" design="Bold" text="Personal Mobile No"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Mis1}" enabled="false"></Input> -->
+
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ClaimAmount}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Amtclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{ProjectData>/TotalSanctionedAmount}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <!-- ***************************** House Maintenance Expense code end ***************************** -->
+
+                                        <!-- ***************************** Refreshment Expense code start ********************************* -->
+
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Refreshment' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" enabled="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ClaimAmount}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Amtclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{ProjectData>/TotalSanctionedAmount}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <!-- ***************************** Refreshment Expense code end ***************************** -->
+                                        <!-- ***************************** Disability code start ********************************* -->
+
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Disability' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>TyDis}" />
+                                                <Input value="{ProjectData>/oSelectedRow/DisabType}" editable="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>DaysCalculation}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Zdays}" editable="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" editable="false" />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{ProjectData>/oSelectedRow/Maxpric}" editable="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ElgbleLitrestakeLeave}" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" editable="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ClaimAmount}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Amtclaim}" editable="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{ProjectData>/TotalSanctionedAmount}" editable="false" />
+
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <!-- ***************************** Disability code end ***************************** -->
+                                        
+                                        <!-- ***************************** Electric Expense code Start ***************************** -->
+
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>VehicleType}" />
+                                                <Input value="{parts:[{path:'ProjectData>/oSelectedRow/VehTyp'}],formatter:'.formatter.vehicleType'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>DaysCalculation}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Zdays}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" enabled="false" />
+
+                                                <Label text="Bill No" design="Bold" visible="{ProjectData>/FuelLevel1JultoOctVisible}" />
+                                                <TextArea visible="{ProjectData>/FuelLevel1JultoOctVisible}" enabled="false" growing="true" growingMaxLines="7" value="{ProjectData>/Billnos}" width="100%" rows="3" />
+                                                <Label text="Bill Dates" design="Bold" visible="{ProjectData>/FuelLevel1JultoOctVisible}" />
+                                                <TextArea visible="{ProjectData>/FuelLevel1JultoOctVisible}" enabled="false" growing="true" growingMaxLines="7" value="{ProjectData>/Billdates}" width="100%" rows="3" />
+
+                                                <!-- <Label wrapping="true" design="Bold" text="LDM Role" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Ldmrole}" enabled="false" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"></Input> -->
+                                                <Label wrapping="true" design="Bold" text="Driver Name" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}" />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Drivename}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Driver Start Date"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Driverdate}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Driver Category"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Drivtxt}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>RegNo}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Regno}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>FuelType}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Fueltype}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ElgbleLitresperCadre}" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/EliLit', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ElgbleLitrestakeLeave}" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Veh. Re-Pur. Scheme"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Scheme}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label wrapping="true" id="idAppovedLitres1" design="Bold" text="Claimed Rupees" />
+                                                <Input id="idAppovedLitresInp1" value="{ProjectData>/TotalApprovedLitres}" enabled="{ProjectData>/Edit}" placeholder="Enter approved litres" type="Number" liveChange="onLiveChangeApprovedLiters" />
+
+                                                <!-- <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Approved Rate"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level1' || ${ProjectData>/oSelectedRow/Addl4} === 'Level98' ? true : false}"
+                                                /> -->
+                                                <!-- <Input
+                                                    id="idTotalApprovedRate1"
+                                                    value="{ProjectData>/TotalApprovedRate}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'E-VEHICLE' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level1' || ${ProjectData>/oSelectedRow/Addl4} === 'Level98' ? true : false}"
+                                                /> -->
+
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input id="idTotalSanctionamount1" value="{ProjectData>/TotalSanctionedAmount}" enabled="false" />
+                                                <!-- <Input id="idTotalSanctionamount" value="{parts:[{path:'ProjectData>/oSelectedRow/Amtclaim'},{path:'ProjectData>/TotalSanctionedAmount'}], formatter:'.formatter.calculateSanctionedAmountDeclaration'}" enabled="false"></Input> -->
+                                            </form:content>
+                                        </form:SimpleForm>
+
+                                        <!-- ***************************** Electric Expense code end ***************************** -->
+
+                                        <!-- ***************************** Fuel Bill Reimbursement code start (normal, DGM, ZM, LDM, GM) ***************************** -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>VehicleType}" />
+                                                <Input value="{parts:[{path:'ProjectData>/oSelectedRow/VehTyp'}],formatter:'.formatter.vehicleType'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>DaysCalculation}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Zdays}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" enabled="false" />
+
+                                                <Label text="Bill No" design="Bold" visible="{ProjectData>/FuelLevel1JultoOctVisible}" />
+                                                <TextArea visible="{ProjectData>/FuelLevel1JultoOctVisible}" enabled="false" growing="true" growingMaxLines="7" value="{ProjectData>/Billnos}" width="100%" rows="3" />
+                                                <Label text="Bill Dates" design="Bold" visible="{ProjectData>/FuelLevel1JultoOctVisible}" />
+                                                <TextArea visible="{ProjectData>/FuelLevel1JultoOctVisible}" enabled="false" growing="true" growingMaxLines="7" value="{ProjectData>/Billdates}" width="100%" rows="3" />
+
+                                                <!-- <Label wrapping="true" design="Bold" text="LDM Role" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"></Label>
+                                                <Input value="{ProjectData>/oSelectedRow/Ldmrole}" enabled="false" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"></Input> -->
+                                                <Label wrapping="true" design="Bold" text="Driver Name" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}" />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Drivename}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Driver Start Date"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Driverdate}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Driver Category"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Drivtxt}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="{i18n>RegNo}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Regno}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>FuelType}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Fueltype}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ElgbleLitresperCadre}" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/EliLit', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>ElgbleLitrestakeLeave}" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Veh. Re-Pur. Scheme"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Input
+                                                    value="{ProjectData>/oSelectedRow/Scheme}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                                />
+                                                <Label wrapping="true" id="idAppovedLitres" design="Bold" text="Approved Litres" />
+                                                <Input id="idAppovedLitresInp" value="{ProjectData>/TotalApprovedLitres}" enabled="{ProjectData>/Edit}" placeholder="Enter approved litres" type="Number" liveChange="onLiveChangeApprovedLiters" />
+
+                                                <Label
+                                                    wrapping="true"
+                                                    design="Bold"
+                                                    text="Approved Rate"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level1' || ${ProjectData>/oSelectedRow/Addl4} === 'Level98' ? true : false}"
+                                                />
+                                                <Input
+                                                    id="idTotalApprovedRate"
+                                                    value="{ProjectData>/TotalApprovedRate}"
+                                                    enabled="false"
+                                                    visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level1' || ${ProjectData>/oSelectedRow/Addl4} === 'Level98' ? true : false}"
+                                                />
+
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input id="idTotalSanctionamount" value="{ProjectData>/TotalSanctionedAmount}" enabled="false" />
+                                                <!-- <Input id="idTotalSanctionamount" value="{parts:[{path:'ProjectData>/oSelectedRow/Amtclaim'},{path:'ProjectData>/TotalSanctionedAmount'}], formatter:'.formatter.calculateSanctionedAmountDeclaration'}" enabled="false"></Input> -->
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <!-- <Table inset="false" class="sapUiSizeCompact" mode="None" items="{ProjectData>/BillDetails}" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' ? true : false}"> -->
+
+                                        <Table
+                                            inset="false"
+                                            class="sapUiSizeCompact"
+                                            mode="None"
+                                            items="{ProjectData>/BillDetails}"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} !== 'Level1' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} !== 'Level98' ? true : false}"
+                                        >
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <ToolbarSpacer />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillNo}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>BillDate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>Litres}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>Rate}" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="{i18n>Amount}" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{ProjectData>Billno}" enabled="false" />
+                                                        <DatePicker displayFormat="MM-dd-yyyy" valueFormat="dd.MM.yyyy" value="{ProjectData>Billdate}" enabled="false" />
+                                                        <Input value="{ProjectData>Litre}" enabled="false" />
+                                                        <Input value="{ProjectData>Rate}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>Amount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- <Table inset="false" class="sapUiSizeCompact" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' ? true : false}"> -->
+
+                                        <Table
+                                            inset="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== 'AGM' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} !== 'Level1' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} !== 'Level98' ? true : false}"
+                                        >
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" hAlign="End" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Text text="" />
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="TOTAL" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/BillAmount', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- Fuel Bill Reimbursementcode end -->
+
+                                        <!-- Fuel Bill Declaration code start -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'D' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} === '' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>DaysCalculation}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Zdays}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" enabled="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/EliLit', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Final Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Claim Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Amtclaim', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{parts:[{path:'ProjectData>/oSelectedRow/Amtclaim'},{path:'ProjectData>/oSelectedRow/Eliamt'}], formatter:'.formatter.calculateSanctionedAmountDeclaration'}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <!-- Fuel Bill Declaration code end -->
+
+                                        <!-- AGM and DGM Fuel Bill Declaration code start &&& ZM is added as per support ticket S4DK905113-->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' ? ${ProjectData>/oSelectedRow/Claimtyp} === 'D' ? ${ProjectData>/oSelectedRow/Mis7} === 'AGM' || ${ProjectData>/oSelectedRow/Mis7} === 'DGM' || ${ProjectData>/oSelectedRow/Mis7} === 'ZM' ? true : false : false : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" enabled="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/EliLit', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Final Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{parts:[{path:'ProjectData>/oSelectedRow/Amtclaim'}], formatter:'.formatter.numberUnit'}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <Table
+                                            inset="false"
+                                            class="sapUiSizeCompact"
+                                            mode="None"
+                                            items="{ProjectData>/BillDetails}"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'D' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== '' ? true : false}"
+                                        >
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <ToolbarSpacer />
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="No. of Days Considered" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="Expenses Incured per Day" />
+                                                </Column>
+                                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                                    <Label wrapping="true" design="Bold" text="Claimed Amount" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Input value="{ProjectData>Billno}" enabled="false" />
+                                                        <Input value="{ProjectData>Rate}" enabled="false" />
+                                                        <Input value="{path:'ProjectData>Amount', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <Table inset="false" class="sapUiSizeCompact" visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'D' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} !== '' ? true : false}">
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="" />
+                                                        <Label wrapping="true" design="Bold" text="TOTAL" />
+                                                        <Label wrapping="true" design="Bold" class="sapUiSmallMarginBegin" text="{path:'ProjectData>/BillAmount', formatter:'.formatter.numberUnit'}" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- AGM Fuel Bill Declaration code end -->
+
+                                        <!-- AGM Fuel Bill Reimbursement code start -->
+                                        <form:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanS="10"
+                                            adjustLabelSpan="true"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="3"
+                                            columnsL="2"
+                                            columnsM="2"
+                                            singleContainerFullSize="false"
+                                            class="sapUiSizeCompact"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Mis7} === 'AGM' ? true : false}"
+                                        >
+                                            <form:content>
+                                                <core:Title text="Details" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>Scale}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Scalclaim}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>DaysCalculation}" />
+                                                <Input value="{ProjectData>/oSelectedRow/Zdays}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="{i18n>LeavesAvailed}" />
+                                                <Input value="{ProjectData>/oSelectedRow/LeavAvail}" enabled="false" />
+                                                <core:Title />
+                                                <Label wrapping="true" design="Bold" text="Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/EliLit', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Final Eligible Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Eliamt', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Claim Amount" />
+                                                <Input value="{path:'ProjectData>/oSelectedRow/Amtclaim', formatter:'.formatter.numberUnit'}" enabled="false" />
+                                                <Label wrapping="true" design="Bold" text="Sanctioned Amount" />
+                                                <Input value="{parts:[{path:'ProjectData>/oSelectedRow/Amtclaim'},{path:'ProjectData>/oSelectedRow/Eliamt'}], formatter:'.formatter.calculateSanctionedAmountDeclaration'}" enabled="false" />
+                                            </form:content>
+                                        </form:SimpleForm>
+                                        <!-- AGM Fuel Bill Reimbursement code end -->
+
+                                        <!-- Drivers Details -->
+                                        <Table
+                                            inset="false"
+                                            class="sapUiSizeCompact"
+                                            items="{DriverData>/FuelDriverDetails}"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' &amp;&amp; ${ProjectData>/oSelectedRow/Claimtyp} === 'R' &amp;&amp; ${ProjectData>/oSelectedRow/Addl4} === 'Level2' ? true : false}"
+                                        >
+                                            <columns>
+                                                <Column minScreenWidth="Desktop" mergeDuplicates="false" demandPopin="true" />
+                                                <Column minScreenWidth="Desktop" demandPopin="true" />
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{DriverData>declarText}" />
+                                                        <Input value="{DriverData>declaration}" enabled="false" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                        <!-- Declaration Message -->
+                                        <layout:HorizontalLayout
+                                            class="sapUiMediumMarginTop"
+                                            visible="{= ${ProjectData>/oSelectedRow/Reimtypd} === 'Fuel' ? ${ProjectData>/oSelectedRow/Claimtyp} === 'D' || ${ProjectData>/oSelectedRow/Mis7} === 'AGM' || ${ProjectData>/oSelectedRow/Mis7} === 'DGM' || ${ProjectData>/oSelectedRow/Mis7} === 'ZM' || ${ProjectData>/oSelectedRow/Mis7} === 'LDM' || ${ProjectData>/oSelectedRow/Mis7} === 'GM' ? true : false : false}"
+                                        >
+                                            <CheckBox wrapping="true" selected="true" enabled="false" />
+                                            <Text class="sapUiMediumMarginEnd" maxLines="6" wrapping="true" wrappingType="Normal" text="{i18n>FuelDecalrationstatement}" />
+                                        </layout:HorizontalLayout>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Toolbar>
+                        <ToolbarSpacer />
+                        <Button type="Emphasized" text="Approve" tooltip="Approve Request" press="onPressApproveDetail" />
+                        <!-- visible="{= ${ProjectData>/Edit} === false ? true : false}"/> -->
+                        <Button type="Reject" text="Reject" tooltip="Reject Request" press="onPressRejectDetail" visible="{= ${ProjectData>/Edit} === false ? true : false}" />
+                        <!-- <Button type="Emphasized" text="Submit" tooltip="" press="onPressSubmit" visible="{ProjectData>/Edit}"/>-->
+                        <Button type="Default" text="Reset" tooltip="Reset" press="onPressReset" visible="{ProjectData>/Edit}" />
+                    </Toolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
