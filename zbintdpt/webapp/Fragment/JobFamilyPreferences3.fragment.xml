@@ -1,0 +1,33 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog id="id3" contentWidth="30rem" title="Job Role">
+
+<!-- <SearchField id="idSrchPf" class="sapUiResponsiveMargin" width="20rem"  search="onSearch"></SearchField> -->
+
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="idjob3table"
+		items="{/ZCDS_B_TR_JOB_FAM_PREFERENCE}" >
+        	
+		<ColumnListItem id="template" press="onConfirmJob3" type="Active"> 
+		<cells>
+				<Text text="{PersSubArea}"/>
+				<Text text="{PersSubAreaText}"/>
+                
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="8rem">
+				<header>
+					<Text text="Sub area"/>
+				</header>
+			</Column>
+			<Column width="8rem">
+				<header>
+					<Text text=" Subarea Description"/>
+				</header>
+			</Column>
+        		</columns>
+	</Table>
+	<endButton><Button text="Cancel" type="Emphasized" press="fnCancelJob3"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>

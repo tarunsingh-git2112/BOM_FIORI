@@ -1,0 +1,173 @@
+{
+  "_version": "1.17.0",
+  "sap.app": {
+    "id": "zbintdpt",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap-ux/fiori-freestyle-writer:basic",
+      "version": "0.11.15",
+      "toolsId": "2aed52b7-1c0d-4322-afef-09edbdcba1cd"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZTR_JOB_ROTATION_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "familyService": {
+        "uri": "/sap/opu/odata/sap/ZTR_JOB_FAMILY_PREFERENCE_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+  "flexEnabled": false,
+  "dependencies": {
+    "minUI5Version": "1.71.19",
+    "libs": {
+      "sap.ui.core": {},
+      "sap.m": {},
+      "sap.f": {}
+    }
+  },
+  "contentDensities": {
+    "compact": true,
+    "cozy": true
+  },
+  "models": {
+    "i18n": {
+      "type": "sap.ui.model.resource.ResourceModel",
+      "settings": {
+        "bundleName": "zbintdpt.i18n.i18n"
+      }
+    },
+    "": {
+      "dataSource": "mainService",
+      "preload": true,
+      "settings": {}
+    },
+    "oGlobalModel": {
+      "type": "sap.ui.model.json.JSONModel",
+      "settings": {},
+      "preload": false
+    },
+    "familyService": {
+      "dataSource": "familyService",
+      "preload": true,
+      "settings": {}
+    }
+  },
+  "resources": {
+    "css": [
+      {
+        "uri": "css/style.css"
+      }
+    ]
+  },
+  "routing": {
+    "config": {
+      "routerClass": "sap.f.routing.Router",
+      "viewType": "XML",
+      "async": true,
+      "viewPath": "zbintdpt.view",
+      "controlAggregation": "beginColumnPages",
+      "controlId": "layout",
+      "clearControlAggregation": false,
+      "bypassed": {
+        "target": "Master"
+      }
+    },
+    "routes": [
+      {
+        "name": "Master",
+        "pattern": "",
+        "target": "Master"
+      },
+      {
+        "pattern": "MyJobs",
+        "name": "MyJobs",
+        "target": [
+          "Master",
+          "MyJobs"
+        ]
+      },
+      {
+        "pattern": "Family",
+        "name": "Family",
+        "target": [
+          "Master",
+          "Family"
+        ]
+      },
+      {
+        "pattern": "FamilyDetails/{PfNo}/{AppType}",
+        "name": "FamilyDetails",
+        "target": [
+          "Master",
+          "FamilyDetails"
+        ]
+      }
+    ],
+    "targets": {
+      "Master": {
+        "viewLevel": 0,
+        "viewId": "Master",
+        "viewName": "Master"
+      },
+      "MyJobs": {
+        "viewName": "MyJobs",
+        "viewId": "MyJobs",
+        "controlAggregation": "midColumnPages"
+      },
+      "Family": {
+        "viewName": "Family",
+        "viewId": "Family",
+        "controlAggregation": "midColumnPages"
+      },
+      "FamilyDetails": {
+        "viewName": "FamilyDetails",
+        "viewId": "FamilyDetails",
+        "controlAggregation": "midColumnPages"
+      }
+    }
+  },
+  "rootView": {
+    "viewName": "zbintdpt.view.View1",
+    "type": "XML",
+    "async": true,
+    "id": "App"
+  }
+}
+}

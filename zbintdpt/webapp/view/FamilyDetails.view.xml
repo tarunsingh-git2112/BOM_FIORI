@@ -1,0 +1,189 @@
+<mvc:View xmlns:tnt="sap.tnt" controllerName="zbintdpt.controller.FamilyDetails"
+      xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core" 
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Apply For Job Family" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+          <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+              <uxap:expandedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <Title text="Name: {oGlobalModel>/Name}"/>
+                </FlexBox>
+              </uxap:expandedHeading>
+              <uxap:snappedHeading>
+                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                  <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                    <Title text="Name: {oGlobalModel>/Name}" class="color"/>
+                  </FlexBox>
+                </FlexBox>
+              </uxap:snappedHeading>
+              <uxap:expandedContent>
+                <Title text="PF NUMBER: {oGlobalModel>/Pernr}" wrapping="true"/>
+              </uxap:expandedContent>
+              <uxap:snappedContent>
+                <Title text="PF NUMBER: {oGlobalModel>/Pernr}" wrapping="true"/>
+              </uxap:snappedContent>
+              <uxap:actions>
+              </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+          </uxap:headerTitle>
+          <uxap:headerContent>
+            <HBox justifyContent="SpaceBetween">
+              <FlexBox justifyContent="SpaceBetween">
+                <VBox >
+                  <HBox >
+                    <Text text="Cadre: {oGlobalModel>/Designation}" />
+                  </HBox>
+                   <HBox>
+                    <Text text="Branch: {oGlobalModel>/Branch}" />
+                  </HBox>
+                    <HBox >
+                    <Text text="Zone:  {oGlobalModel>/Zone}" />
+                  </HBox>
+                </VBox>
+              </FlexBox>
+            </HBox>
+          </uxap:headerContent>
+          <uxap:sections>
+            <uxap:ObjectPageSection id="idPensionSection" title="{i18n>Application}" showTitle="true">
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection id="idPESub1">
+               	<f:SimpleForm id="SimpleFormDisplay354" width="70rem"
+                    editable="false"
+                    layout="ResponsiveGridLayout"
+                    labelSpanXL="3"
+                    labelSpanL="3"
+                    labelSpanM="3"
+                    labelSpanS="12"
+                    adjustLabelSpan="false"
+                    emptySpanXL="4"
+                    emptySpanL="4"
+                    emptySpanM="4"
+                    emptySpanS="0"
+                    columnsXL="1"
+                    columnsL="1"
+                    columnsM="1"
+                    singleContainerFullSize="false" >
+                    <f:content>
+                      <Label text="Apply Job Family" />
+                      <Input id="idApplyJobFamily" value="{oGlobalModel>/JobFamAppHead}" editable="false" />
+                      <Label text="Application Start Date" />
+                      <Input id="idAppStartDate"  editable="false" value="{path:'oGlobalModel>/AppStartDate',formatter:'.formatter.dateFormat'}" />
+                      <Label text="Application End Date" />
+                      <Input id="idAppEndDate"  editable="false" value="{path:'oGlobalModel>/AppEndDate',formatter:'.formatter.dateFormat'}" />
+                      <Label text="Job Family Preferences 1" required="true"/>
+                      <MultiInput id="idJob1" maxTokens="1" value="{Country}" valueHelpOnly="true" tokenUpdate="fnTokenUpdate1" valueHelpRequest="onValueHelpFamilyPref1" />
+                      <Label text="Job Family Preferences 2" required="true"/>
+                      <MultiInput id="idJob2" maxTokens="1" value="{Country}" tokenUpdate="fnTokenUpdate2" valueHelpOnly="true" valueHelpRequest="onValueHelpFamilyPref2"/>
+                        <Label text="Job Family Preferences 3" required="true"/>
+                      <MultiInput id="idJob3" maxTokens="1" value="{Country}" tokenUpdate="fnTokenUpdate3" valueHelpOnly="true" valueHelpRequest="onValueHelpFamilyPref3"/>
+                      <Label text="Academic Qualification(Graduation/Post Graduation)"/>
+                      <Input id="idAcdQua" value="{oGlobalModel>/}" editable="false" />
+                      <Label text="Academic Qualification(Graduation/Post Graduation) Other"/>
+                      <Input id="idAcdQuaOth" value="{oGlobalModel>/}" editable="true" />
+                      <Label text="Professional Qualification"/>
+                      <Input id="idPrQ" value="{oGlobalModel>/}" editable="false" />
+                      <Label text="Professional Qualification Other"/>
+                      <Input id="idPrQO" value="{oGlobalModel>/}" editable="true" />
+                      <Label text="Relevant Special Training Attended "/>
+                      <HBox >
+                        <Label text="Training Name "/>
+                        <Input id="idTrainName" />
+                        <Label text="Month  "/>
+                        <ComboBox id="idMonth" value="{oGlobalModel>/}">
+                          <core:Item key="Jan" text="January" />
+                          <core:Item key="Feb" text="February" />
+                          <core:Item key="Mar" text="March" />
+                          <core:Item key="Ap" text="April" />
+                          <core:Item key="May" text="May" />
+                          <core:Item key="Jun" text="June" />
+                          <core:Item key="Jul" text="July" />
+                          <core:Item key="Aug" text="August" />
+                          <core:Item key="Sept" text="September"/>
+                          <core:Item key="Oct" text="October"/>
+                          <core:Item key="Nov" text="November"/>
+                          <core:Item key="Dec" text="December"/>
+                        </ComboBox>
+                        <Label text="Year  "/>
+                         <DatePicker />
+                      </HBox>
+                      <Label />
+                      <HBox >
+                        <Label text="Training Name "/>
+                        <Input id="idTrainName1" />
+                        <Label text="Month  "/>
+                        <ComboBox id="idMonth1" value="{oGlobalModel>/}">
+                          <core:Item key="Jan" text="January" />
+                          <core:Item key="Feb" text="February" />
+                          <core:Item key="Mar" text="March" />
+                          <core:Item key="Ap" text="April" />
+                          <core:Item key="May" text="May" />
+                          <core:Item key="Jun" text="June" />
+                          <core:Item key="Jul" text="July" />
+                          <core:Item key="Aug" text="August" />
+                          <core:Item key="Sept" text="September"/>
+                          <core:Item key="Oct" text="October"/>
+                          <core:Item key="Nov" text="November"/>
+                          <core:Item key="Dec" text="December"/>
+                        </ComboBox>
+                        <Label text="Year  "/>
+                        <DatePicker />
+                      </HBox>
+                      <Label />
+                      <HBox >
+                        <Label text="Training Name "/>
+                        <Input id="idTrainName2" />
+                        <Label text="Month  "/>
+                        <ComboBox id="idMonth2" value="{oGlobalModel>/}">
+                          <core:Item key="Jan" text="January" />
+                          <core:Item key="Feb" text="February" />
+                          <core:Item key="Mar" text="March" />
+                          <core:Item key="Ap" text="April" />
+                          <core:Item key="May" text="May" />
+                          <core:Item key="Jun" text="June" />
+                          <core:Item key="Jul" text="July" />
+                          <core:Item key="Aug" text="August" />
+                          <core:Item key="Sept" text="September"/>
+                          <core:Item key="Oct" text="October"/>
+                          <core:Item key="Nov" text="November"/>
+                          <core:Item key="Dec" text="December"/>
+                        </ComboBox>
+                        <Label text="Year  "/>
+                        <DatePicker />
+                      </HBox>
+                      <Label text="Experience Details in Job Family"/>
+                      <TextArea value="" placeholder="Enter here Experience details (If any).."/>
+                      <Label text="Additional Information"/>
+                      <TextArea value="" placeholder="Enter here Qualification/Proffessional details.."/>
+                      <Label text="Personal Email Id"/>
+                      <Input value=""/>
+                      <Label text="Mobile Phone"/>
+                      <Input value=""/>
+
+
+                    </f:content>
+		              </f:SimpleForm>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+          </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idCancel" type="Emphasized" text="{i18n>Cancel}" press="onNavBack" class="sapUiSizeCompact"/>
+              <Button id="idSubmit" type="Emphasized" text="{i18n>Submit}" press="onSubmit" class="sapUiSizeCompact"/>
+            </contentRight>
+          </Bar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>

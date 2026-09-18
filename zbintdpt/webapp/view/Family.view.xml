@@ -1,0 +1,181 @@
+<mvc:View controllerName="zbintdpt.controller.Family"
+  xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Family List" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <!-- <headerContent>
+          <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent> -->
+           
+           <uxap:ObjectPageLayout id="IdObjectPageLayout"   navigate="onNavigate" 	enableLazyLoading="true"
+		useIconTabBar="true"
+		showTitleInHeaderContent="true"
+		upperCaseAnchorBar="false">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{RotationModel>/Name}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text id="idPernr" text="{RotationModel>/Pernr}"  />	
+            </HBox>
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped" text="{RotationModel>/Name}" class="sapMTextBold" />		
+            </uxap:snappedContent>
+            <uxap:actions>
+                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button>
+
+                </uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation" text="{RotationModel>/CadreDesignation}({RotationModel>/CadreCode})"  />
+                </HBox>
+        <HBox >
+         <Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"  text="{RotationModel>/BranchText}({RotationModel>/BranchCode})" />
+                </HBox>
+                <HBox >
+                   <Text text="{i18n>Zone}" />
+				    <Text id="idZone" text="{RotationModel>/ZoneText}({RotationModel>/ZoneCode})"  />
+
+                </HBox>
+
+              </VBox>
+        </FlexBox>
+       
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "Family List" titleUppercase="false"  showTitle="false" >
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection >
+    <uxap:blocks>
+
+    <ui:Table id="idJobTable" rows="{RotationModel>/ItemSet/results}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" cellClick = "onPress">
+					
+                        	<ui:columns>
+                                	<ui:Column width="15rem" sortProperty="" visible="false">
+									
+									<Text text="{i18n>Apply Type}"/>
+									<ui:template>
+										<Text text="{RotationModel>AppType}"/>
+									</ui:template>
+								</ui:Column>
+
+								<ui:Column width="15rem" sortProperty="" >
+									
+									<Text text="{i18n>Apply Job Family}"/>
+									<ui:template>
+										<Text text="{RotationModel>JobFamAppHead}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column width="15rem" sortProperty="" >
+								
+									<Text text="{i18n>Application Start Date}"/>
+									<ui:template>
+										<Text text="{path:'RotationModel>AppStartDate',formatter:'.formatter.dateFormat'}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column width="15rem" sortProperty="" >
+								
+									<Text text="{i18n>Application End Date}"/>
+									<ui:template>
+										<Text text="{path:'RotationModel>AppEndDate',formatter:'.formatter.dateFormat'}"/>
+									</ui:template>
+								</ui:Column>
+
+                              
+                                <ui:Column  width="3.2rem" >
+									<Text text=""/>
+									<ui:template>
+										<core:Icon src="sap-icon://open-command-field" color="blue"  />
+									</ui:template>
+								</ui:Column>
+
+                                	</ui:columns>
+						</ui:Table>
+
+  
+
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+    <uxap:ObjectPageSection titleUppercase="false" title="History" >
+              <uxap:subSections>
+                <uxap:ObjectPageSubSection >
+                  <uxap:blocks>
+                    <VBox >
+                      <Panel>
+                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{PLocalHistoryMDL>/}">
+                          <columns>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                              <Text text="{i18n>Request Id}" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                              <Text text="{i18n>Request Date}" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                              <Text text="{i18n>Approval Date}" wrapping="true" />
+                            </Column>
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                              <Text text="{i18n>Type}" wrapping="true" />
+                            </Column>
+                          
+                            <Column minScreenWidth="Phone" demandPopin="true">
+                              <Text text="{i18n>Request Status}" wrapping="true" />
+                            </Column>
+                           
+                          </columns>
+                          <items>
+                            <ColumnListItem>
+                              <cells>
+                                <Text text="{PLocalHistoryMDL>RequestId}"></Text>
+                                <Text text="{path:'PLocalHistoryMDL>ProcessedDate',formatter:'.formatter.dateFormat'}"></Text>
+                                <Text text="{path:'PLocalHistoryMDL>ApprovalDate',formatter:'.formatter.dateFormat'}"></Text>
+                                <Text text="{path: 'PLocalHistoryMDL>Type'}" />
+                                <Text text="{path:'PLocalHistoryMDL>ReqStatus',formatter:'.formatter.fnApprovalstatus'}"></Text>
+                              
+                              </cells>
+                            </ColumnListItem>
+                          </items>
+                        </Table>
+                      </Panel>
+                    </VBox>
+                  </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+              </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+
+           </uxap:ObjectPageLayout>
+            </Page>
+    </pages>
+  </App>
+</mvc:View>

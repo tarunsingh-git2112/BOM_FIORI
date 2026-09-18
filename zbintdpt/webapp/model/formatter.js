@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/format/DateFormat"],function(t){"use strict";var e={dateFormat:function(t){var e;if(t!==""){var r=sap.ui.core.format.DateFormat.getDateTimeInstance({pattern:"dd/MM/yyyy"});e=r.format(t);return e}},fnSensitive:function(t){if(t==="Y"){return"#0000FF"}else if(t==="N"){return"#808080"}},status:function(t){switch(t){case"I":return"Inactive";case"A":return"Active"}},fnApprovalstatus:function(t){switch(t){case"P":return"Pending";case"A":return"Approved";case"R":return"Rejected"}}};return e},true);
+//# sourceMappingURL=formatter.js.map

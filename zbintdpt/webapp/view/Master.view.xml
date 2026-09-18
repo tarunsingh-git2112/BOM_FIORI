@@ -1,0 +1,12 @@
+<mvc:View controllerName="zbintdpt.controller.Master"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page"  class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button visible="{oGlobalModel>/visible}" id="idPension" type="{MainLocalMDL>/EmployeeListBtnType}" width="100%" press="onPressEmployeeList" text="{i18n>My Jobs}"></Button>
+      <Button visible="{oGlobalModel>/visible}" id="idJobFamily" type="{MainLocalMDL>/JobFamilyType}" width="100%" press="onPressFamily" text="{i18n>Apply Family Preferences}"></Button>
+      <!-- <Button id="idPF" type="{MainLocalMDL>/JobAssignmentBtnType}" width="100%" press="onPressJobAssignment" text="{i18n>JobAssignment}"></Button> -->
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>
