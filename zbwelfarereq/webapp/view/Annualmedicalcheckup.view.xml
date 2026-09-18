@@ -1,0 +1,299 @@
+<mvc:View
+    controllerName="zbwelfarereq.controller.Annualmedicalcheckup"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Annual Medical Checkup" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <!-- <FlexBox> -->
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                <!-- </FlexBox> -->
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName0" text="Name: {AnnualmedicalcheckupLocalMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {AnnualmedicalcheckupLocalMDL>/Name}" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {AnnualmedicalcheckupLocalMDL>/PfNumber}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {AnnualmedicalcheckupLocalMDL>/PfNumber}" wrapping="true" />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {AnnualmedicalcheckupLocalMDL>/CadreName} " class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone: {AnnualmedicalcheckupLocalMDL>/ZoneName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                        <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" text="Account No: {AnnualmedicalcheckupLocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {AnnualmedicalcheckupLocalMDL>/BranchName}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>                      
+                        <uxap:ObjectPageSection title="CREATE REQUEST" showTitle="true" visible="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="CREATE REQUEST" visible="true">
+                                    <uxap:blocks>
+        
+                                        <f:SimpleForm
+                                            editable="true"
+                                            layout="ResponsiveLayout"
+                                            labelSpanXL="4"
+                                            labelSpanL="4"
+                                            labelSpanM="12"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="3"
+                                            emptySpanL="3"
+                                            emptySpanM="3"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="sapUxAPObjectPageSubSectionAlignContent"
+                                        >
+                                            <f:content>
+                                             <MessageStrip text="Warning: Eligible amount can be availed only two attempts" type="Warning" showIcon="true" class="SpaceBetween"/>
+                                                <Label text="Calendar Year" />
+                                                <!-- <ComboBox id="idCal" selectedKey= "{AnnualmedicalcheckupLocalMDL>/Year}" value="{AnnualmedicalcheckupLocalMDL>/Year}" change="onChangeYear" visible="true">
+                                                    <core:Item key="CY" text="Current Year" />
+                                                    <core:Item key="PY" text="Previous Year" />
+                                                </ComboBox> -->
+                                                <!-- <Select width="50%" id="idAcadYear" items="{oAcadYear>/Years}" selectedKey="{AnnualmedicalcheckupLocalMDL>/Year}" change="onoAcadYearChange">
+                                                    <core:Item key="{oAcadYear>Years}" text="{oAcadYear>Years}" />
+                                                </Select> -->
+
+<Input
+    id="idYearInput"
+    width="50%"
+    value="{path: 'AnnualmedicalcheckupLocalMDL>/Year'}"
+    placeholder="Enter 4-digit year"
+    type="Number"
+    maxLength="4"
+    valueLiveUpdate="true"
+    liveChange=".onYearLiveChange"
+    change=".onoAcadYearChange"/>
+
+                                                <!-- <Input id="idyear" value="{AnnualmedicalcheckupLocalMDL>/Year}" editable="false" visible="true" /> -->
+                                                <Label text="{i18n>Age of Staff}" />
+                                                <Input value="{AnnualmedicalcheckupLocalMDL>/Age}" editable="false" width="50%" />
+                                                <Label text="Claim Date" visible="true" />
+                                                <DatePicker
+                                                    id="idClaimDate"
+                                                    editable="false"
+                                                    visible="true"
+                                                    width="50%"
+                                                    value="{path:'AnnualmedicalcheckupLocalMDL>/ClaimDate', type: 'sap.ui.model.type.Date',formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                    valueFormat="dd.MM.yyyy"
+                                                    displayFormat="dd/MM/yyyy"
+                                                />
+                                                <Label text="{i18n>Balance Available Amount}" />
+                                                <Input editable="false" width="50%" value="{AnnualmedicalcheckupLocalMDL>/BalAmount}" />
+                                                <Label text="{i18n>Eligibilty}" />
+                                                <Input value="{AnnualmedicalcheckupLocalMDL>/Eligibilty}" editable="false" width="50%" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection title="REIMBURSEMENT LIST">
+                                    <uxap:blocks>
+                                        <Panel>
+                                        <VBox>
+                                            <Title text="List of Reimbursement" textAlign="Center" class="sapUiSmallMarginBottom" />
+                                            <!-- <Text text="Example: If you are raising a request on 14 January 22 than your 1st rent is going to pay between 1 to 5 February hence your rent From date sholud 01/02/2022 and if you are going to stay for 11 month that Rent to date should 01/12/2022." /> -->
+                                        </VBox>
+                                            <Table id="idAnnualmedicalcheckupTable" inset="false" items="{oBillsModel>/}" mode="SingleSelectLeft" growing="true" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <!-- <Title text="List of Reimbursement" level="H2" /> -->
+                                                            <ToolbarSpacer />
+                                                            <Button text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddItem" />
+                                                            <Button text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteItem" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Claimanant Name" wrapping="true"/>
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true" width="10rem" >
+                                                        <Text text="Bill Amount" wrapping="true"/>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                        <Text text="Date Of Bills" wrapping="true"/>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Phone" width="8rem">
+                                                        <Text text="Remarks" wrapping="true"/>
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <ComboBox id="idClaimtype" value="{oBillsModel>ZclaimanantType}" change="onChangeDependent" width="8rem">
+                                                                <core:Item key="Self" text="Self" />
+                                                                <core:Item key="Spouse" text="Spouse" />
+                                                            </ComboBox>
+                                                            <Input id="idAmt" value="{oBillsModel>Amount}" editable="true" change="onBillChange" width="8rem"/>
+                                                            <DatePicker
+                                                                id="idBillDate"
+                                                                maxDate="{AnnualmedicalcheckupLocalMDL>/maxdate}"
+                                                                minDate="{AnnualmedicalcheckupLocalMDL>/mindate}"
+                                                                width="8rem"
+                                                                value="{path: 'oBillsModel>BillDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                            />
+                                                            <!-- <DatePicker id="idBillDate" value="{path: 'oBillsModel>BillDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" /> -->
+                                                            <Input value="{oBillsModel>Remark}" editable="true" change="onRemarkChange" width="8rem"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </Panel>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection title="ATTACHMENTS">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <MessageStrip id="idMessageupload" text="Please attach the Medical Bills with Filetypes .PDF, .JPG and .JPEG" type="Warning" showIcon="true" showCloseButton="false" />
+
+                                            <MessageStrip id="idMessageuploadDP" text="Please Upload the Doctor's Prescription along the Medical Bills with Filetypes .PDF, .JPG and .JPEG" type="Warning" showIcon="true" visible="false" showCloseButton="false" />
+
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                        <uxap:ObjectPageSection titleUppercase="false" title="CLAIM HISTORY" visible="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection title="CLAIM HISTORY" titleUppercase="false">
+                                    <uxap:blocks>
+                                     <ScrollContainer height="400px" width="100%" horizontal="true" vertical="true">
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{AnnualmedicalcheckupHistoryMDL>/results}">
+                                        
+                                            <columns>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="13rem">
+                                                    <Text text="Req Id" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="PF Number" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Claimant Name 1 " wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Claimant Name 2 " wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Claim Raise Date" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Amount Claimed" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Sanctioned Amount" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Approval Date" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Status" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="CBS Status" wrapping="true" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                                    <Text text="Reject Reason"/>
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>ReqId}" wrapping="true" width="13rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>PfNumber}" wrapping="true" width="8rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>ZclaimanantType}" wrapping="true" width="8rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>ZclaimanantType1}" wrapping="true" width="8rem"/>
+                                                        <Text text="{path: 'AnnualmedicalcheckupHistoryMDL>ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>Amount}" wrapping="false" width="8rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>SanctionedAmt}" wrapping="true" width="8rem"/>
+                                                        <Text text="{path: 'AnnualmedicalcheckupHistoryMDL>SanctionDate3', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="true" width="8rem"/>
+                                                        <Text wrapping="true" text="{path: 'AnnualmedicalcheckupHistoryMDL>ClaimStatus', formatter: 'zbwelfarereq.model.formatter.fnStatus'}" width="8rem"/>
+                                                        <Text wrapping="true" text="{AnnualmedicalcheckupHistoryMDL>CbsExStatus}" width="8rem"/>
+                                                        <Text text="{AnnualmedicalcheckupHistoryMDL>RejectReason}" wrapping="true" width="20rem"/>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                         </ScrollContainer>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact" visible="{AnnualmedicalcheckupLocalMDL>/SubmitVisible}" />
+                            <Button enabled="true" id="idCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" visible="{AnnualmedicalcheckupLocalMDL>/SubmitVisible}" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button id="idSubmit" type="Accept" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact" visible="{AnnualmedicalcheckupLocalMDL>/SubmitVisible}" />
+                            <Button enabled="true" id="idCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" visible="{AnnualmedicalcheckupLocalMDL>/SubmitVisible}" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Cancel" press="onPressHistoryCancel" class="sapUiSizeCompact" />
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,178 @@
+<mvc:View controllerName="zbwelfarereq.controller.Distress"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <App id="app">
+        <pages>
+            <Page id="page" enableScrolling="true" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="Distress Relief on Death Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <IconTabBar select="onTabChange">
+                    <items>
+                        <IconTabFilter text="Application Request" key="Request">
+                            <VBox  id="idEnterPF" >
+                                <f:SimpleForm id="idPensionTypeform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                                    <f:content>
+                                        <Label text="Employee PF No"  wrapping="true"/>
+                                        <Input id="idPFNo"  type="Number" width="40%" maxLength="8" change="onChangePernr" editable="true" placeholder="Employee PF No ..." showSuggestion="false" valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="false" value="" />
+                                    </f:content>
+                                </f:SimpleForm>
+                                <VBox alignContent="Center" alignItems="Center" justifyContent="Center">
+                                    <Button id="idApply" text="Submit" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+                                </VBox>
+                            </VBox>
+                            <layout:HorizontalLayout id="idApplication" >
+                                <f:SimpleForm editable="true" id="OwnHRAForm" layout="ColumnLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="10" adjustLabelSpan="true" emptySpanXL="0" emptySpanL="2" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="1" columnsM="1" singleContainerFullSize="true" class="sapUiSizeCompact">
+                                    <f:content>
+                                        <Label text="Name of the Employee"/>
+                                        <Input id="idName" value="{DistressLocalMDL>/Name}" editable="false"/>
+                                        <Label text="Employee Cadre"/>
+                                        <Input id="idcadre" value="{DistressLocalMDL>/CadreText}" editable="false"/>
+                                        <Label text="Employee Branch"/>
+                                        <Input id="idbranch" value="{DistressLocalMDL>/ZbranchText}" editable="false"/>
+                                        <Label text="Employee Zone"/>
+                                        <Input id="idzone" value="{DistressLocalMDL>/ZzoneText}" editable="false"/>
+                                        <Label text="Employee Status (Active/Retiree)"/>
+                                        <Input id="idEmpstatus" value="{DistressLocalMDL>/EmpStatus}" editable="false"/>
+                                        <Label text="Date Of Application" />
+                                        <DatePicker id="iddapplication" required="true" change="onChangedate" valueFormat="MM-dd-yyyy" dateValue="{DistressLocalMDL>/DateofApp}" displayFormat="dd-MM-yyyy" />
+                                        <Label text="Date Of Expired" required="true"/>
+                                        <DatePicker id="idexpired" valueFormat="MM-dd-yyyy" displayFormat="dd-MM-yyyy" dateValue="{DistressLocalMDL>/DateofExpiry}"/>
+                                       
+                                        <Label text="Dependent" required="true" />
+                                        <ComboBox id="iddependent" width="100%" required="true" selectedKey="{DistressLocalMDL>/Dependent}" items="{oDropdownModel>/}" change="onChangeDependant">
+                                            <core:Item key="{oDropdownModel>DependentNo}" text="{oDropdownModel>DependentName}" />
+                                        
+                                        </ComboBox>
+                                        <Label id="relation" text="Relation" />
+                                        <ComboBox id="idrelation" width="100%" editable="false" selectedKey="{DistressLocalMDL>/Dependent}" items="{oDropdownModel>/}" change="onChangeDependant">
+                                            <core:Item key="{oDropdownModel>DependentNo}" text="{oDropdownModel>Relationship}" />
+                                        
+                                        </ComboBox>
+                                         <!-- <Label id="relation" text="Relation" />
+                                        <Input id="idrelation" value="{DistressLocalMDL>/Relationship}" editable="false"/> -->
+                                        <Label id="idOther" text="Other than Dependent in the Family" visible="false"/>
+                                        <Input id="idOtherFamily" change="onchangename" value="{DistressLocalMDL>/OtherDependent}" visible="false" editable="true" maxLength="50"/>
+                                        <Label text="Eligible Amount" />
+                                        <Input id="idamount" value="{DistressLocalMDL>/EligibleAmount}" editable="false" />
+                                        <Label text="Bank Details of the Dependent" required="true" />
+                                        <Input id="idbankaccount" change="onchangenumber" maxLength="11" value="{DistresseLocalMDL>/DependentAccno}" editable="true"/>
+                                        <Label text="Remarks"/>
+                                        <TextArea id="idRemarks" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{DistressLocalMDL>/Remark}" rows="3" maxLength="100" />
+                                    </f:content>
+                                </f:SimpleForm>
+                            </layout:HorizontalLayout>
+                            <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}">
+                                <columns>
+                                    <Column demandPopin="true" width="9em">
+                                        <Text text = "Document Name"/>
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text = "Attachments"/>
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text = "File Name"/>
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text = ""/>
+                                    </Column>
+
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text wrapping="true" id="idDocType" text="{AttachModel>DocumentType}"/>
+                                            <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{AttachModel>EnableAttach}"/>
+                                            <Text text="{AttachModel>FileName}"/>
+                                            <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{AttachModel>EnableDelete}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </IconTabFilter>
+                        <IconTabFilter text="Request History" id="history" key="History">
+                        <ScrollContainer vertical="true">
+                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oClaimHistoryModel>/}">
+                                <columns>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="12rem">
+                                        <Text text="Request ID" wrapping="true"/>
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Pf No" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Name" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Claim Raise Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Amount Claimed" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Sanctioned Amount" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Approval Date" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Claim Status" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="CBS Status" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true" width="8rem">
+                                        <Text text="Rejection Reason" wrapping="true"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{oClaimHistoryModel>Reqid}" wrapping="true"></Text>
+                                            <Text text="{oClaimHistoryModel>Pernr}" wrapping="true"></Text>
+                                            <Text text="{oClaimHistoryModel>Name}" wrapping="true"></Text>
+                                            <!-- <Text text="{oClaimHistoryModel>ClaimDate}"/> -->
+                                            <Text text="{path: 'oClaimHistoryModel>ClaimDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd-MMM-yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                            <Text text="{oClaimHistoryModel>EligibleAmount}" wrapping="true"></Text>
+                                            <Text text="{oClaimHistoryModel>SanctionAmount}" wrapping="true"></Text>
+                                            <Text text="{path: 'oClaimHistoryModel>LastApprovedDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd-MMM-yyyy', strictParsing: true, UTC: true}}" wrapping="true" />
+                                            <Text text="{path: 'oClaimHistoryModel>ClaimStatus', formatter: 'zbwelfarereq.model.formatter.fnStatusDis'}" wrapping="true"></Text>
+                                            <Text text="{path: 'oClaimHistoryModel>CbsStatus', formatter: 'zbwelfarereq.model.formatter.fnStatusDisCBS'}" wrapping="true"></Text>
+                                            <Text text="{oClaimHistoryModel>RejectionReason}" wrapping="true"></Text>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                            </ScrollContainer>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="false"  id="idSubmit" type="Accept" text="Submit" press="onSubmit" class="sapUiSizeCompact" enabled="{DistressLocalMDL>/SubmitEnable}"/>
+                            <Button visible="false" id="idCancel" type="Reject" text="Cancel" press="onCancel" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+                <footer>
+                    <OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+                        <content>
+                            <ToolbarSpacer />
+                            <Button visible="{DistressLocalMDL>/Submit}"  id="idSubmit" type="Accept" text="Submit" press="onSubmit" class="sapUiSizeCompact" enabled="{DistressLocalMDL>/SubmitEnable}"/>
+                            <Button visible="{DistressLocalMDL>/Submit}" id="idCancel" type="Reject" text="Cancel" press="onCancel" class="sapUiSizeCompact"/>
+                        </content>
+                    </OverflowToolbar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+
+</mvc:View>
+           

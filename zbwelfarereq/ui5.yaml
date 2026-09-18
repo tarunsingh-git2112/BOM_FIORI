@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+
+metadata:
+  name: zbwelfarereq
+
+type: application
+
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+
+        backend:
+          - path: /sap/opu/odata/sap/ZPY_GW_STAFF_WELFARE_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWF_GW_REWARD_WARD_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWF_GW_LFC_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZHR_SW_DISTRESS_RELEIF_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWE_GW_CRECHE_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWF_GW_ANN_MEDICAL_WEL_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWF_GW_REQ_EYE_CHECK_UP_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWE_GW_FAREWELL_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZHR_SW_HOSPITAL_EXPENSE_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWE_GW_HOSPITAL_REIMB_ADVANCE_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZSW_GW_RELIEF_IN_DISTRESS_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWE_GW_OTHER_WELF_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+          - path: /sap/opu/odata/sap/ZWF_GW_REQ_WELFARE_ELG_SRV
+            url: http://sapbomdev:8000
+            client: "100"
+            destination: sapbomdev
+
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
