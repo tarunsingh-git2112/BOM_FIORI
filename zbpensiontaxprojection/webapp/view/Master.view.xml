@@ -1,0 +1,10 @@
+<mvc:View controllerName="zbpensiontaxprojection.controller.Master"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="Tax Projection" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="idTaxProj" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/TaxProjBtnType}" width="100%" press="onPressTaxProj" text="Tax Projection"></Button>
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>
