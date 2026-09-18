@@ -1,0 +1,190 @@
+{
+  "_version": "1.17.0",
+  "sap.app": {
+    "id": "zbpenincometax",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.8.3",
+      "toolsId": "55c4618b-a683-496c-aaea-5dd516846848"
+    },
+    "dataSources": {
+      "Form16": {
+        "uri": "/sap/opu/odata/sap/ZPY_GW_FORM16_SRV",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "ValueHelpData": {
+        "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0",
+          "localUri": "localService/metadata.xml"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.71.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zbpenincometax.i18n.i18n"
+        }
+      },
+      "oGlobalModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "settings": {},
+        "preload": false
+      },
+      "ValueHelpData": {
+        "dataSource": "ValueHelpData",
+        "preload": true
+      },
+      "Form16": {
+        "dataSource": "Form16",
+        "preload": true
+      },
+      "80CData": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/80cTableData.json"
+      },
+      "80DData": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/80dTableData.json"
+      },
+      "Accomodation": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Accomodation.json"
+      },
+      "Attachment": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Attachment.json"
+      },
+      "city": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/city.json"
+      },
+      "Lenders": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Lenders.json"
+      },
+      "IntLimit": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/IntLimit.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zbpenincometax.view",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "layout",
+        "clearControlAggregation": false,
+        "bypassed": {
+          "target": "Master"
+        }
+      },
+      "routes": [
+        {
+          "name": "Master",
+          "view": "Master",
+          "pattern": ""
+        },
+        {
+          "pattern": "Form16",
+          "name": "Form16",
+          "target": [
+            "Master",
+            "Form16"
+          ]
+        },
+        {
+          "pattern": "PLEncash",
+          "name": "PLEncash",
+          "target": [
+            "Master",
+            "PLEncash"
+          ]
+        }
+      ],
+      "targets": {
+        "Master": {
+          "viewLevel": 0,
+          "viewId": "Master",
+          "viewName": "Master"
+        },
+        "Form16": {
+          "viewName": "Form16",
+          "viewId": "Form16",
+          "controlAggregation": "midColumnPages"
+        },
+        "PLEncash": {
+          "viewName": "PLEncash",
+          "viewId": "PLEncash",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zbpenincometax.view.View1",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    }
+  }
+}

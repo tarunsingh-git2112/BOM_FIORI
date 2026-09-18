@@ -1,0 +1,10 @@
+{
+    "Type" : [
+       { "Key" : "a",
+         "Text" : "Old Regime"
+       },
+       { "Key" : "b",
+         "Text" : "New Regime"
+       }
+     ]
+  }

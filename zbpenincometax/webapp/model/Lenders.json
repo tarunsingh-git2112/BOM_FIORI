@@ -1,0 +1,14 @@
+{
+    "Lender" : [
+       { "Key" : "(a)",
+         "Text" : "Financial Institution"
+       },
+       { "Key" : "(b)",
+         "Text" : "Employers"
+       },
+       { "Key" : "(c)",
+         "Text" : "Others"
+       }
+     ]
+  }
+  

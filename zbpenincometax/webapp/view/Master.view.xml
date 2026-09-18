@@ -1,0 +1,12 @@
+<mvc:View controllerName="zbpenincometax.controller.Master"
+  xmlns="sap.m"
+  xmlns:semantic="sap.m.semantic"
+  xmlns:mvc="sap.ui.core.mvc">
+  <semantic:MasterPage id="page" title="Pensioner Form 16 Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+    <semantic:content>
+      <Button id="btnfm16"  width="100%" press="onPressForm16" text="{i18n>tForm16}"></Button>
+      <Button id="btnplencash"  visible="{oGlobalModel>/visible}" width="100%" press="onPressPLEncash" text="{i18n>tPLEncash}"></Button>
+   
+    </semantic:content>
+  </semantic:MasterPage>
+</mvc:View>

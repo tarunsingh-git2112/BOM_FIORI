@@ -1,0 +1,122 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:layout="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form">
+<Dialog id="SchDia" title="" contentWidth="100%" stretch="true"
+			contentHeight="100%">
+			<content>
+
+				<Toolbar id="diaToolBar">
+					<ToolbarSpacer></ToolbarSpacer>
+                      
+								<Button id="bAddd_pLIC" icon="sap-icon://add"
+									press="onLic_AddRow" />
+							
+							
+				</Toolbar>
+				<Panel height="100%"  id="SchScroll">
+					<content>
+                    <ScrollContainer id="scRowNo1" width="100%"
+			visible="true" horizontal="true" vertical="true">
+          
+
+			<Table id="tlic" class="sapUiSizeCompact"
+				items="{TaxHeader>/Zlic/results}">
+				<columns>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" visible="false" popinDisplay="Inline">
+						<Text text="S.No" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment Type" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment Date" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Investment No" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline" >
+						<ObjectIdentifier title="Investment holder name" />
+					</Column>
+                    <Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Relationship" />
+					</Column>
+					<Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Premium Amt." />
+					</Column>
+                    <Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						<ObjectIdentifier title="Actual Premium Amt." />
+					</Column> 
+                     <!-- <Column minScreenWidth="Phone" demandPopin="true">
+                        <ObjectIdentifier title="Attachment" />
+                        
+                          </Column> -->
+                     <Column hAlign="Center" minScreenWidth="Tablet"
+						demandPopin="true" popinDisplay="Inline">
+						
+					</Column>
+                  
+				</columns>
+				<items>
+					<ColumnListItem>
+						<cells>
+							<Input id="iT1R1c1" value="{TaxHeader>SrNo}" enabled="false" visible="false"
+								textAlign="Right" />
+							<Input id="iT1R1c2" value="{TaxHeader>Invtype}" liveChange="fnCheckFieldValue"
+								textAlign="Right"						                                                                                                                             
+                            enabled="true" />
+							<DatePicker id="dT1R1c3"  change="fnCheckFieldValue"
+                            dateValue="{path: 'TaxHeader>Invdate',  formatOptions: {strictParsing: true , UTC: true}}"
+                             valueFormat="dd/MM/yyyy" displayFormat="dd/MM/yyyy"  editable="true"  /> 
+							<Input id="iT1R1c4" liveChange="fnCheckFieldValue"
+								enabled="true" textAlign="Right"
+
+								value="{path :'TaxHeader>Invno' , type : 'sap.ui.model.type.number'}"/>
+							<Input id="iT1R1c5" liveChange="fnCheckFieldValue"
+
+								value="{path : 'TaxHeader>Invholdname'}"
+								maxLength="19" enabled="true" textAlign="Right" />
+                            <Input id="iT1R1c6" liveChange="fnCheckFieldValue"
+								textAlign="Right"
+								value="{path :'TaxHeader>Relationship'}"
+								enabled="true" />
+							<Input id="iT1R1c7" liveChange="onDetailCalculation"
+								enabled="true" textAlign="Right"
+								value="{path :'TaxHeader>Pramt' , type : 'sap.ui.model.type.Float',                                                                                                                             
+                                formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}" />
+							<Input id="iT1R1c8" liveChange="onDetailCalculation"
+								value="{path : 'TaxHeader>Actpramt' , type : 'sap.ui.model.type.Float',                                                                                                                             
+                                formatOptions: { showMeasure: false,   maxFractionDigits: 2,minFractionDigits: 2 }}"
+								maxLength="19" enabled="true" textAlign="Right" />
+                                 <!-- <Button icon="sap-icon://attachment" id="lt1R1c9" press="fnAttachmentDia" enabled="true"/> -->
+                            <HBox width="100%" class="boxCol">
+									<Button id="bDele_pLIC" icon="sap-icon://sys-cancel"
+									press="onLic_DelRow" />
+							</HBox>
+						</cells>
+					</ColumnListItem>
+
+				</items>
+			</Table>
+
+		</ScrollContainer>
+					</content>
+				</Panel>
+			</content>
+			<buttons>
+				
+				<Button id="dia_Save" text="Save and Close"
+					press="onSave"  />
+				<Button id="dia_close" text="Cancel and Close"
+					press="closeSchDia"  />			
+			</buttons>
+		</Dialog>
+  </core:FragmentDefinition>

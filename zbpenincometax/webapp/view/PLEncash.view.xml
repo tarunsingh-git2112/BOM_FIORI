@@ -1,0 +1,109 @@
+<mvc:View controllerName="zbpenincometax.controller.PLEncash"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:semantic="sap.f.semantic">
+    <!-- <Shell id="shell"> -->
+    <App id="app">
+        <pages>
+            <Page id="page" title="PL Encashment">
+                <headerContent>
+                    <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" id="idFull" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" id="idExitFull" enabled="{= ${device>/system/phone} ? false : true }"/>
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+                </headerContent>
+                <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {oPLEncashMDL>/Name}" wrapping="true"/>
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {oPLEncashMDL>/Name}" class="color" wrapping="true"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {oPLEncashMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {oPLEncashMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox >
+                                    <HBox >
+                                        <Text text="Designation: {oPLEncashMDL>/Cadredesignation}" />
+                                    </HBox>
+                                    <HBox >
+                                        <Text text="Branch: {oPLEncashMDL>/Zbranchtext}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox >
+
+                                    <HBox >
+                                        <Text text="Zone: {oPLEncashMDL>/Zzonetext}" />
+                                    </HBox>
+                                    <HBox >
+                                        <Text text="Account No: {oPLEncashMDL>/Accountno}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idSub1">
+                                    <f:SimpleForm editable="true" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2" adjustLabelSpan="true" singleContainerFullSize="true" class="sapUiSizeCozy">
+                                        <f:content>
+                                            <Label text="FY Year" required="true"></Label>
+                                            <Select id="idSelectFYYear" width="50%" forceSelection="false" autoAdjustWidth="false" change="onChangeYear" selectedKey="{oPLEncashMDL>/Year}">
+                                                <!-- <core:Item key="" text="" /> -->
+                                                <core:Item key="{oPLEncashMDL>/yr}" text="{oPLEncashMDL>/yr}-{= ${oPLEncashMDL>/yr} + 1}" />
+                                                <core:Item key="{= ${oPLEncashMDL>/yr} - 1}" text="{= ${oPLEncashMDL>/yr} - 1}-{oPLEncashMDL>/yr}" />
+                                            </Select>
+                                            <Label text="Select Part" required="true"></Label>
+                                            <Select id="idSelectPart" width="50%" forceSelection="false" autoAdjustWidth="false" change="onChangeYear" selectedKey="{oPLEncashMDL>/Type}">
+                                                <!-- <core:Item key="" text="" /> -->
+                                                <core:Item key="A" text="PART A" />
+                                                <core:Item key="B" text="PART B" />
+                                            </Select>
+                                        </f:content>
+                                    </f:SimpleForm>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentRight>
+                            <Button id="idPreview" text="{i18n>Preview}" type="Emphasized" press="onPressPreview" />
+                            <Button id="idDownload" text="{i18n>Download}" type="Emphasized" press="onPressDownload" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+    <!-- </Shell> -->
+</mvc:View>

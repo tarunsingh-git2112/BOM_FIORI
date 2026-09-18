@@ -1,0 +1,45 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:l="sap.ui.layout"
+  xmlns:f="sap.ui.layout.form">
+  <Dialog id="dAtt" title="Upload Attachment">
+  <content>
+					<f:Form id="oFrmVersion">
+						<f:layout>
+							<f:ResponsiveGridLayout columnsL="1"
+								columnsM="1" >
+							</f:ResponsiveGridLayout>
+						</f:layout>
+						<f:FormContainer>
+
+							<f:FormElement>
+                            <Text id="attText1" text="Files allowed:PDF,Jpeg" wrapping="true">
+									
+								</Text>
+                                
+   <UploadCollection id="fAttColHdr"
+									items="" change="fChangeUpload"
+									uploadComplete="fCompUpload" fileDeleted="aDele"
+									typeMissmatch="fTypMissmatch" fileSizeExceed="fSizeExceed"
+									maximumFileSize="1" multiple="false" showSeparators="All"
+									mode="SingleSelectMaster"
+									fileType="[Doc,Docx,Jpg ,Pdf,Jpeg,doc,docx,jpg,pdf,jpeg,DOC,DOCX,JPG,PDF,JPEG,Xls,Xlsx,xls,xlsx,XLSX,XLS]">
+									<UploadCollectionItem id="aItemHdr"
+										 documentId="{documentId}"
+										fileName="{fileName}" mimeType="{mimeType}"
+										enableEdit="{enableEdit}"
+										enableDelete="{enableDelete}" visibleEdit="{visibleEdit}"
+										visibleDelete="{visibleDelete}" url="{url}">
+									</UploadCollectionItem>
+								</UploadCollection>
+
+				</f:FormElement>
+<f:FormElement>
+<Button text="Close" press="onCloseAttach"/>
+</f:FormElement>
+						</f:FormContainer>
+					</f:Form>
+
+				</content>
+  </Dialog>
+</core:FragmentDefinition>

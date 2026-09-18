@@ -1,0 +1,35 @@
+{
+    "Acc" : [
+       { "Key" : "1",
+         "Text" : "Rented Accom."
+       },
+       { "Key" : "2",
+         "Text" : "Bank quarter"
+       },
+       { "Key" : "3",
+         "Text" : "Company Owned(old)"
+       },
+       { "Key" : "4",
+        "Text" : "Own accom."
+      },
+       { "Key" : "5",
+         "Text" : "Company leased"
+       },
+       { "Key" : "6",
+         "Text" : "Company owned"
+       },
+       { "Key" : "7",
+         "Text" : "Perkeble Hotel Accom"
+       },
+       { "Key" : "8",
+         "Text" : "Non Perkeble Hotel accom"
+       },
+       { "Key" : "9",
+         "Text" : "Company owened (Fy 2007)"
+       },
+       { "Key" : "A",
+        "Text" : "HRA Flat Rate"
+      }
+     ]
+  }
+  
