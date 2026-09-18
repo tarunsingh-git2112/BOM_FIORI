@@ -1,0 +1,134 @@
+<mvc:View controllerName="ztbresignappr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form">
+    
+    <App id="app">
+        <pages>
+            <Page id="page" title="{i18n>title}" showHeader="false">
+                <!-- <content /> -->
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                           
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {VRSApprLocalMDL>/Ename}"/>
+                                  
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {VRSApprLocalMDL>/Ename}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {VRSApprLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {VRSApprLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                               
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                       
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {VRSApprLocalMDL>/CadreAbbreviation} ({VRSApprLocalMDL>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {VRSApprLocalMDL>/ZzoneText} ({VRSApprLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {VRSApprLocalMDL>/ZbranchText} ({VRSApprLocalMDL>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <!-- <FlexBox justifyContent="Start">
+                                <ObjectStatus text="Position: {VRSApprLocalMDL>/Position}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox> -->
+                        
+                    </uxap:headerContent>
+                    <uxap:sections>                    
+
+                        <uxap:ObjectPageSection id="ObjectPageSection" titleUppercase="false" title="Pending Request" showTitle="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Pending Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Table id="idApprTable" inset="false" itemPress="onApprLisItempress" items="{oApprlistModel>/}" growing="true" sticky="ColumnHeaders">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Pending List ({VRSApprLocalMDL>/PendingListCount})" level="H2"/>
+                                                            <ToolbarSpacer/>
+                                                            <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField>
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+
+                                                <columns>
+                                                    <Column demandPopin="true" minScreenWidth="Small" width="14em">
+                                                        <Text text = "Request ID"></Text>
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text = "Employee ID"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Tablet">
+                                                        <Text text = "Name"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Tablet">
+                                                        <Text text = "Application Type"></Text>
+                                                    </Column>
+                                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                                        <Text text = "Resignation Date"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Desktop">
+                                                        <Text text = "Relieving Date"></Text>
+                                                    </Column>
+                                                    <Column demandPopin="true" minScreenWidth="Tablet">
+                                                        <Text text = "Reason for Resignation"></Text>
+                                                    </Column>
+                                                </columns>
+                                                
+                                                <items>
+                                                    <ColumnListItem type="Navigation" press="onPress">
+                                                        <cells>
+                                                            <Text text="{oApprlistModel>Reqid}"></Text>
+                                                            <Text text="{oApprlistModel>Pernr}"></Text>
+                                                            <Text text="{oApprlistModel>Ename}"></Text>
+                                                            <Text text="{oApprlistModel>Appty}"></Text>
+                                                            <Text text="{path: 'oApprlistModel>Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"></Text>
+                                                            <Text text="{path: 'oApprlistModel>Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"></Text>
+                                                            <!-- <Text text="{oApprlistModel>Trldt}"></Text> -->
+                                                            <Text text="{oApprlistModel>Regrs}"></Text>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <!-- <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer> -->
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
