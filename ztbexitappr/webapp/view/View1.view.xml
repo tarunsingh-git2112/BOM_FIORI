@@ -1,0 +1,381 @@
+<mvc:View controllerName="ztbexitappr.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" 
+                showHeader="true" 
+                title="Exit Requester Application" 
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+                busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="0"
+                showNavButton="true"
+                navButtonPress="onPressBack"
+            >
+                <uxap:ObjectPageLayout id="ObjectPageLayout" 
+                    showTitleInHeaderContent="true" 
+                    alwaysShowContentHeader="false" 
+                    useIconTabBar="true"     
+                    preserveHeaderStateOnScroll="false" 
+                    headerContentPinnable="true" 
+                    isChildPage="true" 
+                    enableLazyLoading="false"
+                    navigate="onChangeSection"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" 
+                                    wrap="Wrap" 
+                                    fitContainer="true"  
+                                    alignItems="Center"
+                                >
+                                    <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" 
+                                    wrap="Wrap" 
+                                    fitContainer="true" 
+                                    alignItems="Center"
+                                >
+                                    <FlexBox id="FlexBox3" 
+                                        wrap="NoWrap" 
+                                        fitContainer="true" 
+                                        alignItems="Center" 
+                                        class="sapUiTinyMarginEnd"
+                                    >
+                                        <Title id="TitleName2" text="Name: {HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF1" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF2" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox4" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" 
+                                text="Cadre: {HeaderMDL>/CadreText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus2" 
+                                text="Department/Branch: {HeaderMDL>/BranchText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox5" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus3" 
+                                text="Region: {HeaderMDL>/Region}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus4" 
+                                text="Zone: {HeaderMDL>/ZoneText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox6" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus5" 
+                                text="Date of Birth: {path: 'HeaderMDL>/Dob', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus6" 
+                                text="Gender: {HeaderMDL>/Gender}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox7" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus7" 
+                                text="Mobile Number: {HeaderMDL>/Mob}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus8" 
+                                text="PAN Number: {HeaderMDL>/Pan}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" 
+                            title="Bank Exit Details" 
+                            titleUppercase="false"
+                            >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" 
+                                    title="Bank Exit Details" 
+                                    titleUppercase="false"
+                                >
+                                    <VBox>
+                                        <Panel>
+                                            <f:SimpleForm
+                                                id="SimpleForm"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="3"
+                                                labelSpanM="3"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="true"
+                                                emptySpanXL="0"
+                                                emptySpanL="4"
+                                                emptySpanM="0"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="true"
+                                                busy="{ViewModel>/busyExitDetails}"
+                                                busyIndicatorDelay="0"
+                                            >
+                                                <f:content>
+                                                    <Label text="Bank Joining Date" />
+                                                    <Input value="{path: 'ExitDetailsMDL>/JoiningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" editable="false"/>                
+                                                    <Label text="Exit Type" />
+                                                    <Input value="{ExitDetailsMDL>/ReqtyText}" editable="false"/>                
+                                                    <Label text="Date of Proposed Exit"/>
+                                                    <Input value="{path: 'ExitDetailsMDL>/PropDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        editable="false" 
+                                                        visible="{ViewModel>/DateOfProposedExitVisible}"
+                                                    />
+                                                    <Label text="Date of Actual Exit"/>
+                                                    <DatePicker value="{path: 'ExitDetailsMDL>/ExitDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        editable="{ViewModel>/DateOfActualExitEditable}" 
+                                                        visible="{ViewModel>/DateOfActualExitVisible}"
+                                                        change="onChangeActualExitDate"
+                                                    />
+                                                    <Label text="Date of Death" />
+                                                    <DatePicker value="{path: 'ExitDetailsMDL>/ExitDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                                        visible="{ViewModel>/DeceasedDateVisible}"
+                                                        editable="false" 
+                                                    />
+                                                    <Label text="Total Service"/>
+                                                    <Input value="{ExitDetailsMDL>/TotalServiceY} Years, {ExitDetailsMDL>/TotalServiceM} Months and {ExitDetailsMDL>/TotalServiceD} Days" editable="false"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+                                        </Panel>
+                                        <Panel>
+                                            <t:Table
+                                                id="idAdvancesDetails"
+                                                rows="{ExitDetailsMDL>/ExitNocSet/results/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                selectionMode="None"
+                                                visibleRowCount="{ViewModel>/AdvancesTableLength}"
+                                                visibleRowCountMode="Fixed"
+                                                busy="{ViewModel>/busyExitDetails}"
+                                                busyIndicatorDelay="0"
+                                                enableBusyIndicator="{ViewModel>/busyExitDetails}"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Advance Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="8rem" autoResizable="true">
+                                                        <Label text="Advance Type" />
+                                                        <t:template>
+                                                            <Text text="{ExitDetailsMDL>ReqType}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Liabilites" />
+                                                        <t:template>
+                                                            <Text text="{ExitDetailsMDL>Type}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true">
+                                                        <Label text="Amount/Installment Due" />
+                                                        <t:template>
+                                                            <Text text="{ExitDetailsMDL>Amount}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="17rem" autoResizable="true">
+                                                        <Label text="Requester Status" />
+                                                        <t:template>
+                                                            <Text text="{ExitDetailsMDL>ReqStatusText}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="17rem" autoResizable="true">
+                                                        <Label text="Approver Status" />
+                                                        <t:template>
+                                                            <Input value="{ExitDetailsMDL>AppSatatusText}" 
+                                                            editable="{ViewModel>/TableEditable}"
+                                                            showValueHelp="true" 
+                                                            valueHelpOnly="true" 
+                                                            valueHelpRequest="onPressValueHelp" 
+                                                        />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Requester Comment" />
+                                                        <t:template>
+                                                            <TextArea value="{ExitDetailsMDL>Reqcomm}" editable="false" growing="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Approver Comment" />
+                                                        <t:template>
+                                                            <TextArea value="{ExitDetailsMDL>Appcomm}" growing="true" maxLength="100" editable="{ViewModel>/TableEditable}"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+                                        <Panel visible="{ViewModel>/AddAdvancesTable}">
+                                            <t:Table
+                                                id="idAdvancesAddDetails"
+                                                rows="{AdvancesAddMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                selectionBehavior="Row"
+                                                selectionMode="Single"
+                                                visibleRowCount="{ViewModel>/AdvancesAddTableLength}"
+                                                visibleRowCountMode="Fixed"
+                                                busy="{ViewModel>/busyExitDetails}"
+                                                busyIndicatorDelay="0"
+                                                enableBusyIndicator="{ViewModel>/busyExitDetails}"
+                                            >
+                                                <t:extension>
+                                                    <Title text="All Other Advances/Liabilites" />
+                                                    <ToolbarSpacer />
+                                                    <ToolbarSpacer />
+                                                    <FlexBox justifyContent="End">
+                                                        <Button id="idBtnAdd" type="Accept" text="Add" icon="sap-icon://add" press="onPressAddTable" class="sapUiSizeCompact" visible="{oGlobalModel>/Editable}" />
+                                                        <Button id="idBtnDelete" type="Reject" text="Delete" icon="sap-icon://delete" press="onPressDeleteTable" class="sapUiContentPadding" visible="{oGlobalModel>/Editable}" />
+                                                    </FlexBox>
+                                                    <OverflowToolbar/>
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Particulars" />
+                                                        <t:template>
+                                                            <Input value="{AdvancesAddMDL>ReqType}" maxLength="30" type="Text"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Description" />
+                                                        <t:template>
+                                                            <Input value="{AdvancesAddMDL>Type}" maxLength="30" type="Text"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Amount/Installment Due" />
+                                                        <t:template>
+                                                            <Input value="{AdvancesAddMDL>Amount}" change="onChangeAmount" maxLength="15"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Approver Status" />
+                                                        <t:template>
+                                                            <Select selectedKey="{AdvancesAddMDL>AppSatatus}">
+                                                                <core:Item key="" text="" />
+                                                                <core:Item key="X" text="Cleared" />
+                                                                <core:Item key="Y" text="Not Cleared"/>
+                                                            </Select>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true">
+                                                        <Label text="Approver Comments" />
+                                                        <t:template>
+                                                            <TextArea value="{AdvancesAddMDL>Appcomm}" growing="true" maxLength="100"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                            </t:Table>
+                                        </Panel>
+                                        <Panel>
+                                         <UploadCollection
+                                                id="UploadCollection"
+                                                busy="{ViewModel>/busyExitDetails}"
+                                                busyIndicatorDelay="0"
+                                                fileType="pdf,jpeg,jpg,png"
+                                                instantUpload="false"
+                                                maximumFileSize="10"
+                                                maximumFilenameLength="50"
+                                                multiple="false"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                numberOfAttachmentsText="Supporting Documents ({ViewModel>/AttachmentLength})"
+                                                sameFilenameAllowed="false"
+                                                uploadButtonInvisible="true"
+                                                uploadEnabled="false"
+                                                items="{ExitDetailsMDL>/AttachmentSet/results/}"
+                                            >
+                                                <items>
+                                                    <UploadCollectionItem 
+                                                        id="UploadCollectionItem"
+                                                        documentId="UploadCollection" 
+                                                        press="onAttachmentItemOpen" 
+                                                        fileName="{ExitDetailsMDL>FileName}" 
+                                                        enableEdit="false" 
+                                                        enableDelete="false" 
+                                                        visibleDelete="false" 
+                                                        visibleEdit="false" 
+                                                        />
+                                                </items>
+                                            </UploadCollection>
+                                        </Panel>
+                                         <Panel>
+                                            <Title text="Requester's Declarations:"/>
+                                            <Label/>
+                                            <VBox >
+                                            <CheckBox text="1. I hereby declare that the above information is correct and if any discrepancy found in any stage, appropriate action may be initiated." selected="{ExitDetailsMDL>/Declaration1}" editable="false"/>
+                                            <CheckBox text="2. I hereby confirm that, I do not have any liabilities towards bank other than declared." selected="{ExitDetailsMDL>/Declaration1}" editable="false"/>
+                                            <CheckBox text="3. I hereby declare that all the leaves have been applied in the system and attendance have been updated till last working day." selected="{ExitDetailsMDL>/Declaration1}" editable="false"/>
+                                            <CheckBox text="4. I have pending Officiating / Temporary Salary Allowance to Claim" selected="{ExitDetailsMDL>/Declaration3}" editable="false"/>
+
+                                            </VBox>
+                                        </Panel>
+                                        <Panel>
+                                            <Title text="Approver's Declaration:"/>
+                                            <Label/>
+                                            <VBox >
+                                            <CheckBox text="1. I hereby declared that above information of PF No. {HeaderMDL>/Pernr} Employee Name {HeaderMDL>/Name} is verified and found correct and all leaves and attendance have been approved till date" selected="{ExitDetailsMDL>/Declaration2}" editable="{ViewModel>/DeclarationEditable}"/>
+                                            </VBox>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar design="Auto">
+                        <contentRight>
+                            <Button type="Accept" 
+                                text="Apporve" 
+                                press="onPressApprove" 
+                                visible="{ViewModel>/BtnVisible}" 
+                                class="sapUiSizeCompact" 
+                            />
+                            <Button type="Reject" 
+                                text="Reject" 
+                                press="onPressReject" 
+                                visible="{ViewModel>/BtnVisible}" 
+                                class="sapUiSizeCompact" 
+                            />
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

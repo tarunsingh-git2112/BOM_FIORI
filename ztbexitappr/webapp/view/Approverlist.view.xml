@@ -1,0 +1,190 @@
+<mvc:View controllerName="ztbexitappr.controller.Approverlist"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:t="sap.ui.table"
+>
+<App id="app">
+        <pages>
+            <Page id="page" 
+                title="Exit Approver Application" 
+                showHeader="true"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+                busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="0"
+            >
+                <uxap:ObjectPageLayout id="ObjectPageLayout" 
+                    showTitleInHeaderContent="true" 
+                    alwaysShowContentHeader="false" 
+                    useIconTabBar="true" 
+                    preserveHeaderStateOnScroll="false" 
+                    headerContentPinnable="true" 
+                    isChildPage="true" 
+                    enableLazyLoading="false" 
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" 
+                                    wrap="Wrap" 
+                                    fitContainer="true"  
+                                    alignItems="Center"
+                                >
+                                    <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" 
+                                    wrap="Wrap" 
+                                    fitContainer="true" 
+                                    alignItems="Center"
+                                >
+                                    <FlexBox id="FlexBox3" 
+                                        wrap="NoWrap" 
+                                        fitContainer="true" 
+                                        alignItems="Center" 
+                                        class="sapUiTinyMarginEnd"
+                                    >
+                                        <Title id="TitleName2" text="Name: {HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF1" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF2" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox4" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" 
+                                text="Cadre: {HeaderMDL>/CadreText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus2" 
+                                text="Department/Branch: {HeaderMDL>/BranchText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                    </uxap:headerContent>
+
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection1" 
+                            titleUppercase="false" 
+                            title="Exit Requests"
+                        >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" 
+                                    title="Exit Requests" 
+                                    titleUppercase="false"
+                                >
+                                    <VBox>
+                                        <Panel>
+                                            <t:Table 
+                                                id="idExitRequests" 
+                                                rows="{ApproverListMDL>/}" 
+                                                class="sapUiSizeCompact" 
+                                                enableSelectAll="false" 
+                                                visibleRowCountMode="Auto"
+                                                alternateRowColors="false"
+                                                selectionMode="None"
+                                                editable="false"
+                                                enableCellFilter="true"
+                                                selectionBehavior="RowOnly"
+                                                minAutoRowCount="10"
+                                                rowActionCount="1"
+                                                busy="{ViewModel>/busyApproverList}"
+                                                enableBusyIndicator="{ViewModel>/busyApproverList}"
+                                                busyIndicatorDelay="0"
+                                            >
+                                                <t:columns>
+                                                    <t:Column width="15rem" autoResizable="true" sortProperty="ReqId" filterProperty="ReqId" >
+                                                        <Label text="Request ID" />
+                                                        <t:template>
+                                                            <Text text="{ApproverListMDL>ReqId}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="Pernr" filterProperty="Pernr">
+                                                        <Label text="Employee ID" />
+                                                        <t:template>
+                                                            <Text text="{path: 'ApproverListMDL>Pernr', formatter:'ztbexitappr.model.formatter.trimPernr'}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="15rem" autoResizable="true" sortProperty="Name" filterProperty="Name">
+                                                        <Label text="Employee Name" />
+                                                        <t:template>
+                                                            <Text text="{ApproverListMDL>Name}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="ExitReqDate" filterProperty="ExitReqDate">
+                                                        <Label text="Request Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'ApproverListMDL>ExitReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="ExitDate" filterProperty="ExitDate">
+                                                        <Label text="Date of Actual Exit" />
+                                                        <t:template>
+                                                            <Text text="{path: 'ApproverListMDL>ExitDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="Rqsts" filterProperty="Rqsts">
+                                                        <Label text="Request Status" />
+                                                        <t:template>
+                                                            <Text text="{path: 'ApproverListMDL>Rqsts', formatter:'ztbexitappr.model.formatter.status'}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="AppProcDate" filterProperty="AppProcDate">
+                                                        <Label text="Approval Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'ApproverListMDL>AppProcDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true"> 
+                                                        <Label text="Relieving Letter" />
+                                                        <t:template>
+                                                            <Button text="Open" type="Default" press="onPressRelieving"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                     <t:Column width="10rem" autoResizable="true"> 
+                                                        <Label text="Experience Letter" />
+                                                        <t:template>
+                                                            <Button text="Open" type="Default" press="onPressExperience"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                                <t:rowActionTemplate >
+                                                    <t:RowAction >
+                                                        <t:items >
+                                                            <t:RowActionItem 
+                                                                type="Navigation"
+                                                                text= 'Details'
+                                                                icon= 'sap-icon://slim-arrow-right'
+                                                                press= 'onPressNext'
+                                                            >
+                                                            </t:RowActionItem>
+                                                        </t:items>
+                                                    </t:RowAction>
+                                                </t:rowActionTemplate>
+                                            </t:Table>
+                                            <!-- <Button text="next" press="onPressNext1"></Button> -->
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App> 
+</mvc:View>
