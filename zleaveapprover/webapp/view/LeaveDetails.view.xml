@@ -1,0 +1,330 @@
+<mvc:View
+    xmlns:uxap="sap.uxap"
+    controllerName="zleaveapprover.controller.LeaveDetails"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    displayBlock="true"
+    xmlns="sap.m">
+
+    <Shell id="shellDetail">
+        <App>
+            <pages>
+                <Page title="{i18n>LevaeDeatilsView}"
+                      showNavButton="true"
+                      navButtonPress="onPressNavbutton">
+
+                    <uxap:ObjectPageLayout upperCaseAnchorBar="false">
+                        <!-- ===== Header Title ===== -->
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+
+                                <uxap:actions>
+                                    <FlexBox>
+                                        <Button text="Note-Form"
+                                                visible="{leaveDetailsLocalMDL>/NoteBtnVisible}"
+                                                type="Emphasized"
+                                                icon="sap-icon://download"
+                                                press="handleNoteFormPress"
+                                                class="sapUiSizeCompact"/>
+                                        <Button text="Sanction-Form"
+                                                visible="{leaveDetailsLocalMDL>/SanctionBtnVisible}"
+                                                type="Emphasized"
+                                                icon="sap-icon://download"
+                                                press="handleSanctionFormPress"
+                                                class="sapUiSizeCompact"/>
+                                    </FlexBox>
+                                </uxap:actions>
+
+                                <uxap:expandedHeading>
+                                    <Title id="idEmptext"
+                                           text="{i18n>EmployeeNameDetails}"
+                                           class="sapMTextBold"
+                                           wrapping="true"/>
+                                </uxap:expandedHeading>
+
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text="{i18n>EmployeeIddetails}"/>
+                                        <Text id="idempId"/>
+                                    </HBox>
+                                </uxap:expandedContent>
+
+                                <uxap:snappedContent>
+                                    <Text text="{i18n>EmployeeNameDetails}" class="sapMTextBold"/>
+                                    <Text id="idEmpApptextsnapped" class="sapMTextBold"/>
+                                </uxap:snappedContent>
+
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+
+                        <!-- ===== Header Content ===== -->
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" alignItems="Center">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}"/>
+                                        <Text id="idDesignation"/>
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}"/>
+                                        <Text id="idBankBranchCode"/>
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <!-- ===== Sections ===== -->
+                        <uxap:sections>
+
+                            <!-- Leave Details (SimpleForm) -->
+                            <uxap:ObjectPageSection title="{i18n>LeaveDetails}">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+
+                                            <f:SimpleForm
+                                                id="CreateRequestForm"
+                                                editable="false"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="3"
+                                                labelSpanL="3"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="2"
+                                                columnsL="2"
+                                                columnsM="2"
+                                                singleContainerFullSize="false">
+
+                                                <f:content>
+                                                    <!-- Requester Details -->
+                                                    <core:Title text="Requester Details"/>
+
+                                                    <Label text="{i18n>Name}" design="Bold"/>
+                                                    <Text id="idNamedetailse" width="10rem"/>
+
+                                                    <Label text="{i18n>PFNumber}" design="Bold"/>
+                                                    <Text id="idempdetails"/>
+
+                                                    <Label text="{i18n>Cadre}" design="Bold"/>
+                                                    <Text id="idCadre"/>
+
+                                                    <Label text="{i18n>MobileNo}" design="Bold"/>
+                                                    <Text id="idMobNo"/>
+
+                                                    <Label text="{i18n>Email}" design="Bold"/>
+                                                    <Text id="idEmail"/>
+
+                                                    <Label text="{i18n>Address}" design="Bold"/>
+                                                    <Text id="idAddress"/>
+
+                                                    <Label text="{i18n>BankJoining}" design="Bold"/>
+                                                    <Text id="idBankJoining"/>
+
+                                                    <Label text="{i18n>YearOfService}" design="Bold"/>
+                                                    <Text id="idYearOfService"/>
+
+                                                    <!-- Leave Details -->
+                                                    <core:Title text="Leave Details"/>
+
+                                                    <Label text="{i18n>Leavetypeselection}" design="Bold"/>
+                                                    <Text id="idLeavetype"/>
+
+                                                    <Label text="{i18n>Leavesubtype}" design="Bold"/>
+                                                    <Text id="idLeavesubtype"/>
+
+                                                    <Label text="{i18n>AdoptionDate}" design="Bold"/>
+                                                    <Text id="idAdoptionDate"/>
+
+                                                    <Label text="{i18n>LeaveDays}" design="Bold"/>
+                                                    <Text id="idLeaveDays" visible="false"/>
+
+                                                    <Label text="{i18n>LeaveStartDatedetail}" design="Bold"/>
+                                                    <Text id="idLeavestartdate" visible="false"/>
+
+                                                    <Label text="{i18n>LeaveStartDatedetail}" design="Bold"/>
+                                                    <DatePicker
+                                                        id="idLeavestart"
+                                                        visible="false"
+                                                        editable="false"
+                                                        change="onchangeStartDate"
+                                                        valueFormat="dd.MM.yyyy"
+                                                        displayFormat="dd.MM.yyyy"/>
+
+                                                    <Label text="{i18n>LeaveEndDatedetail}" design="Bold"/>
+                                                    <Text id="idleaveEnddate" visible="false"/>
+
+                                                    <Label text="{i18n>LeaveEndDatedetail}" design="Bold"/>
+                                                    <DatePicker
+                                                        id="idLeaveEnd"
+                                                        visible="false"
+                                                        editable="false"
+                                                        change="onChangeEndDate"
+                                                        valueFormat="dd.MM.yyyy"
+                                                        displayFormat="dd.MM.yyyy"
+                                                        minDate="{DateModel>/minDate}"
+                                                        maxDate="{DateModel>/maxDate}"/>
+
+                                                    <Text id="idCasualLeaveDate4" visible="false"/>
+
+                                                    <Label text="{i18n>typeofvisit}" design="Bold"/>
+                                                    <Text id="idtypeofvisit" class="sapUiTinyMarginEnd"/>
+
+                                                    <Label text="{i18n>Numberofdays}" design="Bold"/>
+                                                    <Text id="idNoOfDays"/>
+
+                                                    <Label text="{i18n>LeavePurpose}" design="Bold"/>
+                                                    <Text id="idPurpose"/>
+
+                                                    <Label text="Officiating Officer" design="Bold"/>
+                                                    <Text id="idOffOfficer"/>
+
+                                                    <Label text="Officiating Officer Name" design="Bold"/>
+                                                    <Text id="idOffOfficerNam"/>
+
+                                                    <Label text="{i18n>ExpectedDateofDelivery}" design="Bold"/>
+                                                    <Text id="idDelivery"/>
+
+                                                    <Label text="{i18n>LeavingHQOn}" design="Bold"/>
+                                                    <Text id="idLeavingHQOn"/>
+
+                                                    <Label text="{i18n>ResumingDutyOn}" design="Bold"/>
+                                                    <Text id="idResumingDutyOn"/>
+
+                                                    <Label text="{i18n>Comments}" design="Bold"/>
+                                                    <Text id="iddesc" class="colorCode"/>
+
+                                                    <Label text="{i18n>Approver1}" design="Bold"/>
+                                                    <Text id="idappr1"/>
+
+                                                    <Label text="{i18n>Approver1Comments}" design="Bold"/>
+                                                    <Text id="idappr1_comments"/>
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                            <!-- Attachments -->
+                            <uxap:ObjectPageSection titleUppercase="false" title="{i18n>Attachments}">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection id="idAttachments">
+                                        <uxap:blocks>
+                                            <Panel>
+                                                <Table id="idAttachTable" inset="true" items="{AttachModel>/}">
+                                                    <columns>
+                                                        <Column demandPopin="true">
+                                                            <Text text="{i18n>FileName}"/>
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem type="Inactive">
+                                                            <cells>
+                                                                <Link text="{AttachModel>FileName}" press="handleLinkPress"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </Panel>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                            <!-- Leave Balance -->
+                            <uxap:ObjectPageSection titleUppercase="false" title="Leave Balance">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection id="idLeaveBalance">
+                                        <uxap:blocks>
+                                            <Panel>
+                                                <Table id="idEntitlementsTable"
+                                                       inset="false"
+                                                       growing="true"
+                                                       growingThreshold="10"
+                                                       items="{EntitlementTableMDL>/}"
+                                                       class="sapUiSizeCompact">
+
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <Title text="Entitlements ({ReqOverviewTLocalMDL>/EntitlementTCount})" level="H2"/>
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Leave Type"/>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Validity"/>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Entitlement"/>
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Planned"/>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Used"/>
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" width="10rem">
+                                                            <Text text="Available"/>
+                                                        </Column>
+                                                    </columns>
+
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{path: 'EntitlementTableMDL>LeaveText', formatter: 'leaverequest.model.formatter.typeFontChange'}" width="10rem"/>
+                                                                <Text text="{EntitlementTableMDL>StartDate} - {EntitlementTableMDL>EndDate}" width="10rem"/>
+                                                                <Text text="{EntitlementTableMDL>Entitled}" width="10rem"/>
+                                                                <Text text="{EntitlementTableMDL>Planned}" width="10rem"/>
+                                                                <Text text="{EntitlementTableMDL>Used}" width="10rem"/>
+                                                                <Text text="{path: 'EntitlementTableMDL>Available', formatter: 'leaverequest.model.formatter.typeFontChangeEntitled'}" width="10rem"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+
+                                                </Table>
+                                            </Panel>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                        </uxap:sections>
+                    </uxap:ObjectPageLayout>
+
+                    <!-- ===== Footer ===== -->
+                    <footer>
+                        <OverflowToolbar id="footerToolbar">
+                            <ToolbarSpacer/>
+                            <Button text="{leaveDetailsLocalMDL>/ApproveBtnLabel}"
+                                    type="Accept"
+                                    icon="sap-icon://sys-enter-2"
+                                    press="onAcceptPress"
+                                    class="sapUiSizeCompact"/>
+                            <Button text="{i18n>Reject}"
+                                    type="Reject"
+                                    icon="sap-icon://decline"
+                                    press="onRejectPress"
+                                    class="sapUiSizeCozy"/>
+                        </OverflowToolbar>
+                    </footer>
+
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+</mvc:View>

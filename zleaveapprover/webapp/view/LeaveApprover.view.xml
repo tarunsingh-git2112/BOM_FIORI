@@ -1,0 +1,311 @@
+<mvc:View
+    controllerName="zleaveapprover.controller.LeaveApprover"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    height="100%">
+
+    <Shell id="shell">
+        <App>
+            <pages>
+                <Page id="page" showHeader="false">
+
+                    <uxap:ObjectPageLayout id="ObjectPageLayout"
+                                           upperCaseAnchorBar="false"
+                                           showTitleInHeaderContent="true">
+
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+
+                                <uxap:expandedHeading>
+                                    <Title id="idEmpApptext"
+                                           text="{i18n>EmployeeNameDetails}"
+                                           class="sapMTextBold"
+                                           wrapping="true"/>
+                                </uxap:expandedHeading>
+
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text="{i18n>EmployeeIddetails}" />
+                                        <Text id="idempAppId" />
+                                    </HBox>
+                                </uxap:expandedContent>
+
+                                <uxap:snappedContent>
+                                    <Text text="{i18n>EmployeeNameDetails}" class="sapMTextBold"/>
+                                    <Text id="idEmpApptextsnapped" class="sapMTextBold"/>
+                                </uxap:snappedContent>
+
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+
+                        <!-- HEADER CONTENT -->
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" alignItems="Center">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <!-- MAIN SECTIONS -->
+                        <uxap:sections>
+
+                            <!-- APPROVER LIST -->
+                            <uxap:ObjectPageSection title="{i18n>LeaveApprover}">
+                                <uxap:subSections>
+
+                                    <uxap:ObjectPageSubSection title="{i18n>LeaveApproverList}">
+                                        <Panel>
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idApprTable"
+                                                       inset="false"
+                                                       itemPress="onApprLisItempress"
+                                                       items="{ApproverTableMDL>/}"
+                                                       growing="true">
+
+                                                    <columns>
+                                                        <Column width="10rem"><Text text="{i18n>EmployeeNumber}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>EmployeeName}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>BankJoining}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>YearOfService}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>Leavetype}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>Leaverequestdate}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>leavestartdate}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>Leaveenddate}"/></Column>
+                                                    </columns>
+
+                                                    <items>
+                                                        <ColumnListItem type="Navigation" press=".onPress">
+                                                            <cells>
+                                                                <Text text="{path:'ApproverTableMDL>Pernr', formatter: '.Pernrchange'}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>Name}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>JoinDate}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>YearOfService}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>LeaveText}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>RequestDate}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>StartDate}" width="10rem"/>
+                                                                <Text text="{ApproverTableMDL>EndDate}" width="10rem"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+
+                                                </Table>
+                                            </ScrollContainer>
+                                        </Panel>
+                                    </uxap:ObjectPageSubSection>
+
+                                    <!-- APPROVED LEAVE DATA -->
+                                    <uxap:ObjectPageSubSection title="{i18n>ApprovedLeaveData}">
+                                        <Panel>
+
+                                            <HBox>
+                                                <FlexBox alignItems="Center" justifyContent="Start">
+                                                    <Text text="{i18n>Startdatecal}"/>
+                                                    <DatePicker id="idStartDate" valueFormat="dd.MM.yyyy" change="handleChange" class="sapUiTinyMarginEnd" width="8rem"/>
+                                                </FlexBox>
+
+                                                <FlexBox alignItems="Center" justifyContent="Start">
+                                                    <Text text="{i18n>EndDatecal}"/>
+                                                    <DatePicker id="idEndDate" valueFormat="dd.MM.yyyy" change="handleChange" width="8rem"/>
+                                                    <Button text="{i18n>Go}" type="Accept" icon="sap-icon://feeder-arrow" press="Onhandledate"/>
+                                                </FlexBox>
+                                            </HBox>
+
+                                            <ScrollContainer vertical="true">
+                                                <Table id="idListItemDisTable"
+                                                       inset="false"
+                                                       items="{/LeaveHistorySet}">
+
+                                                    <columns>
+                                                        <Column width="10rem"><Text text="{i18n>EmployeeNumber}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>Startdate}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>EndDate}"/></Column>
+                                                        <Column width="10rem"><Text text="{i18n>Status}"/></Column>
+                                                    </columns>
+
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{path:'Pernr', formatter: '.Pernrchange'}" width="10rem"/>
+                                                                <Text text="{StartDate}" width="10rem"/>
+                                                                <Text text="{EndDate}" width="10rem"/>
+                                                                <Text text="{StatusText}" width="10rem"/>
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+
+                                                </Table>
+                                            </ScrollContainer>
+
+                                        </Panel>
+                                    </uxap:ObjectPageSubSection>
+
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                            <!-- LEAVE DETAILS -->
+                            <uxap:ObjectPageSection title="{i18n>LeaveDetails}" titleUppercase="false">
+                                <uxap:subSections>
+                                    <uxap:ObjectPageSubSection>
+
+                                        <uxap:blocks>
+                                            <Panel>
+
+                                                <HBox>
+                                                    <FlexBox alignItems="Center" justifyContent="Start">
+                                                        <Title text="{i18n>EmployeeNumbercal}"/>
+                                                        <Input id="idEmpuser" maxLength="5" liveChange="onInputLivechange"/>
+                                                    </FlexBox>
+
+                                                    <FlexBox alignItems="Center" justifyContent="Start">
+                                                        <Button text="{i18n>Details}"
+                                                                type="Accept"
+                                                                icon="sap-icon://display-more"
+                                                                press="OnpressDetails"/>
+                                                    </FlexBox>
+                                                </HBox>
+
+                                                <ScrollContainer vertical="true">
+                                                    <Table id="idListItemTable"
+                                                           inset="true"
+                                                           items="{ListModel>/}"
+                                                           itemPress="onLisItempress">
+
+                                                        <columns>
+                                                            <Column width="10rem"><Text text="{i18n>Leavetype}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>LeaveSubtype}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Startdate}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>EndDate}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Numberofdays}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Status}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Comments}"/></Column>
+                                                        </columns>
+
+                                                        <items>
+                                                            <ColumnListItem>
+                                                                <cells>
+                                                                    <Text text="{ListModel>LeaveText}" width="10rem"/>
+                                                                    <Text text="{ListModel>LeaveSubText}" width="10rem"/>
+                                                                    <Text text="{ListModel>StartDate}" width="10rem"/>
+                                                                    <Text text="{ListModel>EndDate}" width="10rem"/>
+                                                                    <Text text="{ListModel>NoOfDays}" width="10rem"/>
+                                                                    <Text text="{ListModel>StatusText}" width="10rem"/>
+                                                                    <Text text="{ListModel>Comments}" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+
+                                                    </Table>
+                                                </ScrollContainer>
+
+                                            </Panel>
+                                        </uxap:blocks>
+
+                                    </uxap:ObjectPageSubSection>
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                            <!-- LEAVE CANCELLATION -->
+                            <uxap:ObjectPageSection title="{i18n>LeaveCancelationRequest}" titleUppercase="false">
+                                <uxap:subSections>
+
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+                                            <Panel>
+                                                <ScrollContainer vertical="true">
+
+                                                    <Table id="idCancelTable"
+                                                           items="{CancelTableMDL>/}"
+                                                           growing="true">
+
+                                                        <headerToolbar>
+                                                            <OverflowToolbar>
+                                                                <content>
+                                                                    <Title text="{i18n>LeaveCancelList}" level="H2"/>
+                                                                </content>
+                                                            </OverflowToolbar>
+                                                        </headerToolbar>
+
+                                                        <columns>
+                                                            <Column width="10rem"><Text text="{i18n>EmployeeNumber}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>EmployeeName}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Leavetype}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Leaverequestdate}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>leavestartdate}"/></Column>
+                                                            <Column width="10rem"><Text text="{i18n>Leaveenddate}"/></Column>
+                                                        </columns>
+
+                                                        <items>
+                                                            <ColumnListItem type="Navigation" press=".onCancelPress">
+                                                                <cells>
+                                                                    <Text text="{path:'CancelTableMDL>Pernr', formatter: '.Pernrchange'}" width="10rem"/>
+                                                                    <Text text="{CancelTableMDL>Name}" width="10rem"/>
+                                                                    <Text text="{CancelTableMDL>LeaveType}" width="10rem"/>
+                                                                    <Text text="{CancelTableMDL>RequestDate}" width="10rem"/>
+                                                                    <Text text="{CancelTableMDL>StartDate}" width="10rem"/>
+                                                                    <Text text="{CancelTableMDL>EndDate}" width="10rem"/>
+                                                                </cells>
+                                                            </ColumnListItem>
+                                                        </items>
+
+                                                    </Table>
+
+                                                </ScrollContainer>
+                                            </Panel>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                            <!-- REPORTS SECTION -->
+                            <uxap:ObjectPageSection title="Reports" titleUppercase="false">
+                                <uxap:subSections>
+
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+                                            <Panel>
+                                                <List>
+                                                    <StandardListItem
+                                                        title="Leave Type"
+                                                        description="Report to access Leave Type"
+                                                        icon="sap-icon://menu"
+                                                        type="Navigation"
+                                                        press="onPressLeaveType"/>
+
+                                                    <StandardListItem
+                                                        title="Leave Balance"
+                                                        description="Report to access Leave Balance"
+                                                        icon="sap-icon://compare"
+                                                        type="Navigation"
+                                                        press="onPressLeaveBalance"/>
+                                                </List>
+                                            </Panel>
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                        </uxap:sections>
+
+                    </uxap:ObjectPageLayout>
+
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+
+</mvc:View>

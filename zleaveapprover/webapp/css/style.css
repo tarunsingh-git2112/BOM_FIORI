@@ -1,0 +1,14 @@
+/* Enter your custom styles here */
+
+.sapMTextBold {
+    font-size: 18px;
+}
+
+.sapBold {
+    font-weight: bold;
+}
+
+.iosButtonSpacing {
+    margin-left: 8px;
+    margin-right: 8px;
+}

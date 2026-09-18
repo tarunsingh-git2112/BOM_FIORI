@@ -1,0 +1,152 @@
+<mvc:View
+    controllerName="zleaveapprover.controller.LeaveCancel"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield">
+
+    <Shell id="shellDetail">
+        <App>
+            <pages>
+                <Page
+                    title="{i18n>LevaeCancelView}"
+                    showNavButton="true"
+                    navButtonPress="onPressNavbutton">
+
+                    <uxap:ObjectPageLayout upperCaseAnchorBar="false">
+
+                        <!-- HEADER TITLE -->
+                        <uxap:headerTitle>
+                            <uxap:ObjectPageDynamicHeaderTitle>
+
+                                <uxap:expandedHeading>
+                                    <Title id="idEmptext"
+                                           text="{i18n>EmployeeNameDetails}"
+                                           class="sapMTextBold"
+                                           wrapping="true"/>
+                                </uxap:expandedHeading>
+
+                                <uxap:expandedContent>
+                                    <HBox>
+                                        <Text text="{i18n>EmployeeIddetails}" />
+                                        <Text id="idempId" />
+                                    </HBox>
+                                </uxap:expandedContent>
+
+                                <uxap:snappedContent>
+                                    <Text text="{i18n>EmployeeNameDetails}" class="sapMTextBold"/>
+                                    <Text id="idEmpApptextsnapped" class="sapMTextBold"/>
+                                </uxap:snappedContent>
+
+                            </uxap:ObjectPageDynamicHeaderTitle>
+                        </uxap:headerTitle>
+
+                        <!-- HEADER CONTENT -->
+                        <uxap:headerContent>
+                            <FlexBox fitContainer="true" alignItems="Center">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="{i18n>Designation}" />
+                                        <Text id="idDesignation" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="{i18n>BankBranchCode}" />
+                                        <Text id="idBankBranchCode" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </uxap:headerContent>
+
+                        <!-- MAIN SECTIONS -->
+                        <uxap:sections>
+
+                            <!-- LEAVE DETAILS -->
+                            <uxap:ObjectPageSection title="{i18n>LeaveDetails}">
+                                <uxap:subSections>
+
+                                    <uxap:ObjectPageSubSection>
+                                        <uxap:blocks>
+
+                                            <smartForm:SmartForm editTogglable="false">
+                                                <smartForm:Group>
+
+                                                    <smartForm:GroupElement label="{i18n>Name}">
+                                                        <Text id="idNamedetailse"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>ID}">
+                                                        <Text id="idempdetails"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>Leavetypeselection}">
+                                                        <Text id="idLeavetype"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>Leavesubtype}">
+                                                        <Text id="idLeavesubtype"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>LeaveDays}">
+                                                        <Text id="idLeaveDays" visible="false"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>LeaveStartDatedetail}">
+                                                        <Text id="idLeavestartdate" visible="false"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>LeaveEndDatedetail}">
+                                                        <Text id="idleaveEnddate" visible="false"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>typeofvisit}">
+                                                        <Text id="idtypeofvisit" class="sapUiTinyMarginEnd"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>Comments}">
+                                                        <Text id="iddesc" class="colorCode"/>
+                                                    </smartForm:GroupElement>
+
+                                                    <smartForm:GroupElement label="{i18n>Plannedresumptiondate}">
+                                                        <Text id="idLeavePlanned"/>
+                                                    </smartForm:GroupElement>
+
+                                                </smartForm:Group>
+                                            </smartForm:SmartForm>
+
+                                        </uxap:blocks>
+                                    </uxap:ObjectPageSubSection>
+
+                                </uxap:subSections>
+                            </uxap:ObjectPageSection>
+
+                        </uxap:sections>
+
+                    </uxap:ObjectPageLayout>
+
+                    <!-- FOOTER -->
+                    <footer>
+                        <OverflowToolbar id="footerToolbar">
+                            <ToolbarSpacer/>
+                            <Button text="{i18n>Approve}"
+                                    type="Accept"
+                                    icon="sap-icon://sys-enter-2"
+                                    press="onAcceptPress"/>
+
+                            <Button text="{i18n>Reject}"
+                                    type="Reject"
+                                    icon="sap-icon://decline"
+                                    press="onRejectPress"/>
+                        </OverflowToolbar>
+                    </footer>
+
+                </Page>
+            </pages>
+        </App>
+    </Shell>
+
+</mvc:View>
