@@ -101,7 +101,7 @@ sap.ui.define(
                 // sPernr = fnGetuser.substring(2, 7);               
                 // sPernr = "35572";                
                 // sPernr = "23611";
-                // sPernr = "25646";
+                 sPernr = "25646";
                 // sOthersPernr = "";
 
                 var oBackEndModel = this.getOwnerComponent().getModel("AnnualmedicalcheckupOData");

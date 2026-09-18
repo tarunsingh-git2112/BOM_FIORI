@@ -100,7 +100,7 @@ sap.ui.define([
                 // sPernr = "16893";
                 // sPernr = "31106";
                 // sPernr = "25804";    
-                // sPernr = "35572";
+                 sPernr = "25646";
 
                 // var aFilters = [];
                 // aFilters.push(new sap.ui.model.Filter("Pernr", sap.ui.model.FilterOperator.EQ, sPernr));

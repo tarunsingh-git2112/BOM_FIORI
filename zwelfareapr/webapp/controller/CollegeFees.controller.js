@@ -287,7 +287,7 @@ sap.ui.define([
                             sap.ui.core.BusyIndicator.hide();
                             var o = new DOMParser;
                             var a = o.parseFromString(e.responseText, "application/xml");
-                            MessageToast.show(a.documentElement.textContent);
+                            //MessageToast.show(a.documentElement.textContent);
                             //d.getView().getModel("ProjectData").getData().Description = "";
                             that.getView().getModel("ProjectData").refresh(true);
                         }

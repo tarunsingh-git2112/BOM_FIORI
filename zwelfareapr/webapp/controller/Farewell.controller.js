@@ -87,8 +87,8 @@ sap.ui.define([
                 sReqId = oEvent.getParameter('arguments').RequestId,
                     sPernr = oEvent.getParameter('arguments').PfNo;
 
-                // var sReqId ="FWL2022072113193612144";
-                // var sPernr ="12144";
+                var sReqId ="FWL2022072113193612144";
+                 var sPernr ="25646";
 
                 this.Headerdata = [];
 
