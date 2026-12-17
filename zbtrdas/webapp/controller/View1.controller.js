@@ -8,27 +8,39 @@ sap.ui.define([
         "use strict";
 
         return Controller.extend("zbtrdas.controller.View1", {
-            onInit: function () {
+        onInit: function () {
 
-                var action = (window.location.href).split('#')[1].split('-')[1];
-                if (action === "display") {
-                    this.getView().byId("idessFlex").setVisible(false);
-                    this.getView().byId("idmssFlex").setVisible(true);
-                    this.getView().byId("idFlexMob").setVisible(false);
-                } else if (action === "manage") {
-                    this.getView().byId("idessFlex").setVisible(true);
-                    this.getView().byId("idmssFlex").setVisible(false);
-                    this.getView().byId("idFlexMob").setVisible(false);
-                }
-                // Visible of Mobileapps and URL's of BOM
-                var url = window.location.href.split('#')[0];
-                if ((sap.ui.Device.system.phone) || (sap.ui.Device.system.phone) && (url.includes("testbomhrms.bankofmaharashtra.in")) || (sap.ui.Device.system.phone) && (url.includes("bomstaffhrms.bankofmaharashtra.in")) || (sap.ui.Device.system.desktop) && (url.includes("testbomhrms.bankofmaharashtra.in")) || (sap.ui.Device.system.desktop) && (url.includes("bomstaffhrms.bankofmaharashtra.in"))) {
-                    this.getView().byId("idessFlex").setVisible(false);
-                    this.getView().byId("idmssFlex").setVisible(false);
-                    this.getView().byId("idFlexMob").setVisible(true);
-                }
-            },
+    var hash = window.location.hash.toLowerCase();
 
+    // Default
+    this.getView().byId("idessFlex").setVisible(false);
+    this.getView().byId("idmssFlex").setVisible(false);
+    this.getView().byId("idFlexMob").setVisible(false);
+
+    // Mobile Restriction
+    if (sap.ui.Device.system.phone) {
+
+        sap.m.MessageBox.error(
+            "You can't use this application on Mobile. Please use Desktop/Laptop."
+        );
+
+        return;
+    }
+
+    // ESS
+    if (hash.indexOf("manage") !== -1) {
+
+        this.getView().byId("idessFlex").setVisible(true);
+
+    }
+
+    // MSS
+    if (hash.indexOf("display") !== -1) {
+
+        this.getView().byId("idmssFlex").setVisible(true);
+
+    }
+},
             onTilePress: function (oEvent) {
 
                 var oTilePress = oEvent.getSource().mProperties.header;
@@ -239,39 +251,41 @@ sap.ui.define([
                 }
             },
 
-            onNavEssscreen: function (oEvent) {
+onNavEssscreen: function () {
 
-                var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
-                var hash = (oCrossAppNavigator && oCrossAppNavigator.hrefForExternal({
-                    target: {
-                        semanticObject: this.oSelectedObject.Semantic,
-                        action: this.oSelectedObject.Action
-                    }
-                })) || "";
-                oCrossAppNavigator.toExternal({
-                    target: {
-                        shellHash: hash
-                    }
-                });
-            },
+    var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
 
-            onNavMssscreen: function (oEvent) {
+    var hash = (oCrossAppNavigator && oCrossAppNavigator.hrefForExternal({
+        target: {
+            semanticObject: this.oSelectedObject.Semantic,
+            action: this.oSelectedObject.Action
+        }
+    })) || "";
 
-                var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
-                var hash = (oCrossAppNavigator && oCrossAppNavigator.hrefForExternal({
-                    target: {
-                        semanticObject: this.oSelectedObject.Semantic,
-                        action: this.oSelectedObject.Action
-                    }
-                })) || "";
-                oCrossAppNavigator.toExternal({
-                    target: {
-                        shellHash: hash
-                    }
-                });
-            },
+    oCrossAppNavigator.toExternal({
+        target: {
+            shellHash: hash
+        }
+    });
+},
 
-            onMssTilePress: function (oEvent) {
+onNavMssscreen: function () {
+
+    var oCrossAppNavigator = sap.ushell.Container.getService("CrossApplicationNavigation");
+
+    var hash = (oCrossAppNavigator && oCrossAppNavigator.hrefForExternal({
+        target: {
+            semanticObject: this.oSelectedObject.Semantic,
+            action: this.oSelectedObject.Action
+        }
+    })) || "";
+
+    oCrossAppNavigator.toExternal({
+        target: {
+            shellHash: hash
+        }
+    });
+},            onMssTilePress: function (oEvent) {
                 var oTilePress = oEvent.getSource().mProperties.header;
                 this.oSelectedObject = oEvent.getSource().getBindingContext("DashboardmssModel").getObject();
                 if (oTilePress === "Punch Joining Date Approver") {
