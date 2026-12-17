@@ -609,13 +609,13 @@ sap.ui.define([
                     ]);
                     if (sCurrentApprovalLevel == TotAppLevel) {
                         aHandleVisibility = aHandleVisibility.concat([
-                            ["oGlobalModel", "/GSanLetter", true],
+                            ["oGlobalModel", "/GSanLetter", that.getView().getModel("VrsModelRequestor").getProperty("/Rqsts") !== "WP"],
                             ["oGlobalModel", "/GRelLetter", false],
                             ["oGlobalModel", "/GSanDrafLetter", false],
                         ]);
                     } else if (sCurrentApprovalLevel == TotAppLevel - 1) {
                         aHandleVisibility = aHandleVisibility.concat([
-                            // ["oGlobalModel", "/GSanLetter", true],
+                             ["oGlobalModel", "/GSanLetter", that.getView().getModel("VrsModelRequestor").getProperty("/Rqsts") !== "WP"],
                             ["oGlobalModel", "/GSanLetter", false],
                             ["oGlobalModel", "/GRelLetter", false]
                         ]);
@@ -643,7 +643,7 @@ sap.ui.define([
                     aHandleVisibility = aHandleVisibility.concat([
                         ["oGlobalModel", "/Approved", true],
                         ["oGlobalModel", "/Rejected", true],
-                        ["oGlobalModel", "/GSanLetter", true],
+                        ["oGlobalModel", "/GSanLetter", that.getView().getModel("VrsModelRequestor").getProperty("/Rqsts") !== "WP"],
                         ["oGlobalModel", "/GRelLetter", false],
                         ["oGlobalModel", "/GSanDrafLetter", false],
 
@@ -718,11 +718,11 @@ sap.ui.define([
                 var files = evt.getParameters().files;
 
                 for (var i = 0; i < files.length; i++) {
-                    var file = files[i];
-                    var reader = new FileReader();
+                    let file = files[i];
+                    let reader = new FileReader();
                     // var Linum = j;
-                    var fname = file.name;
-                    var ftype = file.type;
+                    let fname = file.name;
+                    let ftype = file.type;
 
                     // if (ftype === "image/jpeg") {
                     //     ftype1 = "image/jpeg";
@@ -744,7 +744,7 @@ sap.ui.define([
                             Pernr: sPernr,
                             Applv: sCurrentApprovalLevel,
                             FileName: fname.toString(),
-                            MimeType: ftype1.toString(),
+                            MimeType: ftype.toString(),
                             Value: base64
                         };
                         var oModelData = that.getView().getModel("AttachModelCurrent").getData();
@@ -951,7 +951,7 @@ sap.ui.define([
             //Payload fn...
             fnPayloadCon: function (value) {
 
-                payload = VrsModelRequestor.oData;
+                payload = VrsModelRequestor.getData();
                 // Current Approver Data
                 let aApproversData = [];
                 if (ActiveLevel == 6) {
@@ -971,7 +971,7 @@ sap.ui.define([
                 // Loans Table
                 let aLoansFinal = [];
                 aLoansFinal = payload.Loans.results.filter(function (row) {
-                    if (row.Applv !== sCurrentApprovalLevel) {
+                    if (row.Applv != sCurrentApprovalLevel) {
                         return row;
                     }
                 });
@@ -985,10 +985,23 @@ sap.ui.define([
                         return row;
                     }
                 });
-
+                  
                 // Get Current level approval Loan table data.
-                aAttachFinal = aAttachFinal.concat(AttachModelCurrent.oData);
-                payload.Attachments.results = aAttachFinal;
+                //aAttachFinal = aAttachFinal.concat(AttachModelCurrent.getData());
+                var aCurrent = AttachModelCurrent.getData();
+var oUC = that.getView().findAggregatedObjects(true, function (o) {
+    return o.isA("sap.m.UploadCollection") &&
+        o.getBindingInfo("items") &&
+        o.getBindingInfo("items").model === "AttachModelApprover" + sCurrentApprovalLevel;
+})[0];
+if (oUC) {
+    var aShownNames = oUC.getItems().map(function (i) { return i.getFileName(); });
+    aCurrent = aCurrent.filter(function (f) {
+        return aShownNames.indexOf(f.FileName) !== -1;
+    });
+}
+aAttachFinal = aAttachFinal.concat(aCurrent);
+payload.Attachments.results = aAttachFinal;
 
                 // Status
                 payload.Apsts = value;
@@ -1055,6 +1068,7 @@ sap.ui.define([
                 });
 
             },
+           
 
             _fGetApproveSuccess: function (oData, response) {
                 sap.ui.core.BusyIndicator.hide();
