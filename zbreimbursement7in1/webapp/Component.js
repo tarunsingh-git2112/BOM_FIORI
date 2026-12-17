@@ -1,10 +1,13 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "zbreimbursement7in1/model/models"
-], (UIComponent, models) => {
+    "zbreimbursement7in1/model/models",
+    "sap/ui/model/json/JSONModel"
+], (UIComponent, models, JSONModel) => {
+
     "use strict";
 
     return UIComponent.extend("zbreimbursement7in1.Component", {
+
         metadata: {
             manifest: "json",
             interfaces: [
@@ -13,13 +16,23 @@ sap.ui.define([
         },
 
         init() {
-            // call the base component's init function
+
+            // Call base component init
             UIComponent.prototype.init.apply(this, arguments);
 
-            // set the device model
+            // Device model
             this.setModel(models.createDeviceModel(), "device");
 
-            // enable routing
+            // Global model
+            this.setModel(
+                new JSONModel({
+                    Layout: "OneColumn",
+                    visible: true
+                }),
+                "oGlobalModel"
+            );
+
+            // Enable routing
             this.getRouter().initialize();
         }
     });
