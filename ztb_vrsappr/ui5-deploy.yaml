@@ -17,14 +17,15 @@ builder:
       afterTask: generateCachebusterInfo
       configuration:
         target:
-          destination: sapbomdev
-          url: http://sapbomdev:8000
+          destination: sapbomdev1
+          url: http://sapbomdev1:8000
           client: '100'
         app:
           name: ZTB_VRSAPPR
           description: VRS Approver Fiori App
           package: ZBOM_FIORI
-          transport: S4DK927995
+          transport: S4DK928498
         exclude:
           - /test/
           - /localService/
+#########S4DK927995

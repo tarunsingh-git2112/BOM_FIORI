@@ -211,6 +211,18 @@ sap.ui.define([
                 // Set response to Requestor Form local Model
                 that.getView().getModel("VrsModelRequestor").setData(oData);
 
+                sap.ui.core.BusyIndicator.hide();
+
+                // Set response to Requestor Form local Model
+                that.getView().getModel("VrsModelRequestor").setData(oData);
+                // Point No. 6 - Requestor Declaration
+                // First declaration is always visible.
+                // Second declaration is visible only when Early Relieving = Yes.
+
+                var bEarlyRelieving = (
+                    String(oData.Erlrq || "").trim().toLowerCase() === "yes"
+                );
+
                 // Visibility of Tab and setting CurrentApprover level
                 if (oData.lv_flag4 == "X") {
                     that.getView().getModel("VrsModelRequestor").setProperty("/Alvlc", 6);
@@ -615,7 +627,7 @@ sap.ui.define([
                         ]);
                     } else if (sCurrentApprovalLevel == TotAppLevel - 1) {
                         aHandleVisibility = aHandleVisibility.concat([
-                             ["oGlobalModel", "/GSanLetter", that.getView().getModel("VrsModelRequestor").getProperty("/Rqsts") !== "WP"],
+                            ["oGlobalModel", "/GSanLetter", that.getView().getModel("VrsModelRequestor").getProperty("/Rqsts") !== "WP"],
                             ["oGlobalModel", "/GSanLetter", false],
                             ["oGlobalModel", "/GRelLetter", false]
                         ]);
@@ -985,23 +997,23 @@ sap.ui.define([
                         return row;
                     }
                 });
-                  
+
                 // Get Current level approval Loan table data.
                 //aAttachFinal = aAttachFinal.concat(AttachModelCurrent.getData());
                 var aCurrent = AttachModelCurrent.getData();
-var oUC = that.getView().findAggregatedObjects(true, function (o) {
-    return o.isA("sap.m.UploadCollection") &&
-        o.getBindingInfo("items") &&
-        o.getBindingInfo("items").model === "AttachModelApprover" + sCurrentApprovalLevel;
-})[0];
-if (oUC) {
-    var aShownNames = oUC.getItems().map(function (i) { return i.getFileName(); });
-    aCurrent = aCurrent.filter(function (f) {
-        return aShownNames.indexOf(f.FileName) !== -1;
-    });
-}
-aAttachFinal = aAttachFinal.concat(aCurrent);
-payload.Attachments.results = aAttachFinal;
+                var oUC = that.getView().findAggregatedObjects(true, function (o) {
+                    return o.isA("sap.m.UploadCollection") &&
+                        o.getBindingInfo("items") &&
+                        o.getBindingInfo("items").model === "AttachModelApprover" + sCurrentApprovalLevel;
+                })[0];
+                if (oUC) {
+                    var aShownNames = oUC.getItems().map(function (i) { return i.getFileName(); });
+                    aCurrent = aCurrent.filter(function (f) {
+                        return aShownNames.indexOf(f.FileName) !== -1;
+                    });
+                }
+                aAttachFinal = aAttachFinal.concat(aCurrent);
+                payload.Attachments.results = aAttachFinal;
 
                 // Status
                 payload.Apsts = value;
@@ -1068,7 +1080,7 @@ payload.Attachments.results = aAttachFinal;
                 });
 
             },
-           
+
 
             _fGetApproveSuccess: function (oData, response) {
                 sap.ui.core.BusyIndicator.hide();
@@ -1106,29 +1118,29 @@ payload.Attachments.results = aAttachFinal;
                 }
             },
 
-                   onattachItemOpen: function (oEvent) {
+            onattachItemOpen: function (oEvent) {
 
-    var oSource = oEvent.getSource();
+                var oSource = oEvent.getSource();
 
-    var oContext =
-        oSource.getBindingContext("AttachModelRequestor") ||
-        oSource.getBindingContext("AttachModelApprover1") ||
-        oSource.getBindingContext("AttachModelApprover2") ||
-        oSource.getBindingContext("AttachModelApprover3") ||
-        oSource.getBindingContext("AttachModelApprover4") ||
-        oSource.getBindingContext("AttachModelApprover5");
+                var oContext =
+                    oSource.getBindingContext("AttachModelRequestor") ||
+                    oSource.getBindingContext("AttachModelApprover1") ||
+                    oSource.getBindingContext("AttachModelApprover2") ||
+                    oSource.getBindingContext("AttachModelApprover3") ||
+                    oSource.getBindingContext("AttachModelApprover4") ||
+                    oSource.getBindingContext("AttachModelApprover5");
 
-    if (!oContext) {
-        sap.m.MessageBox.error("Binding context not found");
-        return;
-    }
+                if (!oContext) {
+                    sap.m.MessageBox.error("Binding context not found");
+                    return;
+                }
 
-    var attachmentItem = oContext.getObject();
-    var Media = attachmentItem.__metadata.media_src;
-    var attachmentURI = Media.substring(Media.indexOf("/sap/"), Media.length);
+                var attachmentItem = oContext.getObject();
+                var Media = attachmentItem.__metadata.media_src;
+                var attachmentURI = Media.substring(Media.indexOf("/sap/"), Media.length);
 
-    window.open(attachmentURI);
-},
+                window.open(attachmentURI);
+            },
             // onattachItemOpen: function (oEvent) {
             //     let attachmentItem = oEvent.getSource().getBindingContext("AttachModelApprover1").getObject();
             //     let Media = attachmentItem.__metadata.media_src;

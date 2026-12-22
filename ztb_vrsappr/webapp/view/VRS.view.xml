@@ -108,7 +108,16 @@
                                             </f:SimpleForm>
 
                                             <CheckBox text="I hereby declare that I have no Finanical liability towards the bank.Neither I am in possession of any banks asset." id="idCheckBoxDeclar"  valueState="Information" selected="{=${VrsModelRequestor>/Liabitity} === 'X' ? true : false }" class="sapUiSmallMarginTop" wrapping="true" editable="false"/>
-
+                                            <CheckBox
+    id="idEarlyRelievingDeclaration"
+    text="I hereby request to be relieved before completion of the prescribed 90 days' notice period. I undertake to pay salary in lieu of the remaining notice period, as applicable, to the bank. I also understand that acceptance of my request for early relieving is solely at the discretion of the management, and the bank reserves the right to relieve me only after completion of the stipulated notice period or as decided by the competent authority."
+    selected="{=${VrsModelRequestor>/Liabitity} === 'X'}"
+    visible="{= ${VrsModelRequestor>/Erlrq} === 'Yes' }"
+    editable="false"
+    wrapping="true"
+    width="100%"
+    valueState="Information"
+    class="sapUiSmallMarginTop"/>
                                             <Table id="idLoansTable_Application" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders,HeaderToolbar" items="{LoansModelApplication>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
