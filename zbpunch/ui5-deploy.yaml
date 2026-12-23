@@ -14,8 +14,8 @@ builder:
       afterTask: generateCachebusterInfo
       configuration:
         target:
-          destination: sapbomdev
-          url: http://sapbomdev:8000
+          destination: sapbomdev1
+          url: http://sapbomdev1:8000
           client: '100'
         app:
           name: ZBPUNCH
