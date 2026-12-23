@@ -1,20 +1,15 @@
-<mvc:View
-    controllerName="ztbresignappr.controller.VRS"
-    xmlns:mvc="sap.ui.core.mvc"
-    displayBlock="true"
-    xmlns="sap.m"
-    xmlns:uxap="sap.uxap"
-    xmlns:layout="sap.ui.layout"
-    xmlns:core="sap.ui.core"
-    xmlns:f="sap.ui.layout.form"
-    xmlns:u="sap.ui.unified"
-    xmlns:t="sap.ui.table"
-    xmlns:footerbar="sap.ushell.ui.footerbar"
->
+<mvc:View controllerName="ztbresignappr.controller.VRS" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+    xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified" xmlns:t="sap.ui.table" xmlns:footerbar="sap.ushell.ui.footerbar">
     <App id="app">
         <pages>
-            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack" title="VRS/Resignation Approval Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
-                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+            <Page id="page" showHeader="true" showNavButton="true" navButtonPress="onPressNavBack"
+                title="VRS/Resignation Approval Details"
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true" isChildPage="true" enableLazyLoading="false"
+                    navigate="onChangeSection">
                     <uxap:headerTitle>
                         <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
                             <uxap:expandedHeading>
@@ -24,7 +19,8 @@
                             </uxap:expandedHeading>
                             <uxap:snappedHeading>
                                 <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
-                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center"
+                                        class="sapUiTinyMarginEnd">
                                         <Title id="TitleName1" text="Name: {VrsModelRequestor>/Ename}" />
                                     </FlexBox>
                                 </FlexBox>
@@ -41,84 +37,101 @@
 
                     <uxap:headerContent>
                         <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
-                            <ObjectStatus id="ObjectStatus1" text="Cadre: {VrsModelRequestor>/CadreAbbreviation} ({VrsModelRequestor>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
-                            <ObjectStatus id="ObjectStatus2" text="Zone: {VrsModelRequestor>/ZzoneText} ({VrsModelRequestor>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus1"
+                                text="Cadre: {VrsModelRequestor>/CadreAbbreviation} ({VrsModelRequestor>/Zcadre})"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2"
+                                text="Zone: {VrsModelRequestor>/ZzoneText} ({VrsModelRequestor>/Zzone})"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
                         </FlexBox>
                         <FlexBox id="FlexBox2" justifyContent="SpaceBetween">
-                            <ObjectStatus id="ObjectStatus4" text="Branch: {VrsModelRequestor>/ZbranchText} ({VrsModelRequestor>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus4"
+                                text="Branch: {VrsModelRequestor>/ZbranchText} ({VrsModelRequestor>/Zbranch})"
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
                         </FlexBox>
                     </uxap:headerContent>
                     <uxap:sections>
-                    <!-- Requestor Application -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Application" titleUppercase="false" title="Requestor Application" visible="true">
+                        <!-- Requestor Application -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Application" titleUppercase="false"
+                            title="Requestor Application" visible="true">
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Application" title="Requestor Application" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Application"
+                                    title="Requestor Application" titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="Application Type" />
                                                     <Input editable="false" value="{VrsModelRequestor>/Appty}" />
-                                                    <Label text="Total Service Duration"/>
-                                                    <Input id="idTotSer" editable="false" value="{VrsModelRequestor>/TotalService}"/>
-                                                    <Label text="Total InActive Service"/>
-                                                    <Input id="idTotInAct" editable="false" value="{VrsModelRequestor>/InActiveService}"/>
-                                                    <Label text="Total Active Service"/>
-                                                    <Input id="idTotActDate" editable="false" value="{VrsModelRequestor>/ActiveService}" />
+                                                    <Label text="Total Service Duration" />
+                                                    <Input id="idTotSer" editable="false"
+                                                        value="{VrsModelRequestor>/TotalService}" />
+                                                    <Label text="Total InActive Service" />
+                                                    <Input id="idTotInAct" editable="false"
+                                                        value="{VrsModelRequestor>/InActiveService}" />
+                                                    <Label text="Total Active Service" />
+                                                    <Input id="idTotActDate" editable="false"
+                                                        value="{VrsModelRequestor>/ActiveService}" />
                                                     <Label text="Bond Period" />
-                                                    <DatePicker id="idBondDate" editable="false" value="{path: 'VrsModelRequestor>/BondBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="SpaceBetween"/>
-                                                    <FlexBox> 
-                                                    <Label text="To " class="SpaceBetween sapUiTinyMarginEnd"/>
-                                                    <DatePicker id="idToDate" editable="false" value="{path: 'VrsModelRequestor>/BondEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBegin sapUiTinyMarginEnd"/>
+                                                    <DatePicker id="idBondDate" editable="false"
+                                                        value="{path: 'VrsModelRequestor>/BondBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        class="SpaceBetween" />
+                                                    <FlexBox>
+                                                        <Label text="To " class="SpaceBetween sapUiTinyMarginEnd" />
+                                                        <DatePicker id="idToDate" editable="false"
+                                                            value="{path: 'VrsModelRequestor>/BondEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                            class="sapUiNoMarginBegin sapUiTinyMarginEnd" />
                                                     </FlexBox>
                                                     <Label text="Date of Resignation / VRS Application" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelRequestor>/Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelRequestor>/Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Disciplinary Action Status" />
                                                     <Input editable="false" value="{VrsModelRequestor>/Diast}" />
                                                     <Label text="Disciplinary Action Details" />
-                                                    <TextArea editable="false" id="idDisciplinaryText_Application" growing="true" growingMaxLines="5" value="{VrsModelRequestor>/Diade}" width="100%" rows="3" visible="false" maxLength="150" />
+                                                    <TextArea editable="false" id="idDisciplinaryText_Application"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelRequestor>/Diade}" width="100%" rows="3"
+                                                        visible="false" maxLength="150" />
                                                     <Label text="Reason for VRS / Resignation" />
-                                                    <TextArea editable="false" growing="true" growingMaxLines="5" value="{VrsModelRequestor>/Regrs}" width="100%" rows="3" maxLength="60" />
+                                                    <TextArea editable="false" growing="true" growingMaxLines="5"
+                                                        value="{VrsModelRequestor>/Regrs}" width="100%" rows="3"
+                                                        maxLength="60" />
                                                     <Label text="Tentative Date of Relieving" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelRequestor>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelRequestor>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Request for Early Relieving" />
                                                     <Input editable="false" value="{VrsModelRequestor>/Erlrq}" />
-                                                    <Label text="Requested Relieving Date" visible="{oGlobalModel>/ErldtReq}"/>
-                                                    <DatePicker editable="false" id="idRequestedRelievingDate_Application" value="{path: 'VrsModelRequestor>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="{oGlobalModel>/ErldtReq}" />
+                                                    <Label text="Requested Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtReq}" />
+                                                    <DatePicker editable="false"
+                                                        id="idRequestedRelievingDate_Application"
+                                                        value="{path: 'VrsModelRequestor>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        visible="{oGlobalModel>/ErldtReq}" />
                                                     <Label text="Comments" />
-                                                    <TextArea editable="false" growing="true" growingMaxLines="5" value="{VrsModelRequestor>/Rqcmt}" width="100%" rows="3" maxLength="500" />
+                                                    <TextArea editable="false" growing="true" growingMaxLines="5"
+                                                        value="{VrsModelRequestor>/Rqcmt}" width="100%" rows="3"
+                                                        maxLength="500" />
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <CheckBox text="I hereby declare that I have no Finanical liability towards the bank.Neither I am in possession of any banks asset." id="idCheckBoxDeclar"  valueState="Information" selected="{=${VrsModelRequestor>/Liabitity} === 'X' ? true : false }" class="sapUiSmallMarginTop" wrapping="true" editable="false"/>
                                             <CheckBox
-    id="idEarlyRelievingDeclaration"
-    text="I hereby request to be relieved before completion of the prescribed 90 days' notice period. I undertake to pay salary in lieu of the remaining notice period, as applicable, to the bank. I also understand that acceptance of my request for early relieving is solely at the discretion of the management, and the bank reserves the right to relieve me only after completion of the stipulated notice period or as decided by the competent authority."
-    selected="{=${VrsModelRequestor>/Liabitity} === 'X'}"
-    visible="{= ${VrsModelRequestor>/Erlrq} === 'Yes' }"
-    editable="false"
-    wrapping="true"
-    width="100%"
-    valueState="Information"
-    class="sapUiSmallMarginTop"/>
-                                            <Table id="idLoansTable_Application" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders,HeaderToolbar" items="{LoansModelApplication>/}">
+                                                text="I hereby declare that I have no Finanical liability towards the bank.Neither I am in possession of any banks asset."
+                                                id="idCheckBoxDeclar" valueState="Information"
+                                                selected="{=${VrsModelRequestor>/Liabitity} === 'X' ? true : false }"
+                                                class="sapUiSmallMarginTop" wrapping="true" editable="false" />
+                                            <CheckBox id="idEarlyRelievingDeclaration"
+                                                text="I hereby request to be relieved before completion of the prescribed 90 days' notice period. I undertake to pay salary in lieu of the remaining notice period, as applicable, to the bank. I also understand that acceptance of my request for early relieving is solely at the discretion of the management, and the bank reserves the right to relieve me only after completion of the stipulated notice period or as decided by the competent authority."
+                                                selected="{=${VrsModelRequestor>/Liabitity} === 'X'}"
+                                                visible="{= ${VrsModelRequestor>/Erlrq} === 'Yes' }" editable="false"
+                                                wrapping="true" width="100%" valueState="Information"
+                                                class="sapUiSmallMarginTop" />
+                                            <Table id="idLoansTable_Application" inset="false" class="sapUiSizeCompact"
+                                                growing="true" growingThreshold="10"
+                                                sticky="ColumnHeaders,HeaderToolbar" items="{LoansModelApplication>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
@@ -149,162 +162,181 @@
                                                 <items>
                                                     <ColumnListItem id="ColumnListItem1">
                                                         <cells>
-                                                            <Text text="{LoansModelApplication>Lgtxt}" wrapping="true" />
-                                                            <Text text="{LoansModelApplication>Bankn}" wrapping="true" />
-                                                            <Text text="{LoansModelApplication>Lonty}" wrapping="true" />
-                                                            <Text text="{LoansModelApplication>Lbtxt}" wrapping="true" />
-                                                            <Text text="{LoansModelApplication>Osamt}" wrapping="true" />
-                                                            <Text text="{LoansModelApplication>Locmt}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Lgtxt}"
+                                                                wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Bankn}"
+                                                                wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Lonty}"
+                                                                wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Lbtxt}"
+                                                                wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Osamt}"
+                                                                wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Locmt}"
+                                                                wrapping="true" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
 
-                                            <UploadCollection
-                                                id="UploadCollection_Application"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="true"
-                                                instantUpload="false"
+                                            <UploadCollection id="UploadCollection_Application"
+                                                maximumFilenameLength="50" maximumFileSize="10" multiple="true"
+                                                sameFilenameAllowed="true" instantUpload="false"
                                                 fileType="pdf,jpg,jpeg,png"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="false"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="false"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
-                                                uploadButtonInvisible="true"
-                                                items="{AttachModelRequestor>/}"
-                                            >                                          
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelRequestor>FileName}" 
-                                                    enableEdit="false" 
-                                                    enableDelete="false"
-                                                    visibleDelete="false" 
-                                                    visibleEdit="false" 
-                                                    selected="false">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                uploadButtonInvisible="true" items="{AttachModelRequestor>/}">
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelRequestor>FileName}" enableEdit="false"
+                                                        enableDelete="false" visibleDelete="false" visibleEdit="false"
+                                                        selected="false">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
 
 
-                                            <CheckBox text="{i18n>DeclareText1}" valueState="Information" selected="true" class="sapUiSmallMarginTop" wrapping="true" editable="false" />
-                                            <CheckBox text="{i18n>DeclareText2}" valueState="Information" selected="true" wrapping="true" editable="false" />
-                                            <CheckBox text="{i18n>DeclareText3}" valueState="Information" selected="true" wrapping="true" editable="false" />
-                                            <CheckBox text="{i18n>DeclareText4}" valueState="Information" selected="true" wrapping="true" editable="false" />
-                                            <CheckBox text="{i18n>DeclareText5}" valueState="Information" selected="true" wrapping="true" editable="false"/>
+                                            <CheckBox text="{i18n>DeclareText1}" valueState="Information"
+                                                selected="true" class="sapUiSmallMarginTop" wrapping="true"
+                                                editable="false" />
+                                            <CheckBox text="{i18n>DeclareText2}" valueState="Information"
+                                                selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText3}" valueState="Information"
+                                                selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText4}" valueState="Information"
+                                                selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText5}" valueState="Information"
+                                                selected="true" wrapping="true" editable="false" />
                                         </VBox>
                                     </uxap:blocks>
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Immediate Supervisor -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level1" titleUppercase="false" title="Immediate Supervisor" visible='{oGlobalModel>/Approver1}'>
+                        <!-- Immediate Supervisor -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level1" titleUppercase="false"
+                            title="Immediate Supervisor" visible='{oGlobalModel>/Approver1}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level1" title="Immediate Supervisor" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level1" title="Immediate Supervisor"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level1"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level1" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr1>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr1>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr1>/CadreAbbreviation}" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr1>/CadreAbbreviation}" />
                                                     <Label text="Zone" />
                                                     <Input editable="false" value="{VrsModelAppr1>/ZzoneText}" />
                                                     <Label text="Branch" />
                                                     <Input editable="false" value="{VrsModelAppr1>/ZbranchText}" />
                                                     <Label text="Applicant's Disciplinary Action Status" />
-                                                    <Select id="idDisciplinaryAction" selectedKey="{VrsModelAppr1>/Diast}" change="onDisciplinaryAction" editable="{oGlobalModel>/EditA1Tab}">
+                                                    <Select id="idDisciplinaryAction"
+                                                        selectedKey="{VrsModelAppr1>/Diast}"
+                                                        change="onDisciplinaryAction"
+                                                        editable="{oGlobalModel>/EditA1Tab}">
                                                         <core:Item key="NA" text="NA" />
                                                         <core:Item key="Contemplated" text="Contemplated" />
                                                         <core:Item key="Initiated" text="Initiated" />
                                                         <core:Item key="Pending" text="Pending" />
                                                     </Select>
                                                     <!-- <Input editable="false" value="{VrsModelAppr1>/Diast}"/> -->
-                                                    <Label text="Disciplinary Action Details" required="true"/>
-                                                    <TextArea
-                                                        id="idDisciplinaryText"
-                                                        placeholder="Enter Text"
-                                                        growing="true"
-                                                        growingMaxLines="5"
-                                                        change="onActionDisciplinaryText"
-                                                        value="{VrsModelAppr1>/Diade}"
-                                                        width="100%"
-                                                        rows="3"
-                                                        visible="false"
-                                                        valueState="{VrsModelAppr1>/DisciplinaryTextVs}"
-                                                        maxLength="500"
-                                                        editable="{oGlobalModel>/EditA1Tab}"
-                                                    />
+                                                    <Label text="Disciplinary Action Details" required="true" />
+                                                    <TextArea id="idDisciplinaryText" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        change="onActionDisciplinaryText" value="{VrsModelAppr1>/Diade}"
+                                                        width="100%" rows="3" visible="false"
+                                                        valueState="{VrsModelAppr1>/DisciplinaryTextVs}" maxLength="500"
+                                                        editable="{oGlobalModel>/EditA1Tab}" />
                                                     <!-- <TextArea editable="false" id="idDisciplinaryText_Level1" growing="true" growingMaxLines="5" value="{VrsModelAppr1>/Diade}" width="100%" rows="3" visible="false" maxLength="150" /> -->
                                                     <Label text="Tentative Date of Relieving (Subject to change)" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelAppr1>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelAppr1>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Recommending for Early Relieving" />
-                                                    <Select id="idEarlyRelievingAction_Level1" selectedKey="{VrsModelAppr1>/Erlrq}" change="onEarlyRelievingAction_Level1" editable="{oGlobalModel>/EditA1Tab}">
+                                                    <Select id="idEarlyRelievingAction_Level1"
+                                                        selectedKey="{VrsModelAppr1>/Erlrq}"
+                                                        change="onEarlyRelievingAction_Level1"
+                                                        editable="{oGlobalModel>/EditA1Tab}">
                                                         <core:Item key="No" text="No" />
                                                         <core:Item key="Yes" text="Yes" />
                                                     </Select>
-                                                    <Label text="Recommended Relieving Date" visible="{oGlobalModel>/ErldtA1}"/>
-                                                    <DatePicker id="idRequestedRelievingDate_Level1" value="{path: 'VrsModelAppr1>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" visible="{oGlobalModel>/ErldtA1}"  minDate="{VrsModelAppr1>/Appdt}" maxDate="{VrsModelAppr1>/Trldt}"  change="onActionRequestedRelievingDate_Level1" class="disabledInput" editable="{oGlobalModel>/EditA1Tab}"/>
-                                                    <Label text="Inspection Comments" required="true"/>
-                                                    <TextArea id="idInsCmtLevel1" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr1>/Incom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
-                                                    <Label text="Vigilance Comments" required="true"/>
-                                                    <TextArea id="idVigCmtLevel1" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr1>/Vicom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA1Tab}"/>
-                                                    <Label text="DM Cell Comments" required="true"/>
-                                                    <TextArea id="idDMCmtLevel1" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr1>/Dmcom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
-                                                    <Label text="Recommending Authority Comments" required="true"/>
-                                                    <TextArea id="idComments_Level1" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr1>/Comnt}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
-                                                    
+                                                    <Label text="Recommended Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtA1}" />
+                                                    <DatePicker id="idRequestedRelievingDate_Level1"
+                                                        value="{path: 'VrsModelAppr1>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        visible="{oGlobalModel>/ErldtA1}"
+                                                        minDate="{VrsModelAppr1>/Appdt}"
+                                                        maxDate="{VrsModelAppr1>/Trldt}"
+                                                        change="onActionRequestedRelievingDate_Level1"
+                                                        class="disabledInput" editable="{oGlobalModel>/EditA1Tab}" />
+                                                    <Label text="Inspection Comments" required="true" />
+                                                    <TextArea id="idInsCmtLevel1" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelAppr1>/Incom}" width="100%" rows="3"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
+                                                    <Label text="Vigilance Comments" required="true" />
+                                                    <TextArea id="idVigCmtLevel1" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelAppr1>/Vicom}" width="100%" rows="3"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
+                                                    <Label text="DM Cell Comments" required="true" />
+                                                    <TextArea id="idDMCmtLevel1" placeholder="Enter Text" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr1>/Dmcom}" width="100%"
+                                                        rows="3" maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
+                                                    <Label text="Recommending Authority Comments" required="true" />
+                                                    <TextArea id="idComments_Level1" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelAppr1>/Comnt}" width="100%" rows="3"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
+
                                                     <Label text="Withdraw Request Date" />
-                                                    <DatePicker visible="{oGlobalModel>/WithdrawDetails}" editable="false" value="{path: 'VrsModelRequestor>/Wddat', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker visible="{oGlobalModel>/WithdrawDetails}"
+                                                        editable="false"
+                                                        value="{path: 'VrsModelRequestor>/Wddat', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
 
                                                     <Label text="Withdraw Request Comment" />
-                                                    <TextArea visible="{oGlobalModel>/WithdrawDetails}" editable="false" id="idComments_Level1WD" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelRequestor>/Wdcmt}" width="100%" rows="3" maxLength="500" />
+                                                    <TextArea visible="{oGlobalModel>/WithdrawDetails}" editable="false"
+                                                        id="idComments_Level1WD" placeholder="Enter Text" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelRequestor>/Wdcmt}"
+                                                        width="100%" rows="3" maxLength="500" />
 
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <Table id="idLoansTable_Level1" inset="false" class="sapUiSizeCompact" sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr1}" items="{LoansModelAppr1>/}">
+                                            <Table id="idLoansTable_Level1" inset="false" class="sapUiSizeCompact"
+                                                sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr1}"
+                                                items="{LoansModelAppr1>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar id="OverflowToolbar">
                                                         <content>
                                                             <Title id="Title" text="Loans" level="H4" />
                                                             <ToolbarSpacer id="ToolbarSpacer" />
-                                                            <Button visible="{oGlobalModel>/EditA1Tab}" id="add" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Emphasized" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <Button visible="{oGlobalModel>/EditA1Tab}" id="add"
+                                                                text="Add" icon="sap-icon://add" press="_onAddTabRow"
+                                                                type="Emphasized" class="sapUiContentPadding"
+                                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                                 <layoutData>
                                                                     <FlexItemData id="FlexItemData" growFactor="1" />
                                                                 </layoutData>
                                                             </Button>
-                                                            <Button visible="{oGlobalModel>/EditA1Tab}" id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                            <Button visible="{oGlobalModel>/EditA1Tab}" id="delete"
+                                                                text="Delete" icon="sap-icon://delete"
+                                                                press="_onDeleteTabrow" type="Reject"
+                                                                class="sapUiContentPadding" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -331,42 +363,57 @@
                                                 <items>
                                                     <ColumnListItem>
                                                         <cells>
-                                                            <ComboBox id="idLoans_Level1" items="{path: 'LoansListMDL>/', length:10000}" showSecondaryValues="true" selectedKey="{LoansModelAppr1>Lgart}" selectionChange="onLoansListChange_Level1" editable="{oGlobalModel>/EditA1Tab}">
+                                                            <ComboBox id="idLoans_Level1"
+                                                                items="{path: 'LoansListMDL>/', length:10000}"
+                                                                showSecondaryValues="true"
+                                                                selectedKey="{LoansModelAppr1>Lgart}"
+                                                                selectionChange="onLoansListChange_Level1"
+                                                                editable="{oGlobalModel>/EditA1Tab}">
                                                                 <items>
-                                                                    <core:ListItem key="{LoansListMDL>Key}" text="{LoansListMDL>Value}" />
+                                                                    <core:ListItem key="{LoansListMDL>Key}"
+                                                                        text="{LoansListMDL>Value}" />
                                                                 </items>
                                                             </ComboBox>
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAccountNo" value="{LoansModelAppr1>Bankn}" editable="{oGlobalModel>/EditA1Tab}">
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAccountNo" value="{LoansModelAppr1>Bankn}"
+                                                                editable="{oGlobalModel>/EditA1Tab}">
                                                                 <rules>
                                                                     <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <Select id="idSchematicPublic_Level1" selectedKey="{LoansModelAppr1>Lonty}" change="onActionSchematicPublic_Level1" forceSelection="false" width="8rem" editable="{oGlobalModel>/EditA1Tab}">
+                                                            <Select id="idSchematicPublic_Level1"
+                                                                selectedKey="{LoansModelAppr1>Lonty}"
+                                                                change="onActionSchematicPublic_Level1"
+                                                                forceSelection="false" width="8rem"
+                                                                editable="{oGlobalModel>/EditA1Tab}">
                                                                 <core:Item key="Schematic" text="Schematic" />
                                                                 <core:Item key="Public" text="Public" />
                                                             </Select>
-                                                            <MultiInput
-                                                                id="idLoanBranch_Level1"
-                                                                placeholder="Select Branch"
-                                                                showSuggestion="true"
+                                                            <MultiInput id="idLoanBranch_Level1"
+                                                                placeholder="Select Branch" showSuggestion="true"
                                                                 valueHelpRequest="onValueHelpLoanBranch"
-                                                                showValueHelp="true"
-                                                                value="{LoansModelAppr1>Lbtxt}"
+                                                                showValueHelp="true" value="{LoansModelAppr1>Lbtxt}"
                                                                 valueHelpOnly="true"
                                                                 tooltip="{LoansModelAppr1>Lbtxt} ({LoansModelAppr1>Lonbr})"
-                                                                editable="{oGlobalModel>/EditA1Tab}"
-                                                            />
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount_Level1" value="{LoansModelAppr1>Osamt}" change="_onChangeAmount" editable="{oGlobalModel>/EditA1Tab}">
+                                                                editable="{oGlobalModel>/EditA1Tab}" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAmount_Level1" value="{LoansModelAppr1>Osamt}"
+                                                                change="_onChangeAmount"
+                                                                editable="{oGlobalModel>/EditA1Tab}">
                                                                 <rules>
-                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                    <MaskInputRule maskFormatSymbol="C"
+                                                                        regex="[0-9.]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <TextArea id="idTabComments_Level1" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{LoansModelAppr1>Locmt}" width="100%" rows="1" maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
+                                                            <TextArea id="idTabComments_Level1" placeholder="Enter Text"
+                                                                growing="true" growingMaxLines="2"
+                                                                value="{LoansModelAppr1>Locmt}" width="100%" rows="1"
+                                                                maxLength="500" editable="{oGlobalModel>/EditA1Tab}" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
-                                            
+
                                             <!-- Fields after withdrawing the request -->
 
                                             <!-- <f:SimpleForm
@@ -396,137 +443,155 @@
 
                                                 </f:content>
                                             </f:SimpleForm> -->
+                                            <HBox class="sapUiLargeMarginTop sapUiNoMarginBottom" alignItems="Center"
+                                                wrap="Wrap">
 
+                                                <Title text="Declaration: To Download the Declaration file" level="H4"
+                                                    titleStyle="H4" class="sapUiTinyMarginEnd" />
 
-                                            <UploadCollection
-                                                id="UploadCollection_Level1"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="false"
-                                                instantUpload="false"
-                                                fileType="pdf,jpg,jpeg,png"
+                                                <Link text="Click Here" press="onLinkPress" wrapping="true" />
+
+                                            </HBox>
+                                            <UploadCollection id="UploadCollection_Level1" maximumFilenameLength="50"
+                                                maximumFileSize="10" multiple="true" sameFilenameAllowed="false"
+                                                instantUpload="false" fileType="pdf,jpg,jpeg,png,doc,docx"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="true"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
                                                 uploadButtonInvisible="{oGlobalModel>/AttachAddBtnA1}"
-                                                items="{AttachModelApprover1>/}"
-                                            >                                      
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelApprover1>FileName}" 
-                                                    enableEdit="{oGlobalModel>/EditA1Tab}" 
-                                                    enableDelete="{oGlobalModel>/EditA1Tab}"
-                                                    visibleDelete="{oGlobalModel>/EditA1Tab}" 
-                                                    deletePress="onDeleteFileItem" 
-                                                    visibleEdit="{oGlobalModel>/EditA1Tab}" 
-                                                    selected="true">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                items="{AttachModelApprover1>/}">
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelApprover1>FileName}"
+                                                        enableEdit="{oGlobalModel>/EditA1Tab}"
+                                                        enableDelete="{oGlobalModel>/EditA1Tab}"
+                                                        visibleDelete="{oGlobalModel>/EditA1Tab}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="{oGlobalModel>/EditA1Tab}" selected="true">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
 
-                                            <CheckBox text="{i18n>DeclareText_Level1}" id="idCheckBoxDeclareText_Level1" valueState="Information" selected="{oGlobalModel>/CheckBox1}" editable="{oGlobalModel>/ECBox1}" class="sapUiSmallMarginTop" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText_Level1}" id="idCheckBoxDeclareText_Level1"
+                                                valueState="Information" selected="{oGlobalModel>/CheckBox1}"
+                                                editable="{oGlobalModel>/ECBox1}" class="sapUiSmallMarginTop"
+                                                wrapping="true" />
                                         </VBox>
                                     </uxap:blocks>
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Approver 2 -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level2" titleUppercase="false" title="Approver 2" visible='{oGlobalModel>/Approver2}'>
+                        <!-- Approver 2 -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level2" titleUppercase="false" title="Approver 2"
+                            visible='{oGlobalModel>/Approver2}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level2" title="Approver 2" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level2" title="Approver 2"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level2"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level2" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr2>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr2>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr2>/CadreAbbreviation} ({VrsModelAppr2>/Zcadre})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr2>/CadreAbbreviation} ({VrsModelAppr2>/Zcadre})" />
                                                     <Label text="Zone" />
-                                                    <Input editable="false" value="{VrsModelAppr2>/ZzoneText} ({VrsModelAppr2>/Zzone})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr2>/ZzoneText} ({VrsModelAppr2>/Zzone})" />
                                                     <Label text="Branch" />
-                                                    <Input editable="false" value="{VrsModelAppr2>/ZbranchText} ({VrsModelAppr2>/Zbranch})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr2>/ZbranchText} ({VrsModelAppr2>/Zbranch})" />
                                                     <Label text="Applicant's Disciplinary Action Status" />
-                                                    <Select id="idDisciplinary2Action" selectedKey="{VrsModelAppr2>/Diast}" change="onDisciplinaryAction2" editable="{oGlobalModel>/EditA2Tab}">
+                                                    <Select id="idDisciplinary2Action"
+                                                        selectedKey="{VrsModelAppr2>/Diast}"
+                                                        change="onDisciplinaryAction2"
+                                                        editable="{oGlobalModel>/EditA2Tab}">
                                                         <core:Item key="NA" text="NA" />
                                                         <core:Item key="Contemplated" text="Contemplated" />
                                                         <core:Item key="Initiated" text="Initiated" />
                                                         <core:Item key="Pending" text="Pending" />
                                                     </Select>
                                                     <!-- <Input editable="false" value="{VrsModelAppr2>/Diast}" /> -->
-                                                    <Label text="Applicant's Action Details" required="true"/>
-                                                    <TextArea id="idDisciplinaryText_Level2" growing="true" growingMaxLines="5" value="{VrsModelAppr2>/Diade}" width="100%" rows="3" visible="false" maxLength="150" editable="{oGlobalModel>/EditA2Tab}"/>
+                                                    <Label text="Applicant's Action Details" required="true" />
+                                                    <TextArea id="idDisciplinaryText_Level2" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr2>/Diade}" width="100%"
+                                                        rows="3" visible="false" maxLength="150"
+                                                        editable="{oGlobalModel>/EditA2Tab}" />
                                                     <Label text="Tentative Date of Relieving (Subject to change)" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelAppr2>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"  />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelAppr2>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Recommending for Early Relieving" />
-                                                    <Select id="idEarlyRelievingAction_Level2" selectedKey="{VrsModelAppr2>/Erlrq}" change="onEarlyRelievingAction_Level2" editable="{oGlobalModel>/EditA2Tab}">
+                                                    <Select id="idEarlyRelievingAction_Level2"
+                                                        selectedKey="{VrsModelAppr2>/Erlrq}"
+                                                        change="onEarlyRelievingAction_Level2"
+                                                        editable="{oGlobalModel>/EditA2Tab}">
                                                         <core:Item key="No" text="No" />
                                                         <core:Item key="Yes" text="Yes" />
                                                     </Select>
-                                                    <Label text="Recommended Relieving Date" visible="{oGlobalModel>/ErldtA2}" />
-                                                    <DatePicker
-                                                        id="idRequestedRelievingDate_Level2"
+                                                    <Label text="Recommended Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtA2}" />
+                                                    <DatePicker id="idRequestedRelievingDate_Level2"
                                                         value="{path: 'VrsModelAppr2>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
                                                         visible="{oGlobalModel>/ErldtA2}"
                                                         minDate="{VrsModelAppr2>/Appdt}"
                                                         maxDate="{VrsModelAppr2>/Trldt}"
                                                         change="onActionRequestedRelievingDate_Level2"
-                                                        class="disabledInput"
-                                                        editable="{oGlobalModel>/EditA2Tab}"
-                                                    />
+                                                        class="disabledInput" editable="{oGlobalModel>/EditA2Tab}" />
                                                     <Label text="Inspection Comments" />
-                                                    <TextArea id="idInspectionComments_Level2" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr2>/Incom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA2Tab}"/>
+                                                    <TextArea id="idInspectionComments_Level2" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr2>/Incom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
                                                     <Label text="Vigilance Comments" />
-                                                    <TextArea id="idVigilanceComments_Level2" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr2>/Vicom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA2Tab}"/>
+                                                    <TextArea id="idVigilanceComments_Level2" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr2>/Vicom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
                                                     <Label text="DM Cell Comments" />
-                                                    <TextArea id="idDMCellComments_Level2" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr2>/Dmcom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA2Tab}"/>
+                                                    <TextArea id="idDMCellComments_Level2" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr2>/Dmcom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
                                                     <Label text="Recommending Authority Comments" />
-                                                    <TextArea id="idComments_Level2" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr2>/Comnt}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA2Tab}"/>
+                                                    <TextArea id="idComments_Level2" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr2>/Comnt}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <Table id="idLoansTable_Level2" inset="false" class="sapUiSizeCompact" sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr2}" items="{LoansModelAppr2>/}">
+                                            <Table id="idLoansTable_Level2" inset="false" class="sapUiSizeCompact"
+                                                sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr2}"
+                                                items="{LoansModelAppr2>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
                                                             <Title text="Loans" level="H4" />
                                                             <ToolbarSpacer />
-                                                            <Button visible="{oGlobalModel>/EditA2Tab}" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Default" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <Button visible="{oGlobalModel>/EditA2Tab}" text="Add"
+                                                                icon="sap-icon://add" press="_onAddTabRow"
+                                                                type="Default" class="sapUiContentPadding"
+                                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                                 <layoutData>
                                                                     <FlexItemData growFactor="1" />
                                                                 </layoutData>
                                                             </Button>
-                                                            <Button visible="{oGlobalModel>/EditA2Tab}" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                            <Button visible="{oGlobalModel>/EditA2Tab}" text="Delete"
+                                                                icon="sap-icon://delete" press="_onDeleteTabrow"
+                                                                type="Reject" class="sapUiContentPadding" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -553,172 +618,198 @@
                                                 <items>
                                                     <ColumnListItem>
                                                         <cells>
-                                                            <ComboBox id="idLoans_Level2" items="{path: 'LoansListMDL>/', length:10000}" showSecondaryValues="true" selectedKey="{LoansModelAppr2>Lgart}" selectionChange="onLoansListChange_Level2" editable="{oGlobalModel>/EditA2Tab}">
+                                                            <ComboBox id="idLoans_Level2"
+                                                                items="{path: 'LoansListMDL>/', length:10000}"
+                                                                showSecondaryValues="true"
+                                                                selectedKey="{LoansModelAppr2>Lgart}"
+                                                                selectionChange="onLoansListChange_Level2"
+                                                                editable="{oGlobalModel>/EditA2Tab}">
                                                                 <items>
-                                                                    <core:ListItem key="{LoansListMDL>Key}" text="{LoansListMDL>Value}" />
+                                                                    <core:ListItem key="{LoansListMDL>Key}"
+                                                                        text="{LoansListMDL>Value}" />
                                                                 </items>
                                                             </ComboBox>
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " value="{LoansModelAppr2>Bankn}" editable="{oGlobalModel>/EditA2Tab}">
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                value="{LoansModelAppr2>Bankn}"
+                                                                editable="{oGlobalModel>/EditA2Tab}">
                                                                 <rules>
                                                                     <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <Select id="idSchematicPublic_Level2" selectedKey="{LoansModelAppr2>Lonty}" change="onActionSchematicPublic_Level2" forceSelection="false" width="8rem" editable="{oGlobalModel>/EditA2Tab}">
+                                                            <Select id="idSchematicPublic_Level2"
+                                                                selectedKey="{LoansModelAppr2>Lonty}"
+                                                                change="onActionSchematicPublic_Level2"
+                                                                forceSelection="false" width="8rem"
+                                                                editable="{oGlobalModel>/EditA2Tab}">
                                                                 <core:Item key="Schematic" text="Schematic" />
                                                                 <core:Item key="Public" text="Public" />
                                                             </Select>
-                                                            <MultiInput
-                                                                id="idLoanBranch_Level2"
-                                                                placeholder="Select Branch"
-                                                                showSuggestion="true"
+                                                            <MultiInput id="idLoanBranch_Level2"
+                                                                placeholder="Select Branch" showSuggestion="true"
                                                                 valueHelpRequest="onValueHelpLoanBranch"
-                                                                showValueHelp="true"
-                                                                value="{LoansModelAppr2>Lbtxt}"
+                                                                showValueHelp="true" value="{LoansModelAppr2>Lbtxt}"
                                                                 valueHelpOnly="true"
                                                                 tooltip="{LoansModelAppr2>Lbtxt} ({LoansModelAppr2>Lonbr})"
-                                                                editable="{oGlobalModel>/EditA2Tab}"
-                                                            />
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount_Level2" value="{LoansModelAppr2>Osamt}" change="_onChangeAmount" editable="{oGlobalModel>/EditA2Tab}">
+                                                                editable="{oGlobalModel>/EditA2Tab}" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAmount_Level2" value="{LoansModelAppr2>Osamt}"
+                                                                change="_onChangeAmount"
+                                                                editable="{oGlobalModel>/EditA2Tab}">
                                                                 <rules>
-                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                    <MaskInputRule maskFormatSymbol="C"
+                                                                        regex="[0-9.]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <TextArea id="idTabComments_Level2" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{LoansModelAppr2>Locmt}" width="100%" rows="1" maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
+                                                            <TextArea id="idTabComments_Level2" placeholder="Enter Text"
+                                                                growing="true" growingMaxLines="2"
+                                                                value="{LoansModelAppr2>Locmt}" width="100%" rows="1"
+                                                                maxLength="500" editable="{oGlobalModel>/EditA2Tab}" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
 
-                                            <UploadCollection
-                                                id="UploadCollection_Level2"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="true"
-                                                instantUpload="false"
-                                                fileType="pdf,jpg,jpeg,png"
+                                            <UploadCollection id="UploadCollection_Level2" maximumFilenameLength="50"
+                                                maximumFileSize="10" multiple="true" sameFilenameAllowed="true"
+                                                instantUpload="false" fileType="pdf,jpg,jpeg,png"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="true"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
                                                 uploadButtonInvisible="{oGlobalModel>/AttachAddBtnA2}"
-                                                items="{AttachModelApprover2>/}"
-                                            >
+                                                items="{AttachModelApprover2>/}">
 
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelApprover2>FileName}" 
-                                                    enableEdit="{oGlobalModel>/EditA2Tab}" 
-                                                    enableDelete="{oGlobalModel>/EditA2Tab}"
-                                                    visibleDelete="{oGlobalModel>/EditA2Tab}" 
-                                                    deletePress="onDeleteFileItem" 
-                                                    visibleEdit="{oGlobalModel>/EditA2Tab}"
-                                                    selected="false">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelApprover2>FileName}"
+                                                        enableEdit="{oGlobalModel>/EditA2Tab}"
+                                                        enableDelete="{oGlobalModel>/EditA2Tab}"
+                                                        visibleDelete="{oGlobalModel>/EditA2Tab}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="{oGlobalModel>/EditA2Tab}" selected="false">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
 
-                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level2" valueState="Information" selected="{oGlobalModel>/CheckBox2}" editable="{oGlobalModel>/ECBox2}" class="sapUiSmallMarginTop" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level2"
+                                                valueState="Information" selected="{oGlobalModel>/CheckBox2}"
+                                                editable="{oGlobalModel>/ECBox2}" class="sapUiSmallMarginTop"
+                                                wrapping="true" />
                                         </VBox>
                                     </uxap:blocks>
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Approver 3 -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level3" titleUppercase="false" title="Approver 3" visible='{oGlobalModel>/Approver3}'>
+                        <!-- Approver 3 -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level3" titleUppercase="false" title="Approver 3"
+                            visible='{oGlobalModel>/Approver3}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level3" title="Approver 3" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level3" title="Approver 3"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level3"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level3" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr3>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr3>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr3>/CadreAbbreviation} ({VrsModelAppr3>/Zcadre})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr3>/CadreAbbreviation} ({VrsModelAppr3>/Zcadre})" />
                                                     <Label text="Zone" />
-                                                    <Input editable="false" value="{VrsModelAppr3>/ZzoneText} ({VrsModelAppr3>/Zzone})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr3>/ZzoneText} ({VrsModelAppr3>/Zzone})" />
                                                     <Label text="Branch" />
-                                                    <Input editable="false" value="{VrsModelAppr3>/ZbranchText} ({VrsModelAppr3>/Zbranch})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr3>/ZbranchText} ({VrsModelAppr3>/Zbranch})" />
                                                     <Label text="Applicant's Disciplinary Action Status" />
                                                     <!-- <Input editable="false" value="{VrsModelAppr3>/Diast}" /> -->
-                                                    <Select id="idDisciplinary3Action" selectedKey="{VrsModelAppr3>/Diast}" change="onDisciplinaryAction3" editable="{oGlobalModel>/EditA3Tab}">
+                                                    <Select id="idDisciplinary3Action"
+                                                        selectedKey="{VrsModelAppr3>/Diast}"
+                                                        change="onDisciplinaryAction3"
+                                                        editable="{oGlobalModel>/EditA3Tab}">
                                                         <core:Item key="NA" text="NA" />
                                                         <core:Item key="Contemplated" text="Contemplated" />
                                                         <core:Item key="Initiated" text="Initiated" />
                                                         <core:Item key="Pending" text="Pending" />
                                                     </Select>
-                                                    <Label text="Applicant's Disciplinary Action Details" required="true"/>
-                                                    <TextArea editable="{oGlobalModel>/EditA3Tab}" id="idDisciplinaryText_Level3" growing="true" growingMaxLines="5" value="{VrsModelAppr3>/Diade}" width="100%" rows="3" visible="false" maxLength="150" />
+                                                    <Label text="Applicant's Disciplinary Action Details"
+                                                        required="true" />
+                                                    <TextArea editable="{oGlobalModel>/EditA3Tab}"
+                                                        id="idDisciplinaryText_Level3" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr3>/Diade}" width="100%"
+                                                        rows="3" visible="false" maxLength="150" />
                                                     <Label text="Tentative Date of Relieving (Subject to change)" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelAppr3>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelAppr3>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Recommending / Approving for Early Relieving" />
-                                                    <Select id="idEarlyRelievingAction_Level3" selectedKey="{VrsModelAppr3>/Erlrq}" change="onEarlyRelievingAction_Level3" editable="{oGlobalModel>/EditA3Tab}">
+                                                    <Select id="idEarlyRelievingAction_Level3"
+                                                        selectedKey="{VrsModelAppr3>/Erlrq}"
+                                                        change="onEarlyRelievingAction_Level3"
+                                                        editable="{oGlobalModel>/EditA3Tab}">
                                                         <core:Item key="No" text="No" />
                                                         <core:Item key="Yes" text="Yes" />
                                                     </Select>
-                                                    <Label text="Recommended / Approved Relieving Date" visible="{oGlobalModel>/ErldtA3}"/>
-                                                    <DatePicker
-                                                        id="idRequestedRelievingDate_Level3"
+                                                    <Label text="Recommended / Approved Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtA3}" />
+                                                    <DatePicker id="idRequestedRelievingDate_Level3"
                                                         value="{path: 'VrsModelAppr3>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
                                                         visible="{oGlobalModel>/ErldtA3}"
                                                         minDate="{VrsModelAppr3>/Appdt}"
                                                         maxDate="{VrsModelAppr3>/Trldt}"
                                                         change="onActionRequestedRelievingDate_Level3"
-                                                        class="disabledInput"
-                                                        editable="{oGlobalModel>/EditA3Tab}"
-                                                    />
+                                                        class="disabledInput" editable="{oGlobalModel>/EditA3Tab}" />
                                                     <Label text="Inspection Comments" />
-                                                    <TextArea id="idInsCmtLevel3" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr3>/Incom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
+                                                    <TextArea id="idInsCmtLevel3" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelAppr3>/Incom}" width="100%" rows="3"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
                                                     <Label text="Vigilance Comments" />
-                                                    <TextArea id="idVigCmtLevel3" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr3>/Vicom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA3Tab}"/>
+                                                    <TextArea id="idVigCmtLevel3" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="5"
+                                                        value="{VrsModelAppr3>/Vicom}" width="100%" rows="3"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
                                                     <Label text="DM Cell Comments" />
-                                                    <TextArea id="idDMCmtLevel3" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{VrsModelAppr3>/Dmcom}" width="100%" rows="3" maxLength="500" editable="{oGlobalModel>/EditA3Tab}"/>
+                                                    <TextArea id="idDMCmtLevel3" placeholder="Enter Text" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr3>/Dmcom}" width="100%"
+                                                        rows="3" maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
                                                     <Label text="Recommending / Approving Authority Comments" />
-                                                    <TextArea id="idComments_Level3" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr3>/Comnt}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA3Tab}"/>
+                                                    <TextArea id="idComments_Level3" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr3>/Comnt}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <Table id="idLoansTable_Level3" inset="false" class="sapUiSizeCompact" sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr3}" items="{LoansModelAppr3>/}">
+                                            <Table id="idLoansTable_Level3" inset="false" class="sapUiSizeCompact"
+                                                sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr3}"
+                                                items="{LoansModelAppr3>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
                                                             <Title text="Loans" level="H4" />
                                                             <ToolbarSpacer />
-                                                            <Button visible="{oGlobalModel>/EditA3Tab}" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Default" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <Button visible="{oGlobalModel>/EditA3Tab}" text="Add"
+                                                                icon="sap-icon://add" press="_onAddTabRow"
+                                                                type="Default" class="sapUiContentPadding"
+                                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                                 <layoutData>
                                                                     <FlexItemData growFactor="1" />
                                                                 </layoutData>
                                                             </Button>
-                                                            <Button visible="{oGlobalModel>/EditA3Tab}" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                            <Button visible="{oGlobalModel>/EditA3Tab}" text="Delete"
+                                                                icon="sap-icon://delete" press="_onDeleteTabrow"
+                                                                type="Reject" class="sapUiContentPadding" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -745,179 +836,215 @@
                                                 <items>
                                                     <ColumnListItem>
                                                         <cells>
-                                                            <ComboBox id="idLoans_Level3" items="{path: 'LoansListMDL>/', length:10000}" showSecondaryValues="true" selectedKey="{LoansModelAppr3>Lgart}" selectionChange="onLoansListChange_Level3" editable="{oGlobalModel>/EditA3Tab}">
+                                                            <ComboBox id="idLoans_Level3"
+                                                                items="{path: 'LoansListMDL>/', length:10000}"
+                                                                showSecondaryValues="true"
+                                                                selectedKey="{LoansModelAppr3>Lgart}"
+                                                                selectionChange="onLoansListChange_Level3"
+                                                                editable="{oGlobalModel>/EditA3Tab}">
                                                                 <items>
-                                                                    <core:ListItem key="{LoansListMDL>Key}" text="{LoansListMDL>Value}" />
+                                                                    <core:ListItem key="{LoansListMDL>Key}"
+                                                                        text="{LoansListMDL>Value}" />
                                                                 </items>
                                                             </ComboBox>
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " value="{LoansModelAppr3>Bankn}" change="_onChangeAccountNo_Level3" editable="{oGlobalModel>/EditA3Tab}">
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                value="{LoansModelAppr3>Bankn}"
+                                                                change="_onChangeAccountNo_Level3"
+                                                                editable="{oGlobalModel>/EditA3Tab}">
                                                                 <rules>
                                                                     <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <Select id="idSchematicPublic_Level3" selectedKey="{LoansModelAppr3>Lonty}" change="onActionSchematicPublic_Level3" forceSelection="false" width="8rem" editable="{oGlobalModel>/EditA3Tab}">
+                                                            <Select id="idSchematicPublic_Level3"
+                                                                selectedKey="{LoansModelAppr3>Lonty}"
+                                                                change="onActionSchematicPublic_Level3"
+                                                                forceSelection="false" width="8rem"
+                                                                editable="{oGlobalModel>/EditA3Tab}">
                                                                 <core:Item key="Schematic" text="Schematic" />
                                                                 <core:Item key="Public" text="Public" />
                                                             </Select>
-                                                            <MultiInput
-                                                                id="idLoanBranch_Level3"
-                                                                placeholder="Select Branch"
-                                                                showSuggestion="true"
+                                                            <MultiInput id="idLoanBranch_Level3"
+                                                                placeholder="Select Branch" showSuggestion="true"
                                                                 valueHelpRequest="onValueHelpLoanBranch"
-                                                                showValueHelp="true"
-                                                                value="{LoansModelAppr3>Lbtxt}"
+                                                                showValueHelp="true" value="{LoansModelAppr3>Lbtxt}"
                                                                 valueHelpOnly="true"
                                                                 tooltip="{LoansModelAppr3>Lbtxt} ({LoansModelAppr3>Lonbr})"
-                                                                editable="{oGlobalModel>/EditA3Tab}"
-                                                            />
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount_Level3" value="{LoansModelAppr3>Osamt}" change="_onChangeAmount" editable="{oGlobalModel>/EditA3Tab}">
+                                                                editable="{oGlobalModel>/EditA3Tab}" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAmount_Level3" value="{LoansModelAppr3>Osamt}"
+                                                                change="_onChangeAmount"
+                                                                editable="{oGlobalModel>/EditA3Tab}">
                                                                 <rules>
-                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                    <MaskInputRule maskFormatSymbol="C"
+                                                                        regex="[0-9.]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <TextArea id="idTabComments_Level3" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{LoansModelAppr3>Locmt}" width="100%" rows="1" maxLength="500" editable="{oGlobalModel>/EditA3Tab}"/>
+                                                            <TextArea id="idTabComments_Level3" placeholder="Enter Text"
+                                                                growing="true" growingMaxLines="2"
+                                                                value="{LoansModelAppr3>Locmt}" width="100%" rows="1"
+                                                                maxLength="500" editable="{oGlobalModel>/EditA3Tab}" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
 
-                                            <UploadCollection
-                                                id="UploadCollection_Level3"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="true"
-                                                instantUpload="false"
-                                                fileType="pdf,jpg,jpeg,png"
+                                            <UploadCollection id="UploadCollection_Level3" maximumFilenameLength="50"
+                                                maximumFileSize="10" multiple="true" sameFilenameAllowed="true"
+                                                instantUpload="false" fileType="pdf,jpg,jpeg,png"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="true"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
                                                 uploadButtonInvisible="{oGlobalModel>/AttachAddBtnA3}"
-                                                items="{AttachModelApprover3>/}"
-                                            >                                      
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelApprover3>FileName}" 
-                                                    enableEdit="{oGlobalModel>/EditA3Tab}" 
-                                                    enableDelete="{oGlobalModel>/EditA3Tab}"
-                                                    visibleDelete="{oGlobalModel>/EditA3Tab}" 
-                                                    deletePress="onDeleteFileItem" 
-                                                    visibleEdit="{oGlobalModel>/EditA3Tab}" 
-                                                    selected="false">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                items="{AttachModelApprover3>/}">
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelApprover3>FileName}"
+                                                        enableEdit="{oGlobalModel>/EditA3Tab}"
+                                                        enableDelete="{oGlobalModel>/EditA3Tab}"
+                                                        visibleDelete="{oGlobalModel>/EditA3Tab}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="{oGlobalModel>/EditA3Tab}" selected="false">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
 
-                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level3" valueState="Information" selected="{oGlobalModel>/CheckBox3}" editable="{oGlobalModel>/ECBox3}" class="sapUiSmallMarginTop" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level3"
+                                                valueState="Information" selected="{oGlobalModel>/CheckBox3}"
+                                                editable="{oGlobalModel>/ECBox3}" class="sapUiSmallMarginTop"
+                                                wrapping="true" />
                                         </VBox>
                                     </uxap:blocks>
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Approver 4 -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level4" titleUppercase="false" title="Approver 4" visible='{oGlobalModel>/Approver4}'>
+                        <!-- Approver 4 -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level4" titleUppercase="false" title="Approver 4"
+                            visible='{oGlobalModel>/Approver4}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level4" title="Approver 4" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level4" title="Approver 4"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level4"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level4" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr4>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr4>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr4>/CadreAbbreviation} ({VrsModelAppr4>/Zcadre})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr4>/CadreAbbreviation} ({VrsModelAppr4>/Zcadre})" />
                                                     <Label text="Zone" />
-                                                    <Input editable="false" value="{VrsModelAppr4>/ZzoneText} ({VrsModelAppr4>/Zzone})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr4>/ZzoneText} ({VrsModelAppr4>/Zzone})" />
                                                     <Label text="Branch" />
-                                                    <Input editable="false" value="{VrsModelAppr4>/ZbranchText} ({VrsModelAppr4>/Zbranch})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr4>/ZbranchText} ({VrsModelAppr4>/Zbranch})" />
                                                     <Label text="Applicant's Disciplinary Action Status" />
-                                                    <Select id="idDisciplinary4Action" selectedKey="{VrsModelAppr4>/Diast}" change="onDisciplinaryAction4" editable="{oGlobalModel>/EditA4Tab}">
+                                                    <Select id="idDisciplinary4Action"
+                                                        selectedKey="{VrsModelAppr4>/Diast}"
+                                                        change="onDisciplinaryAction4"
+                                                        editable="{oGlobalModel>/EditA4Tab}">
                                                         <core:Item key="NA" text="NA" />
                                                         <core:Item key="Contemplated" text="Contemplated" />
                                                         <core:Item key="Initiated" text="Initiated" />
                                                         <core:Item key="Pending" text="Pending" />
                                                     </Select>
-                                                    <Label text="Applicant's  Action Details" required="true"/>
-                                                    <TextArea editable="{oGlobalModel>/EditA4Tab}" id="idDisciplinaryText_Level4" growing="true" growingMaxLines="5" value="{VrsModelAppr4>/Diade}" width="100%" rows="3" visible="false" maxLength="150" />
+                                                    <Label text="Applicant's  Action Details" required="true" />
+                                                    <TextArea editable="{oGlobalModel>/EditA4Tab}"
+                                                        id="idDisciplinaryText_Level4" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr4>/Diade}" width="100%"
+                                                        rows="3" visible="false" maxLength="150" />
                                                     <Label text="Tentative Date of Relieving" />
                                                     <!-- <DatePicker editable="{oGlobalModel>/EditA4Tab}" value="{path: 'VrsModelAppr4>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" /> -->
-                                                    <DatePicker editable="false" value="{path: 'VrsModelAppr4>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelAppr4>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Submission for Early Relieving" />
-                                                    <Select id="idEarlyRelievingAction_Level4" selectedKey="{VrsModelAppr4>/Erlrq}" change="onEarlyRelievingAction_Level4" editable="{oGlobalModel>/EditA4Tab}">
+                                                    <Select id="idEarlyRelievingAction_Level4"
+                                                        selectedKey="{VrsModelAppr4>/Erlrq}"
+                                                        change="onEarlyRelievingAction_Level4"
+                                                        editable="{oGlobalModel>/EditA4Tab}">
                                                         <core:Item key="No" text="No" />
                                                         <core:Item key="Yes" text="Yes" />
                                                     </Select>
-                                                    <Label text="Submitted Relieving Date" visible="{oGlobalModel>/ErldtA4}"/>
-                                                    <DatePicker
-                                                        id="idRequestedRelievingDate_Level4"
+                                                    <Label text="Submitted Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtA4}" />
+                                                    <DatePicker id="idRequestedRelievingDate_Level4"
                                                         value="{path: 'VrsModelAppr4>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
                                                         visible="{oGlobalModel>/ErldtA4}"
                                                         minDate="{VrsModelAppr4>/Appdt}"
                                                         maxDate="{VrsModelAppr4>/Trldt}"
                                                         change="onActionRequestedRelievingDate_Level4"
-                                                        class="disabledInput"
-                                                        editable="{oGlobalModel>/EditA4Tab}"
-                                                    />
+                                                        class="disabledInput" editable="{oGlobalModel>/EditA4Tab}" />
                                                     <Label text="Inspection Comments" />
-                                                    <TextArea id="idInspectionComments_Level4" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr4>/Incom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
+                                                    <TextArea id="idInspectionComments_Level4" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr4>/Incom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
                                                     <Label text="Vigilance Comments" />
-                                                    <TextArea id="idVigilanceComments_Level4" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr4>/Vicom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
+                                                    <TextArea id="idVigilanceComments_Level4" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr4>/Vicom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
                                                     <Label text="DM Cell Comments" />
-                                                    <TextArea id="idDMCellComments_Level4" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr4>/Dmcom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}"/>
+                                                    <TextArea id="idDMCellComments_Level4" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr4>/Dmcom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
                                                     <Label text="Processing Officer Comments" />
-                                                    <TextArea id="idComments_Level4" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr4>/Comnt}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}"/>
-                                                    <Label text="Sanctioning Authority PF No" visible="false"/>
-                                                    <Input value="{VrsModelAppr4>/RecommLev4_SanctionPFNo}" visible="false" editable="{oGlobalModel>/EditA4Tab}"/>
-                                                    <Label text="Name" visible="false"/>
-                                                    <Input editable="false" value="{VrsModelAppr4>/RecommLev4_SanctionName}" visible="false"/>
-                                                    <Label text="Position" visible="false"/>
-                                                    <Input editable="false" value="{VrsModelAppr4>/RecommLev4_SanctionPosition}" visible="false"/>
-                                                    <Label text="Remarks" visible="false"/>
-                                                    <TextArea id="idRemarks_Level4" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr4>/RecommLev4_SanctionRemarks}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}" visible="false" />
+                                                    <TextArea id="idComments_Level4" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr4>/Comnt}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
+                                                    <Label text="Sanctioning Authority PF No" visible="false" />
+                                                    <Input value="{VrsModelAppr4>/RecommLev4_SanctionPFNo}"
+                                                        visible="false" editable="{oGlobalModel>/EditA4Tab}" />
+                                                    <Label text="Name" visible="false" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr4>/RecommLev4_SanctionName}"
+                                                        visible="false" />
+                                                    <Label text="Position" visible="false" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr4>/RecommLev4_SanctionPosition}"
+                                                        visible="false" />
+                                                    <Label text="Remarks" visible="false" />
+                                                    <TextArea id="idRemarks_Level4" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr4>/RecommLev4_SanctionRemarks}" width="100%"
+                                                        rows="2" maxLength="500" editable="{oGlobalModel>/EditA4Tab}"
+                                                        visible="false" />
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <Table id="idLoansTable_Level4" inset="false" class="sapUiSizeCompact" sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr4}" items="{LoansModelAppr4>/}">
+                                            <Table id="idLoansTable_Level4" inset="false" class="sapUiSizeCompact"
+                                                sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr4}"
+                                                items="{LoansModelAppr4>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
                                                             <Title text="Loans" level="H4" />
                                                             <ToolbarSpacer />
-                                                            <Button visible="{oGlobalModel>/EditA4Tab}" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Default" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <Button visible="{oGlobalModel>/EditA4Tab}" text="Add"
+                                                                icon="sap-icon://add" press="_onAddTabRow"
+                                                                type="Default" class="sapUiContentPadding"
+                                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                                 <layoutData>
                                                                     <FlexItemData growFactor="1" />
                                                                 </layoutData>
                                                             </Button>
-                                                            <Button visible="{oGlobalModel>/EditA4Tab}" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                            <Button visible="{oGlobalModel>/EditA4Tab}" text="Delete"
+                                                                icon="sap-icon://delete" press="_onDeleteTabrow"
+                                                                type="Reject" class="sapUiContentPadding" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -944,175 +1071,202 @@
                                                 <items>
                                                     <ColumnListItem>
                                                         <cells>
-                                                            <ComboBox id="idLoans_Level4" items="{path: 'LoansListMDL>/', length:10000}" showSecondaryValues="true" selectedKey="{LoansModelAppr4>Lgart}" selectionChange="onLoansListChange_Level4" editable="{oGlobalModel>/EditA4Tab}">
+                                                            <ComboBox id="idLoans_Level4"
+                                                                items="{path: 'LoansListMDL>/', length:10000}"
+                                                                showSecondaryValues="true"
+                                                                selectedKey="{LoansModelAppr4>Lgart}"
+                                                                selectionChange="onLoansListChange_Level4"
+                                                                editable="{oGlobalModel>/EditA4Tab}">
                                                                 <items>
-                                                                    <core:ListItem key="{LoansListMDL>Key}" text="{LoansListMDL>Value}" />
+                                                                    <core:ListItem key="{LoansListMDL>Key}"
+                                                                        text="{LoansListMDL>Value}" />
                                                                 </items>
                                                             </ComboBox>
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " value="{LoansModelAppr4>Bankn}" change="_onChangeAccountNo_Level4" editable="{oGlobalModel>/EditA4Tab}">
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                value="{LoansModelAppr4>Bankn}"
+                                                                change="_onChangeAccountNo_Level4"
+                                                                editable="{oGlobalModel>/EditA4Tab}">
                                                                 <rules>
                                                                     <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <Select id="idSchematicPublic_Level4" selectedKey="{LoansModelAppr4>Lonty}" change="onActionSchematicPublic_Level4" forceSelection="false" width="8rem" editable="{oGlobalModel>/EditA4Tab}">
+                                                            <Select id="idSchematicPublic_Level4"
+                                                                selectedKey="{LoansModelAppr4>Lonty}"
+                                                                change="onActionSchematicPublic_Level4"
+                                                                forceSelection="false" width="8rem"
+                                                                editable="{oGlobalModel>/EditA4Tab}">
                                                                 <core:Item key="Schematic" text="Schematic" />
                                                                 <core:Item key="Public" text="Public" />
                                                             </Select>
-                                                            <MultiInput
-                                                                id="idLoanBranch_Level4"
-                                                                placeholder="Select Branch"
-                                                                showSuggestion="true"
+                                                            <MultiInput id="idLoanBranch_Level4"
+                                                                placeholder="Select Branch" showSuggestion="true"
                                                                 valueHelpRequest="onValueHelpLoanBranch"
-                                                                showValueHelp="true"
-                                                                value="{LoansModelAppr4>Lbtxt}"
+                                                                showValueHelp="true" value="{LoansModelAppr4>Lbtxt}"
                                                                 valueHelpOnly="true"
                                                                 tooltip="{LoansModelAppr4>Lbtxt} ({LoansModelAppr4>Lonbr})"
-                                                                editable="{oGlobalModel>/EditA4Tab}"
-                                                            />
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount_Level4" value="{LoansModelAppr4>Osamt}" change="_onChangeAmount" editable="{oGlobalModel>/EditA4Tab}">
+                                                                editable="{oGlobalModel>/EditA4Tab}" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAmount_Level4" value="{LoansModelAppr4>Osamt}"
+                                                                change="_onChangeAmount"
+                                                                editable="{oGlobalModel>/EditA4Tab}">
                                                                 <rules>
-                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                    <MaskInputRule maskFormatSymbol="C"
+                                                                        regex="[0-9.]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <TextArea id="idTabComments_Level4" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{LoansModelAppr4>Locmt}" width="100%" rows="1" maxLength="500" editable="{oGlobalModel>/EditA4Tab}"/>
+                                                            <TextArea id="idTabComments_Level4" placeholder="Enter Text"
+                                                                growing="true" growingMaxLines="2"
+                                                                value="{LoansModelAppr4>Locmt}" width="100%" rows="1"
+                                                                maxLength="500" editable="{oGlobalModel>/EditA4Tab}" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
 
-                                            <UploadCollection
-                                                id="UploadCollection_Level4"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="true"
-                                                instantUpload="false"
-                                                fileType="pdf,jpg,jpeg,png"
+                                            <UploadCollection id="UploadCollection_Level4" maximumFilenameLength="50"
+                                                maximumFileSize="10" multiple="true" sameFilenameAllowed="true"
+                                                instantUpload="false" fileType="pdf,jpg,jpeg,png"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="true"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
                                                 uploadButtonInvisible="{oGlobalModel>/AttachAddBtnA4}"
-                                                items="{AttachModelApprover4>/}"
-                                            >                                      
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelApprover4>FileName}" 
-                                                    enableEdit="{oGlobalModel>/EditA4Tab}" 
-                                                    enableDelete="{oGlobalModel>/EditA4Tab}"
-                                                    visibleDelete="{oGlobalModel>/EditA4Tab}" 
-                                                    deletePress="onDeleteFileItem" 
-                                                    visibleEdit="{oGlobalModel>/EditA4Tab}" 
-                                                    selected="false">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                items="{AttachModelApprover4>/}">
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelApprover4>FileName}"
+                                                        enableEdit="{oGlobalModel>/EditA4Tab}"
+                                                        enableDelete="{oGlobalModel>/EditA4Tab}"
+                                                        visibleDelete="{oGlobalModel>/EditA4Tab}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="{oGlobalModel>/EditA4Tab}" selected="false">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
 
-                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level4" valueState="Information" selected="{oGlobalModel>/CheckBox4}" editable="{oGlobalModel>/ECBox4}" class="sapUiSmallMarginTop" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText_Level2}" id="idCheckBoxDeclareText_Level4"
+                                                valueState="Information" selected="{oGlobalModel>/CheckBox4}"
+                                                editable="{oGlobalModel>/ECBox4}" class="sapUiSmallMarginTop"
+                                                wrapping="true" />
                                         </VBox>
                                     </uxap:blocks>
                                 </uxap:ObjectPageSubSection>
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Approver 5 -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level5" titleUppercase="false" title="Approver 5" visible='{oGlobalModel>/Approver5}'>
+                        <!-- Approver 5 -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level5" titleUppercase="false" title="Approver 5"
+                            visible='{oGlobalModel>/Approver5}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level5" title="Approver 5" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level5" title="Approver 5"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level5"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level5" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr5>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr5>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr5>/CadreAbbreviation} ({VrsModelAppr5>/Zcadre})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr5>/CadreAbbreviation} ({VrsModelAppr5>/Zcadre})" />
                                                     <Label text="Zone" />
-                                                    <Input editable="false" value="{VrsModelAppr5>/ZzoneText} ({VrsModelAppr5>/Zzone})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr5>/ZzoneText} ({VrsModelAppr5>/Zzone})" />
                                                     <Label text="Branch" />
-                                                    <Input editable="false" value="{VrsModelAppr5>/ZbranchText} ({VrsModelAppr5>/Zbranch})" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr5>/ZbranchText} ({VrsModelAppr5>/Zbranch})" />
                                                     <!-- <Label text="Disciplinary Action Status" /> -->
                                                     <!-- <Input editable="false" value="{VrsModelAppr5>/Diast}" /> -->
                                                     <Label text="Applicant's Disciplinary Action Status" />
-                                                    <Select id="idDisciplinary5Action" selectedKey="{VrsModelAppr4>/Diast}" change="onDisciplinaryAction4" editable="{oGlobalModel>/EditA5Tab}">
+                                                    <Select id="idDisciplinary5Action"
+                                                        selectedKey="{VrsModelAppr4>/Diast}"
+                                                        change="onDisciplinaryAction4"
+                                                        editable="{oGlobalModel>/EditA5Tab}">
                                                         <core:Item key="NA" text="NA" />
                                                         <core:Item key="Contemplated" text="Contemplated" />
                                                         <core:Item key="Initiated" text="Initiated" />
                                                         <core:Item key="Pending" text="Pending" />
                                                     </Select>
                                                     <!-- <Input editable="false" value="{VrsModelAppr4>/Diast}" /> -->
-                                                    <Label text="Applicant's  Action Details" required="true"/>
-                                                    <TextArea editable="{oGlobalModel>/EditA5Tab}" id="idDisciplinaryText_Level5" growing="true" growingMaxLines="5" value="{VrsModelAppr5>/Diade}" width="100%" rows="3" visible="false" maxLength="150" />
+                                                    <Label text="Applicant's  Action Details" required="true" />
+                                                    <TextArea editable="{oGlobalModel>/EditA5Tab}"
+                                                        id="idDisciplinaryText_Level5" growing="true"
+                                                        growingMaxLines="5" value="{VrsModelAppr5>/Diade}" width="100%"
+                                                        rows="3" visible="false" maxLength="150" />
                                                     <!-- <Label text="Applicant's  Action Details" required="true"/>
                                                     <TextArea editable="false" id="idDisciplinaryText_Level5" growing="true" growingMaxLines="5" value="{VrsModelAppr5>/Diade}" width="100%" rows="3" visible="false" maxLength="150" /> -->
                                                     <Label text="Tentative Date of Relieving" />
-                                                    <DatePicker editable="false" value="{path: 'VrsModelAppr5>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <DatePicker editable="false"
+                                                        value="{path: 'VrsModelAppr5>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
                                                     <Label text="Submission for Early Relieving" />
-                                                    <Select id="idEarlyRelievingAction_Level5" selectedKey="{VrsModelAppr5>/Erlrq}" change="onEarlyRelievingAction_Level5" editable="{oGlobalModel>/EditA5Tab}">
+                                                    <Select id="idEarlyRelievingAction_Level5"
+                                                        selectedKey="{VrsModelAppr5>/Erlrq}"
+                                                        change="onEarlyRelievingAction_Level5"
+                                                        editable="{oGlobalModel>/EditA5Tab}">
                                                         <core:Item key="No" text="No" />
                                                         <core:Item key="Yes" text="Yes" />
                                                     </Select>
-                                                    <Label text="Submitted Relieving Date" visible="{oGlobalModel>/ErldtA5}"/>
-                                                    <DatePicker
-                                                        id="idRequestedRelievingDate_Level5"
+                                                    <Label text="Submitted Relieving Date"
+                                                        visible="{oGlobalModel>/ErldtA5}" />
+                                                    <DatePicker id="idRequestedRelievingDate_Level5"
                                                         value="{path: 'VrsModelAppr5>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
                                                         visible="{oGlobalModel>/ErldtA5}"
                                                         minDate="{VrsModelAppr5>/Appdt}"
                                                         maxDate="{VrsModelAppr5>/Trldt}"
                                                         change="onActionRequestedRelievingDate_Level5"
-                                                        class="disabledInput"
-                                                        editable="{oGlobalModel>/EditA5Tab}"
-                                                    />
+                                                        class="disabledInput" editable="{oGlobalModel>/EditA5Tab}" />
                                                     <Label text="Inspection Comments" />
-                                                    <TextArea id="idInspectionComments_Level5" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr5>/Incom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA5Tab}"/>
+                                                    <TextArea id="idInspectionComments_Level5" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr5>/Incom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
                                                     <Label text="Vigilance Comments" />
-                                                    <TextArea id="idVigilanceComments_Level5" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr5>/Vicom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA5Tab}"/>
+                                                    <TextArea id="idVigilanceComments_Level5" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr5>/Vicom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
                                                     <Label text="DM Cell Comments" />
-                                                    <TextArea id="idDMCellComments_Level5" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr5>/Dmcom}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
+                                                    <TextArea id="idDMCellComments_Level5" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr5>/Dmcom}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
                                                     <Label text="Comments" />
-                                                    <TextArea id="idComments_Level5" placeholder="Enter Text" growing="true" growingMaxLines="3" value="{VrsModelAppr5>/Comnt}" width="100%" rows="2" maxLength="500" editable="{oGlobalModel>/EditA5Tab}"/>
+                                                    <TextArea id="idComments_Level5" placeholder="Enter Text"
+                                                        growing="true" growingMaxLines="3"
+                                                        value="{VrsModelAppr5>/Comnt}" width="100%" rows="2"
+                                                        maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
                                                 </f:content>
                                             </f:SimpleForm>
 
-                                            <Table id="idLoansTable_Level5" inset="false" class="sapUiSizeCompact" sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr5}" items="{LoansModelAppr5>/}">
+                                            <Table id="idLoansTable_Level5" inset="false" class="sapUiSizeCompact"
+                                                sticky="ColumnHeaders" mode="{oGlobalModel>/LoanTableAppr5}"
+                                                items="{LoansModelAppr5>/}">
                                                 <headerToolbar>
                                                     <OverflowToolbar>
                                                         <content>
                                                             <Title text="Loans" level="H4" />
                                                             <ToolbarSpacer />
-                                                            <Button visible="{oGlobalModel>/EditA5Tab}" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Default" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                            <Button visible="{oGlobalModel>/EditA5Tab}" text="Add"
+                                                                icon="sap-icon://add" press="_onAddTabRow"
+                                                                type="Default" class="sapUiContentPadding"
+                                                                ariaDescribedBy="defaultButtonDescription genericButtonDescription">
                                                                 <layoutData>
                                                                     <FlexItemData growFactor="1" />
                                                                 </layoutData>
                                                             </Button>
-                                                            <Button visible="{oGlobalModel>/EditA5Tab}" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                            <Button visible="{oGlobalModel>/EditA5Tab}" text="Delete"
+                                                                icon="sap-icon://delete" press="_onDeleteTabrow"
+                                                                type="Reject" class="sapUiContentPadding" />
                                                         </content>
                                                     </OverflowToolbar>
                                                 </headerToolbar>
@@ -1139,75 +1293,80 @@
                                                 <items>
                                                     <ColumnListItem>
                                                         <cells>
-                                                            <ComboBox id="idLoans_Level5" items="{path: 'LoansListMDL>/', length:10000}" showSecondaryValues="true" selectedKey="{LoansModelAppr5>Lgart}" selectionChange="onLoansListChange_Level5" editable="{oGlobalModel>/EditA5Tab}">
+                                                            <ComboBox id="idLoans_Level5"
+                                                                items="{path: 'LoansListMDL>/', length:10000}"
+                                                                showSecondaryValues="true"
+                                                                selectedKey="{LoansModelAppr5>Lgart}"
+                                                                selectionChange="onLoansListChange_Level5"
+                                                                editable="{oGlobalModel>/EditA5Tab}">
                                                                 <items>
-                                                                    <core:ListItem key="{LoansListMDL>Key}" text="{LoansListMDL>Value}" />
+                                                                    <core:ListItem key="{LoansListMDL>Key}"
+                                                                        text="{LoansListMDL>Value}" />
                                                                 </items>
                                                             </ComboBox>
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " value="{LoansModelAppr5>Bankn}" change="_onChangeAccountNo_Level5" editable="{oGlobalModel>/EditA5Tab}">
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                value="{LoansModelAppr5>Bankn}"
+                                                                change="_onChangeAccountNo_Level5"
+                                                                editable="{oGlobalModel>/EditA5Tab}">
                                                                 <rules>
                                                                     <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <Select id="idSchematicPublic_Level5" selectedKey="{LoansModelAppr5>Lonty}" change="onActionSchematicPublic_Level5" forceSelection="false" width="8rem" editable="{oGlobalModel>/EditA5Tab}">
+                                                            <Select id="idSchematicPublic_Level5"
+                                                                selectedKey="{LoansModelAppr5>Lonty}"
+                                                                change="onActionSchematicPublic_Level5"
+                                                                forceSelection="false" width="8rem"
+                                                                editable="{oGlobalModel>/EditA5Tab}">
                                                                 <core:Item key="Schematic" text="Schematic" />
                                                                 <core:Item key="Public" text="Public" />
                                                             </Select>
-                                                            <MultiInput
-                                                                id="idLoanBranch_Level5"
-                                                                placeholder="Select Branch"
-                                                                showSuggestion="true"
+                                                            <MultiInput id="idLoanBranch_Level5"
+                                                                placeholder="Select Branch" showSuggestion="true"
                                                                 valueHelpRequest="onValueHelpLoanBranch"
-                                                                showValueHelp="true"
-                                                                value="{LoansModelAppr5>Lbtxt}"
+                                                                showValueHelp="true" value="{LoansModelAppr5>Lbtxt}"
                                                                 valueHelpOnly="true"
                                                                 tooltip="{LoansModelAppr5>Lbtxt} ({LoansModelAppr5>Lonbr})"
-                                                                editable="{oGlobalModel>/EditA5Tab}"
-                                                            />
-                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount_Level5" value="{LoansModelAppr5>Osamt}" change="_onChangeAmount" editable="{oGlobalModel>/EditA5Tab}">
+                                                                editable="{oGlobalModel>/EditA5Tab}" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" "
+                                                                id="idAmount_Level5" value="{LoansModelAppr5>Osamt}"
+                                                                change="_onChangeAmount"
+                                                                editable="{oGlobalModel>/EditA5Tab}">
                                                                 <rules>
-                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                    <MaskInputRule maskFormatSymbol="C"
+                                                                        regex="[0-9.]" />
                                                                 </rules>
                                                             </MaskInput>
-                                                            <TextArea id="idTabComments_Level5" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{LoansModelAppr5>Locmt}" width="100%" rows="1" maxLength="500" editable="{oGlobalModel>/EditA5Tab}"/>
+                                                            <TextArea id="idTabComments_Level5" placeholder="Enter Text"
+                                                                growing="true" growingMaxLines="2"
+                                                                value="{LoansModelAppr5>Locmt}" width="100%" rows="1"
+                                                                maxLength="500" editable="{oGlobalModel>/EditA5Tab}" />
                                                         </cells>
                                                     </ColumnListItem>
                                                 </items>
                                             </Table>
-                                            <UploadCollection
-                                                id="UploadCollection_Level5"
-                                                maximumFilenameLength="50"
-                                                maximumFileSize="10"
-                                                multiple="true"
-                                                sameFilenameAllowed="true"
-                                                instantUpload="false"
-                                                fileType="pdf,jpg,jpeg,png"
+                                            <UploadCollection id="UploadCollection_Level5" maximumFilenameLength="50"
+                                                maximumFileSize="10" multiple="true" sameFilenameAllowed="true"
+                                                instantUpload="false" fileType="pdf,jpg,jpeg,png"
                                                 noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
-                                                change="onAttachmentPress"
-                                                fileDeleted="onFileDeleted"
+                                                change="onAttachmentPress" fileDeleted="onFileDeleted"
                                                 filenameLengthExceed="onFilenameLengthExceed"
-                                                fileSizeExceed="onFileSizeExceed"
-                                                typeMissmatch="onTypeMissmatch"
+                                                fileSizeExceed="onFileSizeExceed" typeMissmatch="onTypeMissmatch"
                                                 uploadComplete="onUploadComplete"
-                                                beforeUploadStarts="onBeforeUploadStarts"
-                                                uploadEnabled="true"
+                                                beforeUploadStarts="onBeforeUploadStarts" uploadEnabled="true"
                                                 class="sapUiSizeCompact sapUiSmallMarginTop"
                                                 uploadButtonInvisible="{oGlobalModel>/AttachAddBtnA5}"
-                                                items="{AttachModelApprover5>/}"
-                                            >                                      
-                                            <items>
-                                                <UploadCollectionItem 
-                                                    documentId="UploadCollection" 
-                                                    press="onattachItemOpen" 
-                                                    fileName="{AttachModelApprover5>FileName}" 
-                                                    enableEdit="{oGlobalModel>/EditA5Tab}" 
-                                                    enableDelete="{oGlobalModel>/EditA5Tab}"
-                                                    visibleDelete="{oGlobalModel>/EditA5Tab}" 
-                                                    deletePress="onDeleteFileItem" 
-                                                    visibleEdit="{oGlobalModel>/EditA5Tab}" 
-                                                    selected="false">
-                                                </UploadCollectionItem>
-                                            </items>
+                                                items="{AttachModelApprover5>/}">
+                                                <items>
+                                                    <UploadCollectionItem documentId="UploadCollection"
+                                                        press="onattachItemOpen"
+                                                        fileName="{AttachModelApprover5>FileName}"
+                                                        enableEdit="{oGlobalModel>/EditA5Tab}"
+                                                        enableDelete="{oGlobalModel>/EditA5Tab}"
+                                                        visibleDelete="{oGlobalModel>/EditA5Tab}"
+                                                        deletePress="onDeleteFileItem"
+                                                        visibleEdit="{oGlobalModel>/EditA5Tab}" selected="false">
+                                                    </UploadCollectionItem>
+                                                </items>
                                             </UploadCollection>
                                         </VBox>
                                     </uxap:blocks>
@@ -1215,30 +1374,19 @@
                             </uxap:subSections>
                         </uxap:ObjectPageSection>
 
-                    <!-- Approver 6 -->
-                        <uxap:ObjectPageSection id="ObjectPageSection_Level6" titleUppercase="false" title="Complaince Approver" visible='{oGlobalModel>/Approver6}'>
+                        <!-- Approver 6 -->
+                        <uxap:ObjectPageSection id="ObjectPageSection_Level6" titleUppercase="false"
+                            title="Complaince Approver" visible='{oGlobalModel>/Approver6}'>
                             <uxap:subSections>
-                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level6" title="Complaince Approver" titleUppercase="false">
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection_Level6" title="Complaince Approver"
+                                    titleUppercase="false">
                                     <uxap:blocks>
                                         <VBox>
-                                            <f:SimpleForm
-                                                id="form_Level6"
-                                                editable="true"
-                                                layout="ResponsiveGridLayout"
-                                                labelSpanXL="4"
-                                                labelSpanL="4"
-                                                labelSpanM="12"
-                                                labelSpanS="12"
-                                                adjustLabelSpan="false"
-                                                emptySpanXL="4"
-                                                emptySpanL="4"
-                                                emptySpanM="4"
-                                                emptySpanS="0"
-                                                columnsXL="1"
-                                                columnsL="1"
-                                                columnsM="1"
-                                                singleContainerFullSize="false"
-                                            >
+                                            <f:SimpleForm id="form_Level6" editable="true" layout="ResponsiveGridLayout"
+                                                labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+                                                adjustLabelSpan="false" emptySpanXL="4" emptySpanL="4" emptySpanM="4"
+                                                emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1"
+                                                singleContainerFullSize="false">
                                                 <f:content>
                                                     <!-- <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelRequestor>/Appr6}" />
@@ -1250,19 +1398,25 @@
                                                     <Input editable="false" value="{VrsModelRequestor>/Zzone} - {VrsModelRequestor>/ZzoneText}" />
                                                     <Label text="Branch" />
                                                     <Input editable="false" value="{VrsModelRequestor>/Zbranch} - {VrsModelRequestor>/ZzoneText}" /> -->
-                                                  
+
                                                     <Label text="PF No" />
                                                     <Input editable="false" value="{VrsModelAppr1>/Appvr}" />
                                                     <Label text="Name" />
                                                     <Input editable="false" value="{VrsModelAppr1>/Ename}" />
                                                     <Label text="Cadre" />
-                                                    <Input editable="false" value="{VrsModelAppr1>/Zcadre} - {VrsModelAppr1>/CadreAbbreviation}" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr1>/Zcadre} - {VrsModelAppr1>/CadreAbbreviation}" />
                                                     <Label text="Zone" />
-                                                    <Input editable="false" value="{VrsModelAppr1>/Zzone} - {VrsModelAppr1>/ZzoneText}" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr1>/Zzone} - {VrsModelAppr1>/ZzoneText}" />
                                                     <Label text="Branch" />
-                                                    <Input editable="false" value="{VrsModelAppr1>/Zbranch} - {VrsModelAppr1>/ZbranchText}" />
-                                                    <Label/>
-                                                    <CheckBox id="idCheckBoxDeclareText_Level6" text="{i18n>DeclareText6}" valueState="Information" selected="{oGlobalModel>/CheckBox6}" class="sapUiSmallMarginTop" wrapping="true" />
+                                                    <Input editable="false"
+                                                        value="{VrsModelAppr1>/Zbranch} - {VrsModelAppr1>/ZbranchText}" />
+                                                    <Label />
+                                                    <CheckBox id="idCheckBoxDeclareText_Level6"
+                                                        text="{i18n>DeclareText6}" valueState="Information"
+                                                        selected="{oGlobalModel>/CheckBox6}" class="sapUiSmallMarginTop"
+                                                        wrapping="true" />
 
                                                 </f:content>
                                             </f:SimpleForm>
@@ -1278,12 +1432,17 @@
                     <Bar id="bar" design="Auto">
                         <contentMiddle />
                         <contentRight>
-                            <Button visible="{oGlobalModel>/GSanLetter}" id="idBtnGSanLtr" type="Emphasized" text="Generate Sanction Letter" press="onPress" class="sapUiSizeCompact" />
-                            <Button visible="{oGlobalModel>/GRelLetter}" id="idBtnGRelLtr" type="Emphasized" text="Generate Relieving Letter" press="onPress" class="sapUiSizeCompact" />
-                            <Button visible="{oGlobalModel>/GSanDrafLetter}" id="idBtnDraflLtr" type="Emphasized" text="Generate Draft Sanction Letter" press="onPress" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/GSanLetter}" id="idBtnGSanLtr" type="Emphasized"
+                                text="Generate Sanction Letter" press="onPress" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/GRelLetter}" id="idBtnGRelLtr" type="Emphasized"
+                                text="Generate Relieving Letter" press="onPress" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/GSanDrafLetter}" id="idBtnDraflLtr" type="Emphasized"
+                                text="Generate Draft Sanction Letter" press="onPress" class="sapUiSizeCompact" />
 
-                            <Button visible="{oGlobalModel>/Approved}" id="idBtnApprove" type="Accept" text="Approve" press="onPress" class="sapUiSizeCompact" />
-                            <Button visible="{oGlobalModel>/Rejected}" id="idBtnReject" type="Reject" text="Reject" press="onPress" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/Approved}" id="idBtnApprove" type="Accept" text="Approve"
+                                press="onPress" class="sapUiSizeCompact" />
+                            <Button visible="{oGlobalModel>/Rejected}" id="idBtnReject" type="Reject" text="Reject"
+                                press="onPress" class="sapUiSizeCompact" />
                         </contentRight>
                     </Bar>
                 </footer>

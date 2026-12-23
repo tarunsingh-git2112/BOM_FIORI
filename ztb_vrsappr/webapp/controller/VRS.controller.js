@@ -1,22 +1,23 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel",
-    "sap/ui/core/format/DateFormat",
-    "sap/m/MessageBox",
-    "sap/m/MessageToast",
-    "sap/m/Dialog",
-    "sap/m/Label",
-    "sap/m/Text",
-    "sap/m/TextArea",
-    "sap/m/Button",
-    "sap/m/library",
-    "sap/m/UploadCollectionParameter",
-    "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
-],
+        "sap/ui/core/mvc/Controller",
+        "sap/ui/model/json/JSONModel",
+        "sap/ui/core/format/DateFormat",
+        "sap/m/MessageBox",
+        "sap/m/MessageToast",
+        "sap/m/Dialog",
+        "sap/m/Label",
+        "sap/m/Text",
+        "sap/m/TextArea",
+        "sap/m/Button",
+        "sap/m/library",
+        "sap/m/UploadCollectionParameter",
+        "sap/ui/comp/valuehelpdialog/ValueHelpDialog",
+        "sap/m/PDFViewer"
+    ],
     /**
      * @param {typeof sap.ui.core.mvc.Controller} Controller
      */
-    function (Controller, JSONModel, DateFormat, MessageBox, MessageToast, Dialog, Label, Text, TextArea, Button, MobileLibrary, UploadCollectionParameter, ValueHelpDialog) {
+    function (Controller, JSONModel, DateFormat, MessageBox, MessageToast, Dialog, Label, Text, TextArea, Button, MobileLibrary, UploadCollectionParameter, ValueHelpDialog, PDFViewer) {
         "use strict";
 
         var that, sPernr_appr, sReqId, sPernr, AttachModel, aHandleVisibility, sCurrentApprovalLevel, AttachModelCurrent,
@@ -345,8 +346,7 @@ sap.ui.define([
                         that.getView().byId("ObjectPageSection_Level3").setVisible(false);
                         that.getView().byId("ObjectPageSection_Level4").setVisible(false);
                         that.getView().byId("ObjectPageSection_Level5").setVisible(false);
-                    }
-                    else {
+                    } else {
                         aHandleVisibility = aHandleVisibility.concat([
                             ["oGlobalModel", "/Approver3", true],
                             ["oGlobalModel", "/ErldtA3", (oData.Approvers['results'][2].Erlrq == "Yes" ? true : false)],
@@ -391,8 +391,7 @@ sap.ui.define([
                     if (oData.lv_flag4 == "X") {
                         that.getView().byId("ObjectPageSection_Level4").setVisible(false);
                         that.getView().byId("ObjectPageSection_Level5").setVisible(false);
-                    }
-                    else {
+                    } else {
                         aHandleVisibility = aHandleVisibility.concat([
                             ["oGlobalModel", "/Approver4", true],
                             ["oGlobalModel", "/ErldtA4", (oData.Approvers['results'][3].Erlrq == "Yes" ? true : false)],
@@ -437,8 +436,7 @@ sap.ui.define([
                     if (oData.lv_flag4 == "X") {
                         that.getView().byId("ObjectPageSection_Level4").setVisible(false);
                         that.getView().byId("ObjectPageSection_Level5").setVisible(false);
-                    }
-                    else {
+                    } else {
                         aHandleVisibility = aHandleVisibility.concat([
                             ["oGlobalModel", "/Approver5", true],
                             ["oGlobalModel", "/ErldtA5", (oData.Approvers['results'][4].Erlrq == "Yes" ? true : false)],
@@ -722,73 +720,130 @@ sap.ui.define([
                 }
 
             },
+              handleFileSelect: function (evt) {
 
-            handleFileSelect: function (evt) {
-                var ftype1;
-                var filedata = [];
-                var j = 0;
-                var files = evt.getParameters().files;
+    var files = evt.getParameter("files") || [];
+    var oAttachModel = this.getView().getModel("AttachModelCurrent");
 
-                for (var i = 0; i < files.length; i++) {
-                    let file = files[i];
-                    let reader = new FileReader();
-                    // var Linum = j;
-                    let fname = file.name;
-                    let ftype = file.type;
+    for (var i = 0; i < files.length; i++) {
 
-                    // if (ftype === "image/jpeg") {
-                    //     ftype1 = "image/jpeg";
-                    // } else if (ftype === "application/kswps") {
-                    //     ftype1 = "application/pdf";
-                    // } else {
-                    ftype1 = ftype;
-                    // }
-                    reader.onload = function (readerEvt) {
-                        var binaryString;
-                        if (!readerEvt) {
-                            binaryString = reader.content;
-                        } else {
-                            binaryString = readerEvt.target.result;
-                        }
-                        var base64 = btoa(binaryString);
-                        var xfdata = {
-                            Reqid: sReqId,
-                            Pernr: sPernr,
-                            Applv: sCurrentApprovalLevel,
-                            FileName: fname.toString(),
-                            MimeType: ftype.toString(),
-                            Value: base64
-                        };
-                        var oModelData = that.getView().getModel("AttachModelCurrent").getData();
-                        // var oModelData = oModel.getData();
-                        oModelData.push(xfdata);
+        let file = files[i];
+        let fname = file.name;
+        let ftype = file.type;
 
-                    };
-                    if (FileReader.prototype.readAsBinaryString === undefined) {
-                        FileReader.prototype.readAsBinaryString = function (
-                            fileData) {
-                            var binary = "";
-                            var pt = this;
-                            var reader = new FileReader();
-                            reader.onload = function (readerEvt) {
-                                var bytes = new Uint8Array(
-                                    reader.result);
-                                var length = bytes.byteLength;
-                                for (var i = 0; i < length; i++) {
-                                    binary += String.fromCharCode(bytes[i]);
-                                }
-                                pt.content = binary;
-                                $(pt).trigger('onload');
-                            };
-                            reader.readAsArrayBuffer(fileData);
-                            // excelContent.push(filedata);
+        // Get file extension
+        let sExtension = fname.split(".").pop().toLowerCase();
 
-                        };
-                    }
-                    reader.readAsBinaryString(file);
-                    j = j + 1;
-                }
-            },
+        // DOC and DOCX MIME type handling
+        if (sExtension === "doc") {
+
+            ftype = "application/msword";
+
+        } else if (sExtension === "docx") {
+
+            ftype =
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        }
+
+        let reader = new FileReader();
+
+        reader.onload = function (readerEvt) {
+
+            var binaryString = readerEvt.target.result;
+            var base64 = btoa(binaryString);
+
+            // Existing attachment payload structure
+            var xfdata = {
+                Reqid: sReqId,
+                Pernr: sPernr,
+                Applv: sCurrentApprovalLevel,
+                FileName: fname.toString(),
+                MimeType: ftype.toString(),
+                Value: base64
+            };
+
+            var aModelData = oAttachModel.getData() || [];
+
+            aModelData.push(xfdata);
+
+            // Notify JSONModel that attachment data changed
+            oAttachModel.setData(aModelData);
+        };
+
+        reader.onerror = function () {
+            MessageBox.error("Unable to read the selected attachment.");
+        };
+
+        // Read all supported file types
+        reader.readAsBinaryString(file);
+    }
+},
+            // handleFileSelect: function (evt) {
+            //     var ftype1;
+            //     var filedata = [];
+            //     var j = 0;
+            //     var files = evt.getParameters().files;
+
+            //     for (var i = 0; i < files.length; i++) {
+            //         let file = files[i];
+            //         let reader = new FileReader();
+            //         // var Linum = j;
+            //         let fname = file.name;
+            //         let ftype = file.type;
+
+            //         // if (ftype === "image/jpeg") {
+            //         //     ftype1 = "image/jpeg";
+            //         // } else if (ftype === "application/kswps") {
+            //         //     ftype1 = "application/pdf";
+            //         // } else {
+            //         ftype1 = ftype;
+            //         // }
+            //         reader.onload = function (readerEvt) {
+            //             var binaryString;
+            //             if (!readerEvt) {
+            //                 binaryString = reader.content;
+            //             } else {
+            //                 binaryString = readerEvt.target.result;
+            //             }
+            //             var base64 = btoa(binaryString);
+            //             var xfdata = {
+            //                 Reqid: sReqId,
+            //                 Pernr: sPernr,
+            //                 Applv: sCurrentApprovalLevel,
+            //                 FileName: fname.toString(),
+            //                 MimeType: ftype.toString(),
+            //                 Value: base64
+            //             };
+            //             var oModelData = that.getView().getModel("AttachModelCurrent").getData();
+            //             // var oModelData = oModel.getData();
+            //             oModelData.push(xfdata);
+
+            //         };
+            //         if (FileReader.prototype.readAsBinaryString === undefined) {
+            //             FileReader.prototype.readAsBinaryString = function (
+            //                 fileData) {
+            //                 var binary = "";
+            //                 var pt = this;
+            //                 var reader = new FileReader();
+            //                 reader.onload = function (readerEvt) {
+            //                     var bytes = new Uint8Array(
+            //                         reader.result);
+            //                     var length = bytes.byteLength;
+            //                     for (var i = 0; i < length; i++) {
+            //                         binary += String.fromCharCode(bytes[i]);
+            //                     }
+            //                     pt.content = binary;
+            //                     $(pt).trigger('onload');
+            //                 };
+            //                 reader.readAsArrayBuffer(fileData);
+            //                 // excelContent.push(filedata);
+
+            //             };
+            //         }
+            //         reader.readAsBinaryString(file);
+            //         j = j + 1;
+            //     }
+            // },
 
             //Branch ValueHelp Set - Table
             onValueHelpLoanBranch: function (oEvent) {
@@ -969,8 +1024,7 @@ sap.ui.define([
                 if (ActiveLevel == 6) {
                     aApproversData = payload.Approvers.results;
                     payload.Approvers.results = aApproversData;
-                }
-                else {
+                } else {
                     aApproversData = payload.Approvers.results.filter(function (row) {
                         if (row.Applv != sCurrentApprovalLevel) {
                             return row;
@@ -1007,7 +1061,9 @@ sap.ui.define([
                         o.getBindingInfo("items").model === "AttachModelApprover" + sCurrentApprovalLevel;
                 })[0];
                 if (oUC) {
-                    var aShownNames = oUC.getItems().map(function (i) { return i.getFileName(); });
+                    var aShownNames = oUC.getItems().map(function (i) {
+                        return i.getFileName();
+                    });
                     aCurrent = aCurrent.filter(function (f) {
                         return aShownNames.indexOf(f.FileName) !== -1;
                     });
@@ -1019,35 +1075,226 @@ sap.ui.define([
                 payload.Apsts = value;
 
             },
+            // Declaration PDF Download
+        // Download Declaration Word Document
+onLinkPress: function () {
 
-            //Event fn for button press...
+    var oController = this;
+
+    var oModel = this.getOwnerComponent().getModel();
+
+    var oRequestorModel = this.getView()
+        .getModel("VrsModelRequestor");
+
+    var oData = oRequestorModel.getData();
+
+    var aAttachments = [];
+
+    if (oData.Attachments && oData.Attachments.results) {
+        aAttachments = oData.Attachments.results;
+    }
+
+    // Find Declaration document from backend response
+    var oDeclaration = aAttachments.find(function (oAttachment) {
+
+        var sFileName = (oAttachment.FileName || "").toUpperCase();
+
+        return sFileName.indexOf("RESIGNATION_FORMAT") !== -1;
+
+    });
+
+    if (!oDeclaration) {
+
+        MessageBox.error(
+            "Declaration document is not available in the backend response.",
+            {
+                title: "Document Not Found"
+            }
+        );
+
+        return;
+    }
+
+    // Validate backend keys
+    if (!oDeclaration.Reqid ||
+        !oDeclaration.Pernr ||
+        !oDeclaration.FileName ||
+        oDeclaration.Applv === undefined ||
+        oDeclaration.Applv === null) {
+
+        MessageBox.error(
+            "Declaration document key details are incomplete."
+        );
+
+        return;
+    }
+
+    // Create OData URL dynamically
+    var sPath = oModel.createKey("/AttachmentSet", {
+
+        Reqid: oDeclaration.Reqid,
+        Pernr: oDeclaration.Pernr,
+        FileName: oDeclaration.FileName,
+        Applv: Number(oDeclaration.Applv)
+
+    });
+
+    var sServiceUrl = oModel.sServiceUrl.replace(/\/$/, "");
+
+    var sDownloadUrl = sServiceUrl + sPath + "/$value";
+
+    // Download Word document
+    window.open(sDownloadUrl, "_blank");
+
+},
             onPress: function (oEvent) {
+
                 var value;
+                var that = this;
+
+                // Keep existing mandatory validations
                 if (this.onValidate()) {
-                    // that.getView().byId("idBtnApprove").setEnabled(false);
+
+                    // APPROVE BUTTON
                     if (oEvent.getSource().getText() == "Approve") {
-                        value = "A";
-                        this.fnPayloadCon(value);
-                        this.onUpdate();
-                    } else if (oEvent.getSource().getText() == "Reject") {
+
+                        // Attachment validation only for Immediate Supervisor
+                        if (ActiveLevel == 1) {
+
+                            var oAttachModel = this.getView()
+                                .getModel("AttachModelApprover1");
+
+                            var aExistingAttachments = oAttachModel ?
+                                oAttachModel.getData() : [];
+
+                            var oCurrentAttachModel = this.getView()
+                                .getModel("AttachModelCurrent");
+
+                            var aNewAttachments = oCurrentAttachModel ?
+                                oCurrentAttachModel.getData() : [];
+
+                            var bHasAttachment =
+                                (Array.isArray(aExistingAttachments) &&
+                                    aExistingAttachments.length > 0) ||
+                                (Array.isArray(aNewAttachments) &&
+                                    aNewAttachments.length > 0);
+
+                            if (!bHasAttachment) {
+
+                                MessageBox.error(
+                                    "Please attach the attachment before approving the request.", {
+                                        title: "Attachment Required"
+                                    }
+                                );
+
+                                return;
+                            }
+                        }
+
+                        // Confirmation popup
+                        MessageBox.confirm(
+                            "Have you downloaded the Declaration file and uploaded the required attachment?", {
+                                title: "Declaration Confirmation",
+
+                                actions: [
+                                    MessageBox.Action.YES,
+                                    MessageBox.Action.NO
+                                ],
+
+                                emphasizedAction: MessageBox.Action.YES,
+
+                                onClose: function (oAction) {
+
+                                    if (oAction === MessageBox.Action.YES) {
+
+                                        // Existing approval functionality
+                                        value = "A";
+
+                                        that.fnPayloadCon(value);
+
+                                        that.onUpdate();
+                                    }
+                                }
+                            }
+                        );
+
+                    }
+
+                    // REJECT BUTTON - UNCHANGED
+                    else if (oEvent.getSource().getText() == "Reject") {
+
                         value = "R";
+
                         this.fnPayloadCon(value);
+
                         this.onUpdate();
-                    } else if (oEvent.getSource().getText() == "Generate Sanction Letter") {
-                        value = "S"; //Sanction Letter
+
+                    }
+
+                    // GENERATE SANCTION LETTER - UNCHANGED
+                    else if (oEvent.getSource().getText() == "Generate Sanction Letter") {
+
+                        value = "S";
+
                         this.fnPayloadCon(value);
+
                         this.onGenerate();
-                    } else if (oEvent.getSource().getText() == "Generate Relieving Letter") {
-                        value = "L"; //Relieving Letter
+
+                    }
+
+                    // GENERATE RELIEVING LETTER - UNCHANGED
+                    else if (oEvent.getSource().getText() == "Generate Relieving Letter") {
+
+                        value = "L";
+
                         this.fnPayloadCon(value);
+
                         this.onGenerate();
-                    } else if (oEvent.getSource().getText() == "Generate Draft Sanction Letter") {
-                        value = "S"; //Relieving Letter
+
+                    }
+
+                    // GENERATE DRAFT SANCTION LETTER - UNCHANGED
+                    else if (
+                        oEvent.getSource().getText() ==
+                        "Generate Draft Sanction Letter"
+                    ) {
+
+                        value = "S";
+
                         this.fnPayloadCon(value);
+
                         this.onGenerate();
                     }
                 }
             },
+            //Event fn for button press...
+            // onPress: function (oEvent) {
+            //     var value;
+            //     if (this.onValidate()) {
+            //         // that.getView().byId("idBtnApprove").setEnabled(false);
+            //         if (oEvent.getSource().getText() == "Approve") {
+            //             value = "A";
+            //             this.fnPayloadCon(value);
+            //             this.onUpdate();
+            //         } else if (oEvent.getSource().getText() == "Reject") {
+            //             value = "R";
+            //             this.fnPayloadCon(value);
+            //             this.onUpdate();
+            //         } else if (oEvent.getSource().getText() == "Generate Sanction Letter") {
+            //             value = "S"; //Sanction Letter
+            //             this.fnPayloadCon(value);
+            //             this.onGenerate();
+            //         } else if (oEvent.getSource().getText() == "Generate Relieving Letter") {
+            //             value = "L"; //Relieving Letter
+            //             this.fnPayloadCon(value);
+            //             this.onGenerate();
+            //         } else if (oEvent.getSource().getText() == "Generate Draft Sanction Letter") {
+            //             value = "S"; //Relieving Letter
+            //             this.fnPayloadCon(value);
+            //             this.onGenerate();
+            //         }
+            //     }
+            // },
 
             //Fn for get call to generate letters...
             onGenerate: function () {
@@ -1109,8 +1356,7 @@ sap.ui.define([
                             }
                         });
                     }
-                }
-                else {
+                } else {
                     var sMsg = "Error occured at backend: unable to update";
                     sap.m.MessageBox.error(sMsg, {
                         title: "Error"

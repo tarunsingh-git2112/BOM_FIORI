@@ -22,7 +22,7 @@ server:
 
         backend:
           - path: /sap
-            url: http://sapbomdev1:8000
+            url: http://sapbomdev1:8999
             client: '100'
             destination: sapbomdev1
 
